@@ -90,7 +90,7 @@ scored at 3 components.
   circuit agrees with your fingers eight times out of eight. That is the whole claim.
 
 - **Get the verdict.** Open
-  [`check.html`](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/check.html)
+  [`check.html`](https://uoftasic.com/dd101/check/full-adder.html)
   from the lab package — double-click it, it runs in your browser with the network off — and
   type your eight rows in.
 
@@ -274,7 +274,7 @@ rows. Bring the paper.
 ## Links
 
 - [Lab package](https://github.com/uoftasic/dd101/tree/main/labs/lab-04-full-adder) ·
-  [offline checker](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/check.html) ·
+  [offline checker](https://uoftasic.com/dd101/check/full-adder.html) ·
   [printable worksheet](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/worksheet-full-adder.md)
 - Previous: [Lab 03 — The half adder](labs/lab-03-half-adder.md)
 - Stuck, or want someone to look at your drawing? [Team Discord](https://discord.gg/hrJnP5UsGz).
