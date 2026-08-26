@@ -16,25 +16,6 @@ DD101 runs entirely in the browser — nandgame, CircuitVerse and Falstad Circui
 this repo needs to be installed to take the course; `labs/` holds the printable worksheets and
 the offline truth-table checkers, which are also served from the site above.
 
-## Template provenance
-
-DD101 was created from [uoftasic/course-template](https://github.com/uoftasic/course-template).
-The rest of this file is the template's own bootstrap documentation, kept for maintainers.
-
-1. On [uoftasic/course-template](https://github.com/uoftasic/course-template), click **Use this template** → create a repo named after the course id (e.g. `dd103`, `serdes-lab`).
-2. Clone and bootstrap:
-
-```bash
-python3 scripts/init-template.py \
-  --id dd101 \
-  --title "DD101 — Intro to Digital Logic" \
-  --description "Logic from first principles: yes/no, gates, and how they compose into anything."
-```
-
-3. Enable **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
-
-See [TEMPLATE.md](TEMPLATE.md) for the checklist. Org is always `uoftasic` — only course id / title / description are filled in.
-
 ## Quick start
 
 ```bash
