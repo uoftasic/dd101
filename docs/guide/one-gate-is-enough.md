@@ -17,6 +17,25 @@ synthesis tool do the same thing by itself.
 
 Nothing to install. A browser, a pen, and about half an hour.
 
+## Watch it built first
+
+**2 min 52 s**, silent, captioned. The captions are the narration, so read rather than
+listen.
+
+<video controls loop muted playsinline preload="none"
+       poster="assets/img/everything-from-nand.poster.png"
+       style="width:100%;max-width:820px;border-radius:8px">
+  <source src="assets/img/everything-from-nand.web.mp4" type="video/mp4">
+</video>
+
+**Count along.** Every gate the animation builds carries a running price in NANDs: NOT is
+one, AND is two, OR is three. Before the XOR beat starts, write down what you think XOR
+will cost. It is not three — and the reason it is not is the same reason `and2_1` costs
+six transistors where `nand2_1` costs four, which the next section counts out of the PDK.
+
+Everything after this heading is that same construction in text, at your own pace, with
+the truth tables left for you to fill in.
+
 ## First, name the thing you already believe
 
 You almost certainly arrived thinking AND, OR and NOT are the **basic** operations and NAND is a
