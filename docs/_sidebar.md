@@ -1,0 +1,26 @@
+- [Home](README.md)
+- **Guide**
+  - [Getting started](guide/getting-started.md)
+  - **I. What digital is**
+    - [Why only two values?](guide/why-two-values.md)
+    - [A gate is four transistors](guide/a-gate-is-four-transistors.md)
+    - [One gate is enough](guide/one-gate-is-enough.md)
+  - **II. Drawing what you mean**
+    - [The table is the design](guide/the-table-is-the-design.md)
+  - **III. Building an adder**
+    - [Adding one bit](guide/adding-one-bit.md)
+    - [Where the carry goes](guide/where-the-carry-goes.md)
+  - **Wrap-up**
+    - [Your drawing is a specification](guide/your-drawing-is-a-specification.md)
+- **Labs**
+  - [Lab 01 — Nand is enough](labs/lab-01-nand-is-enough.md)
+  - [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate.md)
+  - [Lab 03 — The half adder](labs/lab-03-half-adder.md)
+  - [Lab 04 — The full adder](labs/lab-04-full-adder.md)
+- **Reference**
+  - [The gates, on one card](reference/the-gates.md)
+  - [Binary and hex without tears](reference/binary-and-hex.md)
+  - [When CircuitVerse misbehaves](reference/circuitverse-survival-guide.md)
+  - [Where to go deeper](reference/where-to-go-deeper.md)
+- **Repo**
+  - [Lab packages](https://github.com/uoftasic/dd101/tree/main/labs)
