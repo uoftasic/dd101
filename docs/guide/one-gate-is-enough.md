@@ -357,6 +357,13 @@ The SKY130 standard cell library ships **428 cells** — **158 distinct cell typ
 collapse the drive-strength variants (`and2_0`, `and2_1`, `and2_2`, `and2_4` are one type sold
 in four sizes). Somebody could have shipped one. They shipped 158.
 
+> **If you go on to DD103, you will meet the number 143 for the same library, and both are
+> right.** 158 counts distinct *names*. 143 counts distinct values of the library's own
+> `cell_footprint` field, which files a few families under one entry — nine names
+> (`buf`, `bufbuf`, four `clkdlybuf4s*` and three `dlygate4sd*`) all share the footprint `buf`.
+> Six such groupings absorb 15 names, and 158 − 15 = 143. Same 428 cells, two honest ways to
+> count what is distinct about them.
+
 So run the same designs again with the blindfold off. The script is the same except that the
 mapper is handed the real library instead of a NAND-only kit:
 
@@ -441,7 +448,7 @@ Sufficiency tells you the floor exists. It does not tell you to live on it.
   majority. The first two are exactly the circuits you built by hand.
 - Yosys's XOR and the textbook's XOR **tied at 16** in the tool's own price list and differed by
   **exactly one 3.7536 µm² gate** in real silicon. Read the price list before you argue.
-- Real libraries ship **158 cell types**, not one, because `xor2_1` is **8.7584 µm² and 10
+- Real libraries ship **158 cell types** (143 distinct `cell_footprint` values), not one, because `xor2_1` is **8.7584 µm² and 10
   transistors** against **15.0144 µm² and 16 transistors** for the NAND version. Sufficiency is a
   proof, not a plan.
 - A cell's **name** is a human's note about what it was for. The tool matches on **function and
