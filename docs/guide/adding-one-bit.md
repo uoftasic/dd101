@@ -21,16 +21,21 @@ This is the first genuinely important thing on the page: **adding two one-bit nu
 a two-bit answer.** Not sometimes. Always — you just usually get a leading zero and do not
 notice.
 
-So the circuit needs two outputs, not one. Call the right-hand bit **`s`** for *sum*, and the
-left-hand bit **`c`** for *carry*, because it is the digit you carry into the next column, the
-same way you do on paper.
+So the circuit needs two outputs, not one. Call the right-hand bit **`sum`**, and the
+left-hand bit **`carry`**, because it is the digit you carry into the next column, the
+same way you do on paper. Those are the names Lab 03 had you put on the pins, the names its
+checker looks for, and the names DD102's SystemVerilog will use.
+
+> Textbooks usually shorten them to **`s`** and **`c`**, and nandgame called them **`h`** and
+> **`l`**. Same two wires every time. This course spells them out so that the label you type
+> into a tool is always the word you just read.
 
 ## The table
 
 Now write down all four situations, with both output columns:
 
-| a | b | c | s |
-|---|---|---|---|
+| a | b | carry | sum |
+|---|---|-------|-----|
 | 0 | 0 | 0 | 0 |
 | 0 | 1 | 0 | 1 |
 | 1 | 0 | 0 | 1 |
@@ -44,16 +49,16 @@ ever. Four rows, and you are finished.
 Here is the move. Do not look at the table as a table. **Look at one output column at a time,
 and pretend the other one is not there.**
 
-Cover the `c` column with your thumb. What is left is `a`, `b`, and a column reading
+Cover the `carry` column with your thumb. What is left is `a`, `b`, and a column reading
 `0 1 1 0`.
 
 You have seen that. It is XOR — 1 when the inputs disagree. Exactly the table from
 [The table is the design](guide/the-table-is-the-design.md).
 
-Now cover `s` instead. The `c` column reads `0 0 0 1` — on only when *both* inputs are on.
+Now cover `sum` instead. The `carry` column reads `0 0 0 1` — on only when *both* inputs are on.
 That is AND.
 
-$$s = a \oplus b \qquad\qquad c = a \wedge b$$
+$$\text{sum} = a \oplus b \qquad\qquad \text{carry} = a \wedge b$$
 
 **Nobody designed that.** Nobody chose XOR because it felt right for sums. The two gates fell
 out of a table you wrote down by copying four sums you already knew how to do. This circuit has
@@ -87,8 +92,8 @@ top and a field called **Label:**. Set them:
 |---|---|
 | first Input | `a` |
 | second Input | `b` |
-| Output on the Xor Gate | `s` |
-| Output on the And Gate | `c` |
+| Output on the Xor Gate | `sum` |
+| Output on the And Gate | `carry` |
 
 This feels like tidiness. It is not. CircuitVerse's testbench **finds your inputs and outputs
 by their labels and by nothing else** — [CircuitVerse's own
@@ -115,8 +120,8 @@ Click **Attach Test**.
 > get no error at all. Allow pop-ups for `circuitverse.org` and click again.
 
 In the creator: give it a Title, choose **Combinational Test**, add two inputs with the `+`
-next to **INPUTS** and label them `a` and `b`, add two outputs under **OUTPUTS** labelled `c`
-and `s`, leave every **Bitwidth** at 1, and type in your four rows. Then attach it.
+next to **INPUTS** and label them `a` and `b`, add two outputs under **OUTPUTS** labelled `carry`
+and `sum`, leave every **Bitwidth** at 1, and type in your four rows. Then attach it.
 
 Back in the simulator, press **Validate**. What you want is:
 
@@ -132,12 +137,12 @@ Nothing else counts as done.
 Reading a FAIL is a skill, and the cheapest time to practise is when you know exactly what you
 broke.
 
-Click the Output you labelled `c`, clear its **Label:** field, and press **Validate** again.
+Click the Output you labelled `carry`, clear its **Label:** field, and press **Validate** again.
 Instead of the tick you get *Please fix these errors to run tests*, and a two-column table:
 
 | Identifier | Error |
 |---|---|
-| `c` | `Output is not present in the circuit` |
+| `carry` | `Output is not present in the circuit` |
 
 Read that literally. It is not saying your circuit is wrong — your gates are untouched and
 still correct. It is saying **the test cannot find the thing it was told to look at.** That

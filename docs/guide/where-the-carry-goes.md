@@ -36,14 +36,14 @@ and closing it is the whole page.
 ## The eight-row table
 
 Three inputs: `a`, `b`, and the carry arriving from the right, which everyone calls `cin`.
-Three inputs means $2^3 = 8$ rows. Two outputs, as always: the sum bit `s` and the carry going
+Three inputs means $2^3 = 8$ rows. Two outputs, as always: the sum bit `sum` and the carry going
 out to the left, `cout`.
 
 Fill it in yourself before you look. Each row is just "how many of these three are 1?", written
 in binary.
 
-| a | b | cin | cout | s |
-|---|---|---|---|---|
+| a | b | cin | cout | sum |
+|---|---|-----|------|-----|
 | 0 | 0 | 0 | 0 | 0 |
 | 0 | 0 | 1 | 0 | 1 |
 | 0 | 1 | 0 | 0 | 1 |
@@ -54,7 +54,7 @@ in binary.
 | 1 | 1 | 1 | 1 | 1 |
 
 Check the bottom row: three ones is 3, which is `11` in binary, so both outputs are 1. Check
-row four: two ones is 2, which is `10`, so `cout` is 1 and `s` is 0. Every row is that same
+row four: two ones is 2, which is `10`, so `cout` is 1 and `sum` is 0. Every row is that same
 sentence.
 
 This is a **full adder**. Eight rows. That is the complete specification, and you have just
@@ -62,12 +62,12 @@ written it.
 
 ## Split it by column, like last time
 
-Cover `cout` and look only at the `s` column: `0 1 1 0 1 0 0 1`.
+Cover `cout` and look only at the `sum` column: `0 1 1 0 1 0 0 1`.
 
-Read across each row and count the ones. `s` is 1 exactly when **an odd number of the three
+Read across each row and count the ones. `sum` is 1 exactly when **an odd number of the three
 inputs is 1**. That is XOR again, but with three inputs instead of two.
 
-Now cover `s` and look at `cout`: `0 0 0 1 0 1 1 1`.
+Now cover `sum` and look at `cout`: `0 0 0 1 0 1 1 1`.
 
 `cout` is 1 exactly when **at least two of the three inputs are 1**. Not "any", not "all" — at
 least two. That has a name: it is the **majority** function. Whichever value most of the inputs
@@ -87,7 +87,7 @@ two of them:
 1. The first half adder adds `a + b`. It gives a partial sum and a carry — call them `s1` and
    `c1`.
 2. The second half adder adds that partial sum to the incoming carry: `s1 + cin`. Its sum
-   output **is** your final `s`. Its carry is `c2`.
+   output **is** your final `sum`. Its carry is `c2`.
 3. `cout` is `c1 OR c2`.
 
 Five gates in total: XOR, AND, XOR, AND, OR.
@@ -108,7 +108,7 @@ cases and you have now accounted for all of them.
 
 Someone else might skip the half adders entirely and write the whole thing as two equations:
 
-$$s = a \oplus b \oplus c_{in} \qquad\qquad c_{out} = (a \wedge b) \vee (c_{in} \wedge (a \oplus b))$$
+$$\text{sum} = a \oplus b \oplus c_{in} \qquad\qquad c_{out} = (a \wedge b) \vee (c_{in} \wedge (a \oplus b))$$
 
 Different picture, different gate count, different everything. Run both through a simulator
 over all eight input combinations and they produce **the same eight rows** — the table above,
@@ -132,8 +132,9 @@ it once, name it, and drop it in as a single block.
 
    > **Use those four names exactly.** [Lab 04](labs/lab-04-full-adder-overview.md) asks for a
    > `half_adder` block with pins `a`, `b`, `carry`, `sum`, and CircuitVerse identifies a
-   > subcircuit's pins by their labels. The algebra on this page still writes them `c` and
-   > `s` — same two wires, shorter names.
+   > subcircuit's pins by their labels — so does the full adder's own `a`, `b`, `cin`,
+   > `cout`, `sum`. The only short names on this page are `s1`, `c1` and `c2`, which are
+   > wires *inside* your circuit that nothing outside it ever has to find by name.
 3. Insert it a second time. Add an **Or Gate**. Wire it up as in the three steps above.
 
 > **⚠ Finish the inside before you wire the outside.** This one will cost you an evening if you

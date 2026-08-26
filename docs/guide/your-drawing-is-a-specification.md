@@ -80,7 +80,7 @@ means, and it is not an error. They are bookkeeping, not hardware, and they occu
 physical objects.
 
 The `cout` column of your table said *at least two of these three*. A foundry manufactures that
-exact function and calls it `maj3_1`, 10.0096 µm². The `s` column said *an odd number of these
+exact function and calls it `maj3_1`, 10.0096 µm². The `sum` column said *an odd number of these
 three*. That is `xor3_1`, 23.7728 µm². Your table did not describe the cells. **Your table
 named them.**
 
