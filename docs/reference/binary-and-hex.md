@@ -234,7 +234,7 @@ Because of what it buys, which is enormous.
 
 **The adder does not change.** A simple machine needs no separate subtracter at all. To
 compute $12 - 5$, you find the pattern that means −5 and you add it — with the same adder, made
-of the same gates, that you build in [Lab 04](labs/lab-04-full-adder.md).
+of the same gates, that you build in [Lab 04](labs/lab-04-full-adder-overview.md).
 
 In eight bits, −5 is `11111011`, which read as an unsigned number is 251. So line 5 of the run:
 
@@ -336,7 +336,7 @@ happens when you forget it.
   circuit
 - [Where the carry goes](guide/where-the-carry-goes.md) — the extra wire, and why it has to
   travel
-- [Lab 04 — The full adder](labs/lab-04-full-adder.md) — you build the thing this page keeps
+- [Lab 04 — The full adder](labs/lab-04-full-adder-overview.md) — you build the thing this page keeps
   pointing at
 - [DD102](https://uoftasic.com/dd102/) — where `[3:0]` and `4'b1010` stop being notation and
   start being wires you typed

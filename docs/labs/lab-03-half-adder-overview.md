@@ -5,7 +5,7 @@ Lab package (offline checker + worksheet):
 
 **The question this lab answers:** *At what point does a pile of gates become arithmetic?*
 
-Nothing in [Lab 02](labs/lab-02-gates-from-one-gate.md) knew what a number was. You wired up
+Nothing in [Lab 02](labs/lab-02-gates-from-one-gate-overview.md) knew what a number was. You wired up
 four truth tables and none of them meant anything; `1` was just the name of a voltage.
 
 This lab changes that with **no new parts**. You are going to take the Xor and the And you
@@ -15,11 +15,11 @@ arithmetic, and it is worth slowing down for.
 
 Along the way you learn the one CircuitVerse feature the rest of the course depends on:
 **subcircuits**. A circuit you have drawn can be packed into a single block and dropped into
-another drawing. That is how [Lab 04](labs/lab-04-full-adder.md) fits on one page.
+another drawing. That is how [Lab 04](labs/lab-04-full-adder-overview.md) fits on one page.
 
 ## Prerequisites
 
-- [Lab 02](labs/lab-02-gates-from-one-gate.md) finished — five green tables, and a working
+- [Lab 02](labs/lab-02-gates-from-one-gate-overview.md) finished — five green tables, and a working
   Xor built from four Nand Gates that you saved
 - The same browser you saved it in, or your exported `.cv` file
 
@@ -92,7 +92,7 @@ and any one of them can be inserted into another as a block.
 ### 2 — Predict the gate count
 
 - **Try this:** A half adder is `xor4` for the sum and an And for the carry. You priced both in
-  [Lab 02](labs/lab-02-gates-from-one-gate.md): Xor is 4 Nand Gates, And is 2. **Write your
+  [Lab 02](labs/lab-02-gates-from-one-gate-overview.md): Xor is 4 Nand Gates, And is 2. **Write your
   total down.**
 
 $$4 + 2 = 6$$
@@ -119,7 +119,7 @@ $$\underbrace{4}_{\texttt{xor}} + \underbrace{2}_{\texttt{and}} - \underbrace{1}
   > from outside the blocks.
 
   Keeping the tidy 5-gate version is optional. **Keeping a version that works is not**, and
-  [Lab 04](labs/lab-04-full-adder.md) is easier if your half adder is a clean subcircuit rather
+  [Lab 04](labs/lab-04-full-adder-overview.md) is easier if your half adder is a clean subcircuit rather
   than a clever one. Build whichever you like; just know why the two numbers differ.
 
 ### 3 — Fill the table by toggling
@@ -192,7 +192,7 @@ You are done when you can answer these in one sentence each:
 
 Print from here if you would rather not open the repo. Everything you need is on this page — you never have to download anything to finish this lab.
 
-Fill in from your own circuit, by toggling. Then type it into [`check.html`](check.html).
+Fill in from your own circuit, by toggling. Then type it into [`check.html`](https://uoftasic.com/dd101/check/half-adder.html).
 
 Name: ______________________  Date: ____________
 
@@ -273,11 +273,11 @@ Tables finished in check.html:  ____ of 2
 - [Lab package](https://github.com/uoftasic/dd101/tree/main/labs/lab-03-half-adder) ·
   [offline checker](https://uoftasic.com/dd101/check/half-adder.html) ·
   [worksheet](https://github.com/uoftasic/dd101/blob/main/labs/lab-03-half-adder/worksheet-half-adder.md)
-- Reminder from [Lab 02](labs/lab-02-gates-from-one-gate.md): **Tools → Export Verilog** is
+- Reminder from [Lab 02](labs/lab-02-gates-from-one-gate-overview.md): **Tools → Export Verilog** is
   broken for subcircuits ([issue #5328](https://github.com/CircuitVerse/CircuitVerse/issues/5328)),
   and you are about to build a design made entirely of subcircuits. Draw; do not export code.
 - Stuck? [Team Discord](https://discord.gg/hrJnP5UsGz).
 - Read next: [Adding one bit](guide/adding-one-bit.md) and
   [Where the carry goes](guide/where-the-carry-goes.md) — the same arithmetic on paper, and where
   the third input comes from.
-- Next lab: [Lab 04 — The full adder](labs/lab-04-full-adder.md). It is the one you keep.
+- Next lab: [Lab 04 — The full adder](labs/lab-04-full-adder-overview.md). It is the one you keep.

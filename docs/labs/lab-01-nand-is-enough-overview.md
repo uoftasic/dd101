@@ -261,7 +261,7 @@ our own toolchain and the design it produced optimises away to **zero cells**, b
 clock it generates is a simulation-only oscillator with no connection to the outside world.
 
 That is fine, because **the thing that crosses from DD101 into DD102 is a drawing on paper.**
-Not a file. [Lab 04](labs/lab-04-full-adder.md) explains why, and DD102 opens by putting your
+Not a file. [Lab 04](labs/lab-04-full-adder-overview.md) explains why, and DD102 opens by putting your
 sheet of paper next to an empty `full_adder.sv`. Typing it out **is** the next course's first
 lesson. A tool that did it for you would not be a bridge, it would be a detour around the
 thing you came for.
@@ -395,5 +395,5 @@ Answer in one sentence each, in your own words, from your own numbers.
   [NAND budget sheet](https://github.com/uoftasic/dd101/blob/main/labs/lab-01-nand-is-enough/worksheet-nand-budget.md)
 - [nandgame.com](https://nandgame.com/)
 - Stuck at 1 a.m.? [Team Discord](https://discord.gg/hrJnP5UsGz).
-- Next lab: [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate.md), where you
+- Next lab: [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate-overview.md), where you
   build the same gates again in a tool that lets you keep the drawing.

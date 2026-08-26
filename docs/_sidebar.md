@@ -13,10 +13,10 @@
   - **Wrap-up**
     - [Your drawing is a specification](guide/your-drawing-is-a-specification.md)
 - **Labs**
-  - [Lab 01 — Nand is enough](labs/lab-01-nand-is-enough.md)
-  - [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate.md)
-  - [Lab 03 — The half adder](labs/lab-03-half-adder.md)
-  - [Lab 04 — The full adder](labs/lab-04-full-adder.md)
+  - [Lab 01 — Nand is enough](labs/lab-01-nand-is-enough-overview.md)
+  - [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate-overview.md)
+  - [Lab 03 — The half adder](labs/lab-03-half-adder-overview.md)
+  - [Lab 04 — The full adder](labs/lab-04-full-adder-overview.md)
 - **Reference**
   - [The gates, on one card](reference/the-gates.md)
   - [Binary and hex without tears](reference/binary-and-hex.md)

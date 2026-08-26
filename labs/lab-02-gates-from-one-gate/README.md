@@ -1,6 +1,6 @@
 # Lab 02 — Every gate, from one gate
 
-Writeup: [`docs/labs/lab-02-gates-from-one-gate.md`](../../docs/labs/lab-02-gates-from-one-gate.md)
+Writeup: [`docs/labs/lab-02-gates-from-one-gate-overview.md`](../../docs/labs/lab-02-gates-from-one-gate-overview.md)
 
 Browser work, in [CircuitVerse](https://circuitverse.org/simulator). Nothing here installs and
 nothing here needs a network connection.

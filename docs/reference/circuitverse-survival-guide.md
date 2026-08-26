@@ -38,7 +38,7 @@ refreshing in the same orientation will produce the same sentence forever.
 **Fix.** Use a laptop, or turn the tablet sideways and reload. On a desktop, widen the window.
 
 nandgame has no such restriction and is fine on a phone — so Lab 01 works anywhere, and
-[Labs 02–04](labs/lab-02-gates-from-one-gate.md) need a real screen.
+[Labs 02–04](labs/lab-02-gates-from-one-gate-overview.md) need a real screen.
 
 ## Your work disappeared
 
@@ -135,9 +135,14 @@ The address you see while editing is served with a header that forbids framing. 
 
 ```
 $ curl -sS -D - -o /dev/null https://circuitverse.org/simulator
+HTTP/2 103
 HTTP/2 200
 x-frame-options: SAMEORIGIN
 ```
+
+(The `103` is an *early hints* line the CDN sends ahead of the real response. It comes and
+goes depending on the route you take to the site; the line that matters is the `200` and the
+header under it.)
 
 `SAMEORIGIN` means *this page may only be displayed inside a frame on circuitverse.org itself*,
 so anybody else's page gets an empty box. The browser explains itself in the developer console,
@@ -147,6 +152,7 @@ The embed address carries no such header:
 
 ```
 $ curl -sS -D - -o /dev/null https://circuitverse.org/simulator/embed/1
+HTTP/2 103
 HTTP/2 200
 ```
 
@@ -183,7 +189,7 @@ assign xor_0_out = B ^ B;
 file that looks like Verilog, compiles like Verilog, and computes the wrong thing in silence.
 
 The bug is triggered by **editing a subcircuit's layout after wiring it into a parent**, which is
-precisely the [Lab 03](labs/lab-03-half-adder.md) → [Lab 04](labs/lab-04-full-adder.md) workflow.
+precisely the [Lab 03](labs/lab-03-half-adder-overview.md) → [Lab 04](labs/lab-04-full-adder-overview.md) workflow.
 A first-year should never be the first person to meet a silently wrong netlist, because the first
 thing you will do is blame yourself.
 
@@ -205,7 +211,7 @@ So this page does not read as a list of grievances:
 
 - **Drawing.** Place, wire, name, and see the result immediately.
 - **Sub-circuits.** Build a half adder, name it, and drop it into a bigger circuit as one box —
-  which is the single most important idea in [Lab 04](labs/lab-04-full-adder.md), and the same
+  which is the single most important idea in [Lab 04](labs/lab-04-full-adder-overview.md), and the same
   idea DD102 calls *instantiation*.
 - **Combinational Analysis.** Type a truth table, get a circuit. Watching a machine do the
   translation you just did by hand is the point of

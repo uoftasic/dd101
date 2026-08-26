@@ -1,6 +1,6 @@
 # Lab 01 — Nand is enough
 
-Writeup: [`docs/labs/lab-01-nand-is-enough.md`](../../docs/labs/lab-01-nand-is-enough.md)
+Writeup: [`docs/labs/lab-01-nand-is-enough-overview.md`](../../docs/labs/lab-01-nand-is-enough-overview.md)
 
 This lab runs at [nandgame.com](https://nandgame.com/). Nothing here installs and nothing here
 executes — DD101 is browser work, so the "package" is a worksheet plus the reference numbers
@@ -72,4 +72,4 @@ profile, not a private window. There is no account.
 
 Your filled-in budget sheet. Nothing digital leaves nandgame — the string `verilog` does not
 appear anywhere in its program. The artifact that reaches DD102 is produced in
-[Lab 04](../../docs/labs/lab-04-full-adder.md), on paper, on purpose.
+[Lab 04](../../docs/labs/lab-04-full-adder-overview.md), on paper, on purpose.

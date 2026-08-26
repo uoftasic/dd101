@@ -1,6 +1,6 @@
 # Lab 04 — The full adder
 
-Writeup: [`docs/labs/lab-04-full-adder.md`](../../docs/labs/lab-04-full-adder.md)
+Writeup: [`docs/labs/lab-04-full-adder-overview.md`](../../docs/labs/lab-04-full-adder-overview.md)
 
 **This is the course artifact.** Everything else in DD101 exists to get you here with a drawing
 and eight rows on a piece of paper. DD102 opens by putting that paper next to an empty

@@ -5,7 +5,7 @@ wire to what?*
 
 This is a reference, not a lesson. The ideas are in
 [One gate is enough](guide/one-gate-is-enough.md) and the building is in
-[Lab 02](labs/lab-02-gates-from-one-gate.md). This page is the thing you print once and keep
+[Lab 02](labs/lab-02-gates-from-one-gate-overview.md). This page is the thing you print once and keep
 next to the keyboard for the rest of the track.
 
 Every number and every wiring list below was checked by running it. [How this card was
@@ -103,13 +103,13 @@ can always reconstruct the other four.
 
 Those last two rows in bold are worth more than the rest of this table put together.
 **XOR is a difference detector. XNOR is an equality detector.** One gate, two jobs: in
-[Lab 03](labs/lab-03-half-adder.md) XOR is how you add two bits, and every time you check a
+[Lab 03](labs/lab-03-half-adder-overview.md) XOR is how you add two bits, and every time you check a
 result against what it should have been, XOR is how you ask "are these different?" in one
 wire.
 
 ## Building each one out of NAND
 
-Nothing here is optional knowledge — [Lab 02](labs/lab-02-gates-from-one-gate.md) has you wire
+Nothing here is optional knowledge — [Lab 02](labs/lab-02-gates-from-one-gate-overview.md) has you wire
 all of these, and nandgame's first chapter walks the same road.
 
 Read it as a wiring list. Each line is one NAND gate; `NAND(x, y)` means "a NAND whose two
@@ -320,5 +320,5 @@ material; you are not expected to run any of it here.
   write into gates
 - [Binary and hex without tears](reference/binary-and-hex.md) — the other card, for when the
   wires start carrying numbers
-- [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate.md) — build all of these
+- [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate-overview.md) — build all of these
   yourself, with a checker

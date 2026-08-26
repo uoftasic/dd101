@@ -12,7 +12,7 @@ thing that happens in the next course.
 
 ## Prerequisites
 
-- [Lab 03](labs/lab-03-half-adder.md) finished — a working `half_adder` subcircuit with pins
+- [Lab 03](labs/lab-03-half-adder-overview.md) finished — a working `half_adder` subcircuit with pins
   labelled `a`, `b`, `carry`, `sum`, saved to a `.cv` file
 - A printer, or a phone camera, or a sheet of paper and a pen. **You will need one of these.**
 
@@ -42,7 +42,7 @@ adders can ever produce a carry — so an Or of the two carries is the carry out
 
 $$\text{full adder} \;=\; \text{half adder} + \text{half adder} + \text{Or}$$
 
-That is three blocks, and it is exactly the shape [Lab 01](labs/lab-01-nand-is-enough.md)
+That is three blocks, and it is exactly the shape [Lab 01](labs/lab-01-nand-is-enough-overview.md)
 scored at 3 components.
 
 ## Procedure
@@ -90,9 +90,10 @@ scored at 3 components.
   circuit agrees with your fingers eight times out of eight. That is the whole claim.
 
 - **Get the verdict.** Open
-  [`check.html`](https://uoftasic.com/dd101/check/full-adder.html)
-  from the lab package — double-click it, it runs in your browser with the network off — and
-  type your eight rows in.
+  [`check.html`](https://uoftasic.com/dd101/check/full-adder.html) — **it opens in a new tab,
+  nothing to download.** (The lab package ships the same file, so if you would rather have a
+  copy on your own machine you can double-click that one and it runs with the network off.)
+  Type your eight rows in.
 
   ```
   PASS — all 8 rows match the reference. This table is finished.
@@ -276,6 +277,6 @@ rows. Bring the paper.
 - [Lab package](https://github.com/uoftasic/dd101/tree/main/labs/lab-04-full-adder) ·
   [offline checker](https://uoftasic.com/dd101/check/full-adder.html) ·
   [printable worksheet](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/worksheet-full-adder.md)
-- Previous: [Lab 03 — The half adder](labs/lab-03-half-adder.md)
+- Previous: [Lab 03 — The half adder](labs/lab-03-half-adder-overview.md)
 - Stuck, or want someone to look at your drawing? [Team Discord](https://discord.gg/hrJnP5UsGz).
 - Next course: [DD102 — Digital Logic & FPGAs](https://uoftasic.com/dd102/).

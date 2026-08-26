@@ -2,21 +2,24 @@
 
 Logic from first principles: yes/no, gates, and how they compose into anything.
 
-Docsify course / lab template for the **UofT ASIC Team** (`uoftasic`). Published docs live under `./docs`; runnable labs, scripts, notebooks, and data stay in the repo root. Zero build for GitHub Pages — Markdown, MathJax, and images work out of the box.
+The first course in the UofT ASIC Team digital track (`uoftasic`). Published docs live under `./docs`; runnable labs, scripts, notebooks, and data stay in the repo root. Zero build for GitHub Pages — Markdown, MathJax, and images work out of the box.
 
 Org: [github.com/uoftasic](https://github.com/uoftasic)
 
 ## Live docs
 
-**This template:** https://uoftasic.com/course-template/
+**This course:** https://uoftasic.com/dd101/
 
 **Education hub:** https://edu.uoftasic.com/
 
-After Pages is enabled on a course repo created from this template:
+DD101 runs entirely in the browser — nandgame, CircuitVerse and Falstad CircuitJS. Nothing in
+this repo needs to be installed to take the course; `labs/` holds the printable worksheets and
+the offline truth-table checkers, which are also served from the site above.
 
-**https://uoftasic.com/dd101/**
+## Template provenance
 
-## Use this template
+DD101 was created from [uoftasic/course-template](https://github.com/uoftasic/course-template).
+The rest of this file is the template's own bootstrap documentation, kept for maintainers.
 
 1. On [uoftasic/course-template](https://github.com/uoftasic/course-template), click **Use this template** → create a repo named after the course id (e.g. `dd103`, `serdes-lab`).
 2. Clone and bootstrap:

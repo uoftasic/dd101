@@ -143,7 +143,7 @@ DD101, and motivated students disappear into it for a week. If you want that mat
 
 > There are two short side chapters, **Transistor level** (3 missions) and **Functional
 > completeness** (2 missions), sitting outside the main track. Those two *are* DD101 material —
-> [Lab 02](labs/lab-02-gates-from-one-gate.md) sends you to them on purpose.
+> [Lab 02](labs/lab-02-gates-from-one-gate-overview.md) sends you to them on purpose.
 
 ## How you know you succeeded
 

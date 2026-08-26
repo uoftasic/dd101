@@ -32,7 +32,7 @@ keeps your progress in this browser's local storage with no login, so the furthe
 more you have riding on one browser profile. Finish chapters in single sittings.
 
 The two short side chapters — **Transistor level** and **Functional completeness** — are DD101
-material rather than DD202 material, and [Lab 02](labs/lab-02-gates-from-one-gate.md) already
+material rather than DD202 material, and [Lab 02](labs/lab-02-gates-from-one-gate-overview.md) already
 sends you to them.
 
 ### nand2tetris

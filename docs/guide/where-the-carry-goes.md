@@ -122,11 +122,18 @@ Same table. Both correct. That is the rule from
 You are about to need the half adder twice. Do not draw it twice — CircuitVerse lets you build
 it once, name it, and drop it in as a single block.
 
-1. In your project, use **Circuit → New Circuit +** to create a second tab. Name it
-   `HalfAdder` and build the half adder from
-   [Adding one bit](guide/adding-one-bit.md) in it, with its Inputs and Outputs labelled.
-2. Switch to your main tab. Use **Circuit → Insert SubCircuit** and pick `HalfAdder`.
-   It arrives as one rectangle with `a`, `b`, `s` and `c` on its edges.
+1. **You already have this circuit.** [Lab 03](labs/lab-03-half-adder-overview.md) had you build it in
+   its own tab, named `half_adder`, with its pins labelled `a`, `b`, `carry` and `sum`. Open
+   that project. (If you are reading ahead: **Circuit → New Circuit +**, name it `half_adder`,
+   build the half adder from [Adding one bit](guide/adding-one-bit.md) in it, and label the
+   Inputs `a` and `b` and the Outputs `carry` and `sum`.)
+2. Switch to your main tab. Use **Circuit → Insert SubCircuit** and pick `half_adder`.
+   It arrives as one rectangle with `a`, `b`, `carry` and `sum` on its edges.
+
+   > **Use those four names exactly.** [Lab 04](labs/lab-04-full-adder-overview.md) asks for a
+   > `half_adder` block with pins `a`, `b`, `carry`, `sum`, and CircuitVerse identifies a
+   > subcircuit's pins by their labels. The algebra on this page still writes them `c` and
+   > `s` — same two wires, shorter names.
 3. Insert it a second time. Add an **Or Gate**. Wire it up as in the three steps above.
 
 > **⚠ Finish the inside before you wire the outside.** This one will cost you an evening if you
@@ -137,7 +144,7 @@ it once, name it, and drop it in as a single block.
 > wiring connections, then some of the wiring connections across different nodes or ports in
 > the integrated circuit schematic may be lost."*
 >
-> In plain terms: if you go back into the `HalfAdder` tab and move a pin after you have wired
+> In plain terms: if you go back into the `half_adder` tab and move a pin after you have wired
 > the block into your full adder, wires in the full adder can silently come undone. Not with an
 > error — they just stop being connected. Get the half adder's pins right first, then insert
 > it.

@@ -5,7 +5,7 @@ Lab package (offline checker + worksheet):
 
 **The question this lab answers:** *I proved it on a puzzle board — why am I doing it again?*
 
-Because you cannot keep what you built in [Lab 01](labs/lab-01-nand-is-enough.md). nandgame
+Because you cannot keep what you built in [Lab 01](labs/lab-01-nand-is-enough-overview.md). nandgame
 has no export and no print button; when you close the tab, the picture in your head is the
 only copy. DD102 opens by putting a drawing of yours on the desk next to an empty file, so
 somewhere in the next three labs you have to *make a drawing*.
@@ -20,7 +20,7 @@ problem whose answer you can already check.
 
 ## Prerequisites
 
-- [Lab 01](labs/lab-01-nand-is-enough.md) finished — all fourteen levels ✓ and a filled
+- [Lab 01](labs/lab-01-nand-is-enough-overview.md) finished — all fourteen levels ✓ and a filled
   budget sheet
 - A browser. **No account.** CircuitVerse has a *Sign In* button in the top right; you never
   need it. Drawing, simulating, exporting an image and saving to your own machine all work
@@ -178,7 +178,7 @@ $$\underbrace{1}_{\texttt{nand}} + \underbrace{1}_{\overline{a}} + \underbrace{1
   If yours works but took 5 or 6 gates, it is not wrong — it is the same thing that happened
   in Lab 01 when the dialog said *"(But it is possible to solve using fewer components.)"*
   Keep going; you will need this Xor again in
-  [Lab 03](labs/lab-03-half-adder.md), and a tidy one is easier to reuse.
+  [Lab 03](labs/lab-03-half-adder-overview.md), and a tidy one is easier to reuse.
 
 ### 6 — Keep it
 
@@ -203,7 +203,7 @@ CircuitVerse issue [#5328](https://github.com/CircuitVerse/CircuitVerse/issues/5
 *"Verilog Embed and Export Errors: Incorrect Logic and Contention Issues"* — has been open
 since **2025-01-17**, is still open, and is labelled *pending product review*. The bug is
 triggered by **editing a subcircuit's layout after wiring it**, which is precisely what you do
-in [Lab 03](labs/lab-03-half-adder.md) and [Lab 04](labs/lab-04-full-adder.md). The reporter's
+in [Lab 03](labs/lab-03-half-adder-overview.md) and [Lab 04](labs/lab-04-full-adder-overview.md). The reporter's
 example is a half adder, and the export it produced contains this line:
 
 ```verilog
@@ -216,7 +216,7 @@ a file that looks like Verilog, compiles like Verilog, and computes the wrong th
 A first-year should never be the first person to discover a silently wrong netlist, because
 the first thing you will do is blame yourself. Use CircuitVerse to draw and to simulate. Do
 not use it to generate code. The thing that crosses into DD102 is your drawing and your truth
-table, and [Lab 04](labs/lab-04-full-adder.md) explains why that is the right design rather
+table, and [Lab 04](labs/lab-04-full-adder-overview.md) explains why that is the right design rather
 than a workaround.
 
 ## Expected results
@@ -252,7 +252,7 @@ You are done when you can answer these in one sentence each:
 Print from here if you would rather not open the repo. Everything you need is on this page — you never have to download anything to finish this lab.
 
 Fill these in from your CircuitVerse circuits, by toggling. Then type them into
-[`check.html`](check.html) for the verdict.
+[`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html) for the verdict.
 
 Name: ______________________  Date: ____________
 
@@ -339,5 +339,5 @@ The second one is the copy that survives clearing browser data.
 - Stuck? [Team Discord](https://discord.gg/hrJnP5UsGz).
 - Read next: [The table is the design](guide/the-table-is-the-design.md) — why the table you
   filled in, not the drawing, is the thing that decides whether a circuit is right.
-- Next lab: [Lab 03 — The half adder](labs/lab-03-half-adder.md), where four gates stop being
+- Next lab: [Lab 03 — The half adder](labs/lab-03-half-adder-overview.md), where four gates stop being
   gates and start being arithmetic.

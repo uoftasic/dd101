@@ -7,7 +7,7 @@ Part of the **UofT ASIC Team** education materials. Published at **https://uofta
 
 ## The promise
 
-**Nothing in DD101 gets installed.** No Docker, no container, no downloads, no accounts, no
+**Nothing in DD101 gets installed.** No Docker, no container, nothing to install, no accounts, no
 command line. Four browser tabs and a sheet of paper. That is the entire tool story, and it
 holds for every page and every lab in the course.
 
@@ -55,9 +55,9 @@ The guide pages and the labs interleave. Read down this table.
 | Part | Guide | Lab |
 |------|-------|-----|
 | 0 | [Getting started](guide/getting-started.md) | — |
-| I — What digital is | [Why only two values?](guide/why-two-values.md) · [A gate is four transistors](guide/a-gate-is-four-transistors.md) · [One gate is enough](guide/one-gate-is-enough.md) | [Lab 01 — Nand is enough](labs/lab-01-nand-is-enough.md) · [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate.md) |
-| II — Drawing what you mean | [The table is the design](guide/the-table-is-the-design.md) | [Lab 03 — The half adder](labs/lab-03-half-adder.md) |
-| III — Building an adder | [Adding one bit](guide/adding-one-bit.md) · [Where the carry goes](guide/where-the-carry-goes.md) | [Lab 04 — The full adder](labs/lab-04-full-adder.md) |
+| I — What digital is | [Why only two values?](guide/why-two-values.md) · [A gate is four transistors](guide/a-gate-is-four-transistors.md) · [One gate is enough](guide/one-gate-is-enough.md) | [Lab 01 — Nand is enough](labs/lab-01-nand-is-enough-overview.md) · [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate-overview.md) |
+| II — Drawing what you mean | [The table is the design](guide/the-table-is-the-design.md) | [Lab 03 — The half adder](labs/lab-03-half-adder-overview.md) |
+| III — Building an adder | [Adding one bit](guide/adding-one-bit.md) · [Where the carry goes](guide/where-the-carry-goes.md) | [Lab 04 — The full adder](labs/lab-04-full-adder-overview.md) |
 | Wrap-up | [Your drawing is a specification](guide/your-drawing-is-a-specification.md) | — |
 
 Reference: [The gates, on one card](reference/the-gates.md) ·

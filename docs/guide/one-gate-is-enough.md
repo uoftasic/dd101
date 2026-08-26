@@ -353,8 +353,9 @@ process.
 
 You have just proved NAND is sufficient. Here is why nobody does it.
 
-The SKY130 standard cell library contains **428 cells**, covering **143 distinct functions**.
-Somebody could have shipped one. They shipped 143.
+The SKY130 standard cell library ships **428 cells** — **158 distinct cell types**, once you
+collapse the drive-strength variants (`and2_0`, `and2_1`, `and2_2`, `and2_4` are one type sold
+in four sizes). Somebody could have shipped one. They shipped 158.
 
 So run the same designs again with the blindfold off. The script is the same except that the
 mapper is handed the real library instead of a NAND-only kit:
@@ -440,12 +441,12 @@ Sufficiency tells you the floor exists. It does not tell you to live on it.
   majority. The first two are exactly the circuits you built by hand.
 - Yosys's XOR and the textbook's XOR **tied at 16** in the tool's own price list and differed by
   **exactly one 3.7536 µm² gate** in real silicon. Read the price list before you argue.
-- Real libraries ship **143 functions**, not one, because `xor2_1` is **8.7584 µm² and 10
+- Real libraries ship **158 cell types**, not one, because `xor2_1` is **8.7584 µm² and 10
   transistors** against **15.0144 µm² and 16 transistors** for the NAND version. Sufficiency is a
   proof, not a plan.
 - A cell's **name** is a human's note about what it was for. The tool matches on **function and
   area** — which is how a plain `a | b` came back as `lpflow_inputiso1p_1`.
 
-Next: [Lab 01 — NAND is enough](labs/lab-01-nand-is-enough.md), where you stop reading about it
+Next: [Lab 01 — NAND is enough](labs/lab-01-nand-is-enough-overview.md), where you stop reading about it
 and build a working circuit out of NANDs yourself, in a browser, with a checker that tells you
 the moment it is right.

@@ -1,6 +1,6 @@
 # Lab 03 — The half adder
 
-Writeup: [`docs/labs/lab-03-half-adder.md`](../../docs/labs/lab-03-half-adder.md)
+Writeup: [`docs/labs/lab-03-half-adder-overview.md`](../../docs/labs/lab-03-half-adder-overview.md)
 
 Browser work, in [CircuitVerse](https://circuitverse.org/simulator).
 
