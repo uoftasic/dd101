@@ -305,9 +305,9 @@ an "any of them" gate, correct on three rows out of four. That is trap 1 above, 
 it is exactly what a bug in real hardware looks like: not a crash, just a right answer to a
 question you did not ask.
 
-The SKY130 numbers came from the team workbench image `hpretl/iic-osic-tools:2026.04` — areas
+The SKY130 numbers came from the team workbench image `hpretl/iic-osic-tools:2026.08` — areas
 read out of `sky130_fd_sc_hd__tt_025C_1v80.lib`, transistor counts out of the PDK's own SPICE
-netlists, and the cell choices from Yosys 0.64 mapping each gate to the library. That is DD103's
+netlists, and the cell choices from Yosys 0.68 mapping each gate to the library. That is DD103's
 material; you are not expected to run any of it here.
 
 ## Related

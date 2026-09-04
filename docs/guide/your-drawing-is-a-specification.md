@@ -54,7 +54,7 @@ and it reports `36.284800`. Your arithmetic is right.
 
 ## What the tool actually builds
 
-Hand your full adder to a synthesis tool — the DD103 workbench runs Yosys 0.64 against the
+Hand your full adder to a synthesis tool — the DD103 workbench runs Yosys 0.68 against the
 sky130 library — and ask it for the same measurement. Here is the answer, as the tool prints
 it:
 
