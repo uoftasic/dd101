@@ -89,5 +89,6 @@ look harder: the carry is somewhere.
 *"I'll label things later."* Later is after you've wired everything, and by then the testbench
 can't see your circuit and the error message points at a component you're sure you built.
 
-Next: [Where the carry goes](guide/where-the-carry-goes.md): the three-input version, an eight-row
-table, and why adders are built in chains.
+Next: do [Lab 03](labs/lab-03-half-adder-overview.md), where you build this half adder and test it.
+Then read [Where the carry goes](guide/where-the-carry-goes.md): the three-input version, an
+eight-row table, and why adders are built in chains.
