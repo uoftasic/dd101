@@ -51,8 +51,9 @@ Time: about 1 hour 45 minutes.
    showed `L` here, that would be the bug.
 
 3. Click directly on the top input box. It flips from `L` to `H`. The output stays at `H`, and
-   the short piece of wire between the two lower transistors turns from grey to green: that
-   transistor has switched on and connected it up to the output.
+   the short piece of wire between the two lower transistors turns from grey to green: one of
+   those two transistors has switched on and connected that piece of wire up to the output, which
+   is still high.
 
 4. Click the second input box, so both read `H`. The output flips to `L`, and the whole path from
    the output down to ground turns grey, because it is now connected to 0 V.
@@ -87,12 +88,16 @@ almost no moving dots in any of the four states.
 
 You should see the NOR table (output `H`, `L`, `L`, `L`), and in the NMOS NAND, dots moving
 continuously from the 5 V rail through the resistor and both transistors into ground for as long
-as the output stays `L`. No input combination does that in the CMOS NAND.
+as the output stays `L`. No input combination does that in the CMOS NAND. That current is power
+the NMOS gate burns just to hold its answer;
+[Inside a CMOS gate](guide/a-gate-is-four-transistors.md#cmos-versus-nmos) explains why that
+decided which technology won.
 
 Stay in **Circuits ▸ Logic Families** for this part. The gate under **Draw ▸ Logic Gates, Input
 and Output ▸ Add NAND Gate**, and everything under **Circuits ▸ Combinational Logic**, are ideal
-symbols with no transistors inside, so they can't show you any of this. You'll use the
-Combinational Logic examples in Lab 02.
+symbols with no transistors inside, so they can't show you any of this. You'll come back to
+Falstad for the Combinational Logic examples in
+[Lab 02, Part 8](labs/lab-02-gates-from-one-gate-overview.md#part-8-compare-with-falstads-nand-only-circuits).
 
 ## Part 3: Open nandgame and build the NAND
 
@@ -155,7 +160,18 @@ order; nandgame locks a level until the ones before it are solved.
    `The current diagram does not comply with the specification.` and a table showing the input
    row that failed and what your circuit produced. Fix that row and press `Close`.
 
-3. When it is right, the completion dialog reports two counts, like this:
+   A different message means you made a loop, where an output feeds back into its own input
+   chain:
+
+   ```
+   Component did not reach a stable state. Output is oscillating between 1 and 0
+   ```
+
+   That circuit has no stable answer, so the simulator gives up rather than show you a wrong one.
+   On your sheet, answer: what does this message tell you that a wrong truth table would not?
+
+3. When it is right, the completion dialog reports two counts. This example is the full adder
+   you'll build in Part 5:
 
    ```
    3 components used.  13 nand gates in total.
@@ -177,9 +193,9 @@ order; nandgame locks a level until the ones before it are solved.
    unlocks. It tells you a cheaper design exists. Don't move on from a bracketed verdict unless
    you've decided, on purpose, that you don't care.
 
-4. Write both counts on your budget sheet before you click `Next level`. The numbers stay on
-   screen for about two seconds after that, and the sheet is the only record you'll have. Its
-   two target columns are nandgame's own best results, taken from its level data.
+4. Write both counts on your budget sheet before you click `Next level`. The numbers are on
+   screen for about two seconds and then they're gone, and the sheet is the only record you'll
+   have. Its two target columns are nandgame's own best results, taken from its level data.
 
 5. On your sheet, answer: why can a NAND gate build an inverter, when an AND gate cannot?
 
@@ -199,10 +215,6 @@ If you get stuck:
 
 - **Level Help** reopens the level's explanation. Below the specification is a hint hidden
   behind `(Click to reveal)`. It's a real hint, not the answer.
-- `Component did not reach a stable state. Output is oscillating between 1 and 0` means you made
-  a loop: an output feeds back into its own input chain. That circuit has no stable answer, so
-  the simulator gives up rather than show you a wrong one. On your sheet, answer: what does this
-  message tell you that a wrong truth table would not?
 - `Skip level` moves you to the next level without marking this one complete. You get no ✓, and
   because the gate counter works by expanding your own solutions all the way down, every later
   level that uses the skipped block can no longer give you a NAND total. It says this instead:
@@ -239,8 +251,9 @@ toolbox so that you can do exactly that, with three blocks.
 3. Find the 4. Look at where the two carries come from. Inside a 5-gate half adder, the first
    thing that happens is `n = nand(a, b)`, and the carry out is that signal inverted: one extra
    NAND that does nothing but flip a bit. You have two of those, so that's 2 gates. Then the Or
-   spends 3 more gates combining them. That's five gates computing `or(not x, not y)`, and by De
-   Morgan's law `or(not x, not y)` is `nand(x, y)`, which is one gate.
+   spends 3 more gates combining them. Call the two half adders' internal `n` signals `x` and
+   `y`. That's five gates computing `or(not x, not y)`, and by De Morgan's law `or(not x, not y)`
+   is `nand(x, y)`, which is one gate.
 
    $$\underbrace{2}_{\text{two carry inverters}} + \underbrace{3}_{\text{the OR}} \;-\; \underbrace{1}_{\text{one nand}} \;=\; 4
    \qquad\qquad 13 - 4 = 9$$
@@ -286,7 +299,8 @@ You're done when:
 Fill in the tally on the sheet. Both numbers count things you finished; neither is a grade, and
 nobody marks this lab. Keep the sheet: Lab 02 compares your CircuitVerse gate counts against it.
 
-nandgame has no export. The string `verilog` appears nowhere in its program. Third-party
+Someone may tell you to export your nandgame designs to Verilog and skip DD102's typing. nandgame
+has no export. The string `verilog` appears nowhere in its program. Third-party
 converters exist; one was tested against the team toolchain, and the design it produced optimises
 away to zero cells, because the clock it generates is a simulation-only oscillator with no
 connection to the outside world. Nothing digital crosses from DD101 into DD102 anyway: what you
