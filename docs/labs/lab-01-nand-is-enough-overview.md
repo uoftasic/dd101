@@ -1,327 +1,333 @@
-# Lab 01 — Nand is enough
+# Lab 01: NAND gates in Falstad and nandgame
 
-Lab package (worksheet + reference numbers):
-[`labs/lab-01-nand-is-enough/`](https://github.com/uoftasic/dd101/tree/main/labs/lab-01-nand-is-enough).
+You'll open a real CMOS NAND gate in a circuit simulator and watch its four transistors switch.
+Then you'll play the first fourteen levels of nandgame: build a NAND out of two relays, build
+every other gate and an adder out of NANDs, and write down what each one cost.
 
-**The question this lab answers:** *If a computer is made of switches, how many different
-kinds of switch do you actually need?*
+Lab package (the printable budget sheet):
+[`labs/lab-01-nand-is-enough/`](https://github.com/uoftasic/dd101/tree/main/labs/lab-01-nand-is-enough)
 
-The honest answer is **one**, and you are not going to believe it until you have built the
-second thing out of the first thing with your own hands. That is what this afternoon is for.
+## Before you start
 
-You are going to play [nandgame.com](https://nandgame.com/). It gives you a NAND gate and
-nothing else, and asks you to build an inverter. Then it takes your inverter and asks for an
-AND. Then an OR, an XOR, an adder. Every level's toolbox is made of the things you built in
-the previous levels, all the way down to two electric relays.
+- Finish [IC101](https://uoftasic.com/ic101/).
+- Read [Getting started](guide/getting-started.md), [Why only two values?](guide/why-two-values.md)
+  and [Inside a CMOS gate](guide/a-gate-is-four-transistors.md).
+- You need a browser and nothing else: no install, no account, no download. Use a laptop, or a
+  tablet held sideways.
+- Print the [NAND budget sheet](labs/lab-01-nand-is-enough-overview.md#printable-nand-budget-sheet)
+  at the bottom of this page, or copy it into a notes file. You fill in one row per nandgame
+  level.
 
-Nobody grades this. The game does the checking, and it does it better than a grader would.
+Time: about 1 hour 45 minutes.
 
-## Prerequisites
+## Part 1: Open a CMOS NAND gate
 
-- [IC101](https://uoftasic.com/ic101/) complete
-- A browser. **Nothing installs.** No account, no sign-in, no download.
-- A laptop, or a tablet held sideways. Read [Getting started](guide/getting-started.md) first
-  if you have not.
+1. Open the CMOS NAND example in Paul Falstad's CircuitJS, a full analog circuit simulator that
+   runs in a browser tab:
 
-## Objectives
+   **<https://www.falstad.com/circuit/circuitjs.html?startCircuit=cmosnand.txt>**
 
-- Build every basic logic gate out of NAND gates, and know why that is possible
-- Read a machine's verdict on your own circuit — pass, fail, and *"pass, but"*
-- Predict a gate count, be wrong, and account for the difference exactly
-- Produce a **filled-in NAND budget sheet** you keep for the rest of the course
+   The `?startCircuit=` part tells CircuitJS which of its built-in examples to open. If the link
+   stops working, use the menu instead: **Circuits ▸ Logic Families ▸ CMOS ▸ CMOS NAND**.
 
-## Theory (short)
+   Use this link rather than Falstad's tidier page for the same example,
+   `falstad.com/circuit/e-cmosnand.html`. That page embeds the simulator in a fixed 640 × 500
+   frame with `hideMenu=true` in its URL, so the menu bar is missing, and Part 2 needs the menus.
 
-A NAND gate is an AND followed by a NOT: its output is `0` **only** when both inputs are `1`.
+2. Before you click anything, compare the screen with this list:
 
-$$\text{nand}(a,b) = \overline{a \cdot b}$$
+   - The canvas is black. That is the default.
+   - There are four transistor symbols: two across the top, two stacked below them.
+   - A 5 V rail runs across the top and a ground symbol sits at the bottom. Falstad's logic
+     examples run at 5 V, which is what logic chips ran on for decades. SKY130 runs at 1.8 V; the
+     circuit works the same way.
+   - On the left are two small boxes, both showing `L`. These are the inputs. This example
+     doesn't label them `A` and `B`.
+   - On the right is one box showing `H`. That is the output.
+   - Wire colour shows voltage: green for a positive voltage, grey for zero. Dots moving along a
+     wire show current.
 
-Tie both inputs together and $\text{nand}(a,a) = \overline{a}$ — you just built a NOT out of a
-NAND. Invert a NAND's output and you have AND. Invert both of a NAND's *inputs* and you have
-OR. Keep going and you reach an adder.
+   Both inputs at `L` with the output at `H` is correct: NAND of 0 and 0 is 1. If the output
+   showed `L` here, that would be the bug.
 
-A gate you can build everything else from is called **functionally complete**. NAND is one.
-So is NOR. AND on its own is not, and neither is OR — no arrangement of them can ever produce
-an inversion. That is the whole reason NAND is the atom and not something friendlier-looking.
+3. Click directly on the top input box. It flips from `L` to `H`. The output stays at `H`, and
+   the short piece of wire between the two lower transistors turns from grey to green: that
+   transistor has switched on and connected it up to the output.
 
-## Procedure
+4. Click the second input box, so both read `H`. The output flips to `L`, and the whole path from
+   the output down to ground turns grey, because it is now connected to 0 V.
 
-Open [nandgame.com](https://nandgame.com/) and start at the first level. Do them in order —
-the game locks levels until their prerequisites are solved.
+5. Toggle the inputs through all four combinations and write down the output for each. Watch for
+   moving dots while you do it.
 
-### 1 — The map, and where you stop
+6. Follow the wire out of each input box with your eyes. Each one goes to two transistors: one in
+   the top pair and one in the bottom pair.
 
-nandgame does not use the word "chapter". The left tab bar has **Solve Level** and **Levels**;
-click **Levels** and you see the *Computer* track split into six named groups.
+You should see the NAND table (output `H`, `H`, `H`, `L` for inputs `LL`, `LH`, `HL`, `HH`) and
+almost no moving dots in any of the four states.
+[Inside a CMOS gate](guide/a-gate-is-four-transistors.md) explains both.
 
-**You do the first three groups. Fourteen levels. Then you stop.**
+## Part 2: Compare a NOR and an NMOS NAND
 
-| # | Group | Levels, in order |
-|---|---|---|
-| 1 | **Logic Gates** | Nand · Invert · And · Or · Xor |
-| 2 | **Arithmetics** | Half Adder · Full Adder · Multi-bit Adder · Increment · Subtraction · Equal to Zero · Less than Zero |
-| 3 | **Switching** | Selector · Switch |
-| 4 | ~~Arithmetic Logic Unit~~ | *stop before this one* |
-| 5 | ~~Memory~~ | |
-| 6 | ~~Processor~~ | |
+1. Open **Circuits ▸ Logic Families ▸ CMOS ▸ CMOS NOR**, or
+   <https://www.falstad.com/circuit/circuitjs.html?startCircuit=cmosnor.txt>.
 
-**Why stop.** Group 5 is called Memory, and its levels are SR Latch → D Latch → Data Flip-Flop
-→ Register → Counter → RAM. Those are *clocked* circuits: things whose output depends on what
-happened a moment ago, not just on what the inputs are right now. Everything in groups 1–3 is
-**combinational** — the output is a pure function of the inputs, and a truth table describes it
-completely. That is the only kind of circuit DD101 is about.
+2. Count the transistors. There are four again, and again both inputs start at `L` with the
+   output at `H`. This time the top two are chained one above the other, and the bottom two sit
+   side by side, each with its own ground symbol.
 
-Clocked logic is DD102's and DD103's job, with a simulator, a waveform viewer, and real
-flip-flops out of a real process. Learning it here first, in a puzzle, means learning a picture
-you would later have to unlearn. Group 4 builds a 16-bit ALU, which is a computer-architecture
-topic and not a first-afternoon one.
+3. Toggle through all four input combinations and write down the output.
 
-You lose nothing by stopping at fourteen. Come back for the rest after DD103, when it will be
-a victory lap instead of a cliff.
+4. Open **Circuits ▸ Logic Families ▸ NMOS ▸ NMOS NAND**. It has the same truth table, built from
+   two transistors and one 5 kΩ resistor.
 
-### 2 — How to read the verdict
+5. Set both inputs to `H`, so the output goes to `L`, and watch the dots.
 
-This is the part that matters, because there is no instructor. nandgame ships its own
-testbench: every level has a fixed set of input combinations and the correct output for each,
-and the button runs your diagram against all of them.
+6. Go back to the CMOS NAND and look for an input combination that makes dots flow the same way.
 
-- **The button is `Check solution`.** (Its own hover text: *"Click here when you believe you
-  have designed the component correctly."*)
+You should see the NOR table (output `H`, `L`, `L`, `L`), and in the NMOS NAND, dots moving
+continuously from the 5 V rail through the resistor and both transistors into ground for as long
+as the output stays `L`. No input combination does that in the CMOS NAND.
 
-- **If it is wrong**, you get a dialog headed **`Level is not correct.`** with the line
-  **`The current diagram does not comply with the specification.`**, then a table showing the
-  input row that failed and what your circuit produced. Fix that row. Press `Close`.
+Stay in **Circuits ▸ Logic Families** for this part. The gate under **Draw ▸ Logic Gates, Input
+and Output ▸ Add NAND Gate**, and everything under **Circuits ▸ Combinational Logic**, are ideal
+symbols with no transistors inside, so they can't show you any of this. You'll use the
+Combinational Logic examples in Lab 02.
 
-- **If it is right**, you get **`Level successfully completed!`** and a `Next level` button,
-  and the level picks up a **✓** in the **Levels** list. A level you have opened but not
-  finished shows a pencil instead.
+## Part 3: Open nandgame and build the NAND
 
-- **Two messages that mean you wired something impossible, not something wrong:**
+1. Open <https://nandgame.com/>. There is no account and no download.
 
-  ```
-  Component did not reach a stable state. Output is oscillating between 1 and 0
-  ```
+2. The tab bar on the left has **Solve Level** and **Levels**. Click **Levels**. You see the
+   *Computer* track split into six named groups. You'll do the first three, fourteen levels in
+   all, and then stop:
 
-  means you made a loop — an output feeding back into its own input chain. There is no such
-  thing as a stable answer for that circuit, so the simulator gave up rather than lying to you.
+   | # | Group | Levels, in order |
+   |---|---|---|
+   | 1 | **Logic Gates** | Nand · Invert · And · Or · Xor |
+   | 2 | **Arithmetics** | Half Adder · Full Adder · Multi-bit Adder · Increment · Subtraction · Equal to Zero · Less than Zero |
+   | 3 | **Switching** | Selector · Switch |
+   | 4 | ~~Arithmetic Logic Unit~~ | *stop before this one* |
+   | 5 | ~~Memory~~ | |
+   | 6 | ~~Processor~~ | |
 
-  ```
-  Short circuit by connecting ground (0) directly to V (1)
-  ```
+   Everything in groups 1–3 is **combinational**: the output is a pure function of the inputs
+   right now, and a truth table describes it completely. That is the only kind of circuit DD101
+   covers. Group 5, Memory, runs SR Latch → D Latch → Data Flip-Flop → Register → Counter → RAM.
+   Those are clocked circuits, whose output depends on what happened a moment ago. DD102 and
+   DD103 teach clocked logic with a simulator, a waveform viewer and real flip-flops from a real
+   process, and learning it first from a puzzle would give you a picture you'd later have to
+   unlearn. Group 4 builds a 16-bit ALU, which is a computer-architecture topic.
 
-  only happens in the very first level, where you are still working with relays and there is a
-  power rail to short.
+   The rest of the game is worth coming back to after DD103.
+   [Where to go deeper](reference/where-to-go-deeper.md) says more about it. Two short side
+   groups outside the main track, **Transistor level** (3 levels) and **Functional completeness**
+   (2 levels), are DD101 material if you want extra practice.
 
-- **Stuck?** The **`Level Help`** button opens the level's explanation again. Below the
-  specification there is a spoiler, hidden behind **`(Click to reveal)`** — a real hint, not
-  the answer.
+3. Open the first level, **Nand**. You get a toolbox of components, a blue work area and a task
+   about **relays**, which are electrically operated switches: wire two of them so that the
+   output goes low only when both inputs are high.
 
-  There is also a `Skip level` button, and it is worth knowing exactly what it does: it moves
-  you to the next level **without marking this one complete**. No ✓, and — because the gate
-  counter in step 3 works by expanding your own solutions all the way down — every later level
-  that uses the skipped block stops being able to give you a number at all. It says this
-  instead:
+4. Build it and press **Check solution**. If you get
+   `Short circuit by connecting ground (0) directly to V (1)`, you've wired the power rail
+   straight to ground. That message only appears in this first level, because it's the only one
+   where you work with relays and a power rail.
+
+You should see `Level successfully completed!` with a `Next level` button, the line
+`This is the simplest possible solution!` (two relays is the minimum), and a ✓ next to Nand in
+the **Levels** list. A level you have opened but not finished shows a pencil instead.
+
+nandgame keeps your progress in this browser's local storage, under keys beginning
+`NandGame:Levels`, and has no login to recover it from. A private window, cleared site data, a
+different browser or a shared lab computer all start you back at level one. Finish a group in one
+sitting, on your own laptop.
+
+## Part 4: Build the logic gates and the half adder
+
+Each level's toolbox is made of the components you built in earlier levels. Do the levels in
+order; nandgame locks a level until the ones before it are solved.
+
+1. Build the next level, **Invert**, and press **Check solution**. Its hover text says *"Click
+   here when you believe you have designed the component correctly."* nandgame runs your diagram
+   against a fixed set of input combinations, the same way a testbench does.
+
+2. If the circuit is wrong, you get a dialog headed `Level is not correct.` with the line
+   `The current diagram does not comply with the specification.` and a table showing the input
+   row that failed and what your circuit produced. Fix that row and press `Close`.
+
+3. When it is right, the completion dialog reports two counts, like this:
+
+   ```
+   3 components used.  13 nand gates in total.
+   ```
+
+   The first is how many blocks you placed. The second is what the design would cost if every
+   block were expanded all the way down into the NAND gates you built it from: your inverter is
+   1 NAND, your Xor is however many NANDs your Xor turned out to be, and so on. Then comes one
+   verdict sentence:
+
+   | The game says | It means |
+   |---|---|
+   | `This is optimal!` | Your NAND total is the best known. Done. |
+   | `This uses the fewest possible components. (But it is possible to solve with a lower total of nand-gates.)` | You used the fewest blocks, but a cheaper arrangement exists underneath. |
+   | `(But it is possible to solve using fewer components.)` | There is a smaller design. |
+   | `This is the simplest possible solution!` | Fewest components, on a level where nandgame doesn't count NAND gates (Nand, Increment, Subtraction, Less than Zero). |
+
+   A verdict in brackets is not a failure: the level still gets its ✓ and the next one still
+   unlocks. It tells you a cheaper design exists. Don't move on from a bracketed verdict unless
+   you've decided, on purpose, that you don't care.
+
+4. Write both counts on your budget sheet before you click `Next level`. The numbers stay on
+   screen for about two seconds after that, and the sheet is the only record you'll have. Its
+   two target columns are nandgame's own best results, taken from its level data.
+
+5. On your sheet, answer: why can a NAND gate build an inverter, when an AND gate cannot?
+
+6. Build **And**, **Or** and **Xor** the same way, recording each one.
+
+7. Build **Half Adder**. nandgame calls its two outputs `h` and `l`, for high bit and low bit.
+   The rest of this course, and DD102's SystemVerilog, calls them `carry` and `sum`: `h` is
+   `carry`.
+
+8. On your sheet, answer: your Xor cost 4 NAND gates and your Half Adder cost 5. What is the
+   fifth gate doing?
+
+You should see a ✓ on all five Logic Gates levels and on Half Adder, with six rows filled in on
+your sheet.
+
+If you get stuck:
+
+- **Level Help** reopens the level's explanation. Below the specification is a hint hidden
+  behind `(Click to reveal)`. It's a real hint, not the answer.
+- `Component did not reach a stable state. Output is oscillating between 1 and 0` means you made
+  a loop: an output feeds back into its own input chain. That circuit has no stable answer, so
+  the simulator gives up rather than show you a wrong one. On your sheet, answer: what does this
+  message tell you that a wrong truth table would not?
+- `Skip level` moves you to the next level without marking this one complete. You get no ✓, and
+  because the gate counter works by expanding your own solutions all the way down, every later
+  level that uses the skipped block can no longer give you a NAND total. It says this instead:
 
   ```
   Mission XOR is not completed, so the total number of gates could not be counted.
   ```
 
-  That is not a bug and not a scolding; the count genuinely does not exist. Nothing in groups
-  1–3 needs the skip button. Use the spoiler.
+  Nothing in groups 1–3 needs the skip button. Use the hint.
 
-> **Where your progress lives.** In this browser's local storage, under keys beginning
-> `NandGame:Levels`. That means: same browser, same profile, no private window, and clearing
-> site data wipes it. There is no account and nothing to log into.
+## Part 5: Predict the full adder
 
-### 3 — The number the game gives you for free
+A full adder adds three bits: `a`, `b`, and a carry `c` coming in. The standard way to build one
+is two half adders and an Or. nandgame puts your own `add` (half adder) block in the Full Adder
+toolbox so that you can do exactly that, with three blocks.
 
-When you finish a level, the completion dialog reports two counts and then one sentence. The
-counts look like this:
+1. Before you build it, fill in the "Full adder prediction" box on your sheet. You solved Half
+   Adder at 5 NAND gates and Or at 3, so write down the total you expect for two half adders and
+   an Or:
 
-```
-3 components used.  13 nand gates in total.
-```
+   $$5 + 5 + 3 = 13$$
 
-The first is how many blocks you dragged out. The second is what your design would cost **if
-every block were expanded all the way down into the raw NAND gates you built it from** — your
-inverter is 1 NAND, your XOR is however many NANDs *your* XOR turned out to be, and so on
-recursively. It is the true price of your design.
+2. Build it from two half adders and an Or, and press **Check solution**.
 
-Then one of three sentences, which are the actual verdict:
+   You should see `3 components used.` and `13 nand gates in total.`, so your arithmetic was
+   right, followed by:
 
-| The game says | It means |
-|---|---|
-| `This is optimal!` | Your NAND total is the best known. Done. |
-| `This uses the fewest possible components. (But it is possible to solve with a lower total of nand-gates.)` | You wired it with the fewest blocks, but a cheaper arrangement exists underneath. |
-| `(But it is possible to solve using fewer components.)` | There is a smaller design. |
+   ```
+   This uses the fewest possible components. (But it is possible to solve with a lower total of nand-gates.)
+   ```
 
-**Here are the targets.** These come from nandgame's own level data, not from us:
+   The target is 9, so you are 4 gates over.
 
-| # | Group | Level | Fewest components | Fewest NAND gates |
-|---|-------|-------|------------------:|------------------:|
-| 1 | Logic Gates | Nand | 2 relays | — you are building the NAND |
-| 2 | | Invert | 1 | **1** |
-| 3 | | And | 2 | **2** |
-| 4 | | Or | 3 | **3** |
-| 5 | | Xor | 3 | **4** |
-| 6 | Arithmetics | Half Adder | 2 | **5** |
-| 7 | | Full Adder | 3 | **9** |
-| 8 | | Multi-bit Adder | 2 | **18** |
-| 9 | | Increment | 2 | — not tracked |
-| 10 | | Subtraction | 3 | — not tracked |
-| 11 | | Equal to Zero | 4 | **10** |
-| 12 | | Less than Zero | **0** | — not tracked |
-| 13 | Switching | Selector | 4 | **4** |
-| 14 | | Switch | 3 | **4** |
+3. Find the 4. Look at where the two carries come from. Inside a 5-gate half adder, the first
+   thing that happens is `n = nand(a, b)`, and the carry out is that signal inverted: one extra
+   NAND that does nothing but flip a bit. You have two of those, so that's 2 gates. Then the Or
+   spends 3 more gates combining them. That's five gates computing `or(not x, not y)`, and by De
+   Morgan's law `or(not x, not y)` is `nand(x, y)`, which is one gate.
 
-- **Try this:** Write your two numbers into the
-  [NAND budget sheet](https://github.com/uoftasic/dd101/blob/main/labs/lab-01-nand-is-enough/worksheet-nand-budget.md)
-  as you go, before you click `Next level`. It takes five seconds a level and it is the only
-  record you will have.
+   $$\underbrace{2}_{\text{two carry inverters}} + \underbrace{3}_{\text{the OR}} \;-\; \underbrace{1}_{\text{one nand}} \;=\; 4
+   \qquad\qquad 13 - 4 = 9$$
 
-- **Why an engineer cares:** "It works" is the beginning of the question, not the end of it.
-  Every design you ever hand over gets weighed — in gates here, in square micrometres in
-  DD103. The habit of writing the cost down next to the answer starts now, on a puzzle, where
-  it costs you nothing.
+4. Rebuild the full adder from raw NAND gates, feeding the two internal signals straight into one
+   final NAND, and press **Check solution** again.
 
-### 4 — Predict, then be wrong: the full adder
+5. On your sheet, answer: "fewest components" and "fewest NAND gates" disagree on the full adder.
+   Which one would a chip factory charge you for?
 
-Do **Half Adder** first, then stop before you click `Check solution` on **Full Adder**.
+You should see `This is optimal!` at 9 NAND gates.
 
-A full adder adds three bits: `a`, `b`, and a carry `c` coming in. The standard way to build
-one is two half adders and an OR, and nandgame hands you your own `add` (half adder) block in
-the Full Adder toolbox precisely so you can do that. Three blocks.
+Your 13-gate version wasn't wrong. It was the fewest blocks, which is what a person wants to
+read. The 9-gate version is the fewest gates, which is what silicon charges you for. In DD103
+you'll watch a synthesizer make this trade for you.
 
-- **Try this:** You solved Half Adder at **5** NAND gates and Or at **3**. Two half adders and
-  an OR. **Write down the NAND total you expect** before you press the button.
+## Part 6: Finish Arithmetics and Switching
 
-$$5 + 5 + 3 = 13$$
+1. Solve **Multi-bit Adder**, **Increment**, **Subtraction** and **Equal to Zero**, recording
+   each one.
 
-- **What you should see:** `3 components used.` and `13 nand gates in total.` — your
-  arithmetic was right — followed by:
+2. **Less than Zero** (level 12) hands you a 16-bit signed number and asks whether it is
+   negative. Before you build anything, ask what would have to be computed. In two's complement a
+   number is negative exactly when its top bit is `1`, so the answer is already on a wire. Drop in
+   a splitter and connect bit 15 to the output.
 
-  ```
-  This uses the fewest possible components. (But it is possible to solve with a lower total of nand-gates.)
-  ```
+   You should see `0 components used.` followed by
+   `(Not counting splitter which does not contain any logic.)`. A splitter decides nothing; it
+   relabels wires you already had. Two's complement was designed so that this test is free.
+   [Binary and hex](reference/binary-and-hex.md) explains why the top bit is the sign.
 
-  The target in the table above is **9**. You are **4** gates over, and the game just told you
-  so without telling you why.
+3. Solve **Selector** and **Switch**. Then stop.
 
-- **What the 4 is.** Look at where your two carries come from. Inside a 5-gate half adder,
-  the first thing that happens is `n = nand(a, b)`, and the carry out is that signal
-  *inverted* — one extra NAND doing nothing but flipping a bit. You have two of those, so two
-  gates. Then you spend an OR — 3 more gates — combining them. Five gates to compute
-  `or(not x, not y)`.
+You should see a ✓ on all fourteen levels of Logic Gates, Arithmetics and Switching.
 
-  But `or(not x, not y)` **is** `nand(x, y)`. That is De Morgan's law, and it is one gate.
+## Finishing
 
-$$\underbrace{2}_{\text{two carry inverters}} + \underbrace{3}_{\text{the OR}} \;-\; \underbrace{1}_{\text{one nand}} \;=\; 4
-\qquad\qquad 13 - 4 = 9$$
+You're done when:
 
-  Rebuild the full adder from raw NAND gates, feed the two internal signals straight into one
-  final NAND, and the dialog says `This is optimal!` at **9**.
+- the **Levels** list shows a ✓ on all fourteen levels of groups 1–3, and
+- your budget sheet has fourteen filled rows, the full adder box and the four answers.
 
-- **Why an engineer cares:** Your 13-gate version was not wrong and it was not sloppy — it was
-  the fewest *blocks*, which is what a human wants to read. The 9-gate version is the fewest
-  *gates*, which is what silicon charges you for. Those are two different definitions of
-  "best", they disagree, and a tool that reports both is telling you something real. In DD103
-  you will watch a synthesizer make exactly this trade on your behalf, and you will already
-  know what it is doing.
+Fill in the tally on the sheet. Both numbers count things you finished; neither is a grade, and
+nobody marks this lab. Keep the sheet: Lab 02 compares your CircuitVerse gate counts against it.
 
-> **The reflex to keep:** if a completion dialog says *"(But it is possible to…)"*, there is a
-> number you have not found yet. Do not move on from a level whose verdict starts with a
-> bracket unless you have decided, on purpose, that you do not care.
+nandgame has no export. The string `verilog` appears nowhere in its program. Third-party
+converters exist; one was tested against the team toolchain, and the design it produced optimises
+away to zero cells, because the clock it generates is a simulation-only oscillator with no
+connection to the outside world. Nothing digital crosses from DD101 into DD102 anyway: what you
+take forward is the paper drawing you make in
+[Lab 04](labs/lab-04-full-adder-overview.md), and typing it out is DD102's first lesson.
 
-### 5 — The zero-component level
+Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
 
-**Less than Zero** is the twelfth level, at the end of Arithmetics. It hands you a 16-bit
-signed number and asks whether it is negative.
+Next: read [Building every gate from NAND](guide/one-gate-is-enough.md), then do
+[Lab 02](labs/lab-02-gates-from-one-gate-overview.md), where you build the same gates again in a
+tool that lets you keep the drawing.
 
-- **Try this:** Before you build anything, ask what would have to be *computed*.
+## Printable NAND budget sheet
 
-- **What you should see:** nothing, because there is nothing to compute. In two's complement,
-  a number is negative exactly when its top bit is `1`. The answer is already a wire. Drop in a
-  splitter and connect bit 15 to the output.
+This is the same sheet as
+[`worksheet-nand-budget.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-01-nand-is-enough/worksheet-nand-budget.md)
+in the lab package, so you can print it from here.
 
-  The completion dialog reports **`0 components used.`** and adds
-  **`(Not counting splitter which does not contain any logic.)`** A splitter does not decide
-  anything; it just re-labels the wires you already had.
-
-- **Why an engineer cares:** The cheapest circuit is the one you did not build. Half of digital
-  design is noticing that the thing you were about to compute is already sitting there in the
-  representation you chose. Two's complement was *designed* so that this level is free.
-
-## The dead end
-
-Somebody will tell you to export your nandgame designs to Verilog and skip DD102's typing.
-
-**There is no export.** The string `verilog` appears **zero** times in nandgame's entire
-program — we checked the shipped bundle. Third-party converters exist; one was tested against
-our own toolchain and the design it produced optimises away to **zero cells**, because the
-clock it generates is a simulation-only oscillator with no connection to the outside world.
-
-That is fine, because **the thing that crosses from DD101 into DD102 is a drawing on paper.**
-Not a file. [Lab 04](labs/lab-04-full-adder-overview.md) explains why, and DD102 opens by putting your
-sheet of paper next to an empty `full_adder.sv`. Typing it out **is** the next course's first
-lesson. A tool that did it for you would not be a bridge, it would be a detour around the
-thing you came for.
-
-## Expected results
-
-You are done when the **Levels** list shows a **✓** on all fourteen levels of Logic Gates,
-Arithmetics and Switching, and your budget sheet has fourteen filled rows.
-
-There is no score and no passing mark. What there is:
-
-```
-Levels finished:  ___ of 14
-Levels where the game said "This is optimal!":  ___ of 14
-```
-
-Both numbers are counts of things you completed. Neither is a grade.
-
-Answer these in one sentence each, from your own sheet:
-
-1. Why can a NAND gate build an inverter, when an AND gate cannot?
-2. Your Xor cost 4 NAND gates. Your Half Adder cost 5. What is the fifth gate doing?
-3. What is the difference between "fewest components" and "fewest NAND gates", and which one
-   would a chip factory charge you for?
-4. What does `Component did not reach a stable state` tell you that a wrong truth table would
-   not?
-
-> **A naming difference to notice now**, because it will save you a confused minute later.
-> nandgame calls the half adder's two outputs **`h`** and **`l`** — high bit and low bit.
-> Everywhere else in this course, and in DD102's SystemVerilog, they are called **`carry`** and
-> **`sum`**. Same two wires, same two bits, read as a two-digit binary number. `h` is `carry`.
-
-
-## The blank worksheet
-
-Print from here if you would rather not open the repo. Everything you need is on this page — you never have to download anything to finish this lab.
-
-**Print this, or copy it into a notes file.** Fill a row in as you finish each level, *before*
-you click `Next level` — the numbers are on screen for about two seconds and then they are
-gone.
+Fill in a row as you finish each level, before you click `Next level`. The numbers are on screen
+for about two seconds after that.
 
 Name: ______________________  Started: ____________  Finished: ____________
 
-The two right-hand columns are nandgame's own targets. Yours match, or they do not; that is the
-whole verdict, and nobody else has to see it.
+The two target columns are nandgame's own best results. The last column asks whether you got the
+best verdict: `This is optimal!`, or `This is the simplest possible solution!` on the four levels
+where nandgame doesn't count NAND gates.
 
-### Group 1 — Logic Gates
+### Group 1: Logic Gates
 
-| # | Level | Your components | Your NAND total | Target components | Target NANDs | `This is optimal!`? |
-|---|-------|-----------------|-----------------|------------------:|-------------:|---------------------|
+| # | Level | Your components | Your NAND total | Target components | Target NANDs | Best verdict? |
+|---|-------|-----------------|-----------------|------------------:|-------------:|---------------|
 | 1 | Nand | | | 2 relays | — | ☐ |
 | 2 | Invert | | | 1 | 1 | ☐ |
 | 3 | And | | | 2 | 2 | ☐ |
 | 4 | Or | | | 3 | 3 | ☐ |
 | 5 | Xor | | | 3 | 4 | ☐ |
 
-### Group 2 — Arithmetics
+### Group 2: Arithmetics
 
-| # | Level | Your components | Your NAND total | Target components | Target NANDs | `This is optimal!`? |
-|---|-------|-----------------|-----------------|------------------:|-------------:|---------------------|
+| # | Level | Your components | Your NAND total | Target components | Target NANDs | Best verdict? |
+|---|-------|-----------------|-----------------|------------------:|-------------:|---------------|
 | 6 | Half Adder | | | 2 | 5 | ☐ |
 | 7 | Full Adder | | | 3 | 9 | ☐ |
 | 8 | Multi-bit Adder | | | 2 | 18 | ☐ |
@@ -330,27 +336,25 @@ whole verdict, and nobody else has to see it.
 | 11 | Equal to Zero | | | 4 | 10 | ☐ |
 | 12 | Less than Zero | | | 0 | not tracked | ☐ |
 
-### Group 3 — Switching
+### Group 3: Switching
 
-| # | Level | Your components | Your NAND total | Target components | Target NANDs | `This is optimal!`? |
-|---|-------|-----------------|-----------------|------------------:|-------------:|---------------------|
+| # | Level | Your components | Your NAND total | Target components | Target NANDs | Best verdict? |
+|---|-------|-----------------|-----------------|------------------:|-------------:|---------------|
 | 13 | Selector | | | 4 | 4 | ☐ |
 | 14 | Switch | | | 3 | 4 | ☐ |
 
-**Stop here.** Group 4 is the ALU and group 5 is Memory. Both are DD102/DD103 material.
+Stop here. Group 4 is the ALU and group 5 is Memory; both belong to later courses.
 
 ### Tally
 
 ```
-Levels finished:                                  ____ of 14
-Levels where the game said "This is optimal!":    ____ of 14
+Levels finished:                    ____ of 14
+Levels with the best verdict:       ____ of 14
 ```
 
-Counts, not scores. There is no mark to reach.
+### Full adder prediction
 
-### The full adder, worked out
-
-Fill this in when you get to level 7. It is the point of the lab.
+Fill this in when you reach level 7.
 
 ```
 Your Half Adder cost                                ____ NAND gates   (target 5)
@@ -363,13 +367,9 @@ The target:                                            9 NAND gates
 The gap:                                            ____ gates
 ```
 
-The gap is two carry inverters (2 gates) plus one Or (3 gates), which together compute
-`or(not x, not y)` — and `or(not x, not y)` is one `nand(x, y)`. Five gates become one, so the
-saving is four, and $13 - 4 = 9$.
-
 ### Four questions
 
-Answer in one sentence each, in your own words, from your own numbers.
+Answer each in one sentence, in your own words, from your own numbers.
 
 1. Why can a NAND gate build an inverter when an AND gate cannot?
 
@@ -388,12 +388,3 @@ Answer in one sentence each, in your own words, from your own numbers.
    not?
 
    ______________________________________________________________________
-
-## Links
-
-- [Lab package](https://github.com/uoftasic/dd101/tree/main/labs/lab-01-nand-is-enough) ·
-  [NAND budget sheet](https://github.com/uoftasic/dd101/blob/main/labs/lab-01-nand-is-enough/worksheet-nand-budget.md)
-- [nandgame.com](https://nandgame.com/)
-- Stuck at 1 a.m.? [Team Discord](https://discord.gg/hrJnP5UsGz).
-- Next lab: [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate-overview.md), where you
-  build the same gates again in a tool that lets you keep the drawing.

@@ -1,204 +1,306 @@
-# Lab 03 — The half adder
+# Lab 03: The half adder
 
-Lab package (offline checker + worksheet):
-[`labs/lab-03-half-adder/`](https://github.com/uoftasic/dd101/tree/main/labs/lab-03-half-adder).
+You'll have CircuitVerse build an XOR from its truth table, pack your own Xor into a reusable
+block, and build a half adder from it. Then you'll check the half adder's four rows twice: with the
+course checker, and with a test you attach inside CircuitVerse.
 
-**The question this lab answers:** *At what point does a pile of gates become arithmetic?*
+The half adder needs no new parts. It is the Xor and the And you built in Lab 02, side by side,
+with their two outputs read together as a two-digit binary number. The new CircuitVerse skill is
+the **subcircuit**: a circuit packed into a single block that you can drop into another drawing.
+[Lab 04](labs/lab-04-full-adder-overview.md) is built from two of them.
 
-Nothing in [Lab 02](labs/lab-02-gates-from-one-gate-overview.md) knew what a number was. You wired up
-four truth tables and none of them meant anything; `1` was just the name of a voltage.
+Lab package (offline checker and worksheet):
+[`labs/lab-03-half-adder/`](https://github.com/uoftasic/dd101/tree/main/labs/lab-03-half-adder)
 
-This lab changes that with **no new parts**. You are going to take the Xor and the And you
-already built, put them side by side, and then *read their two outputs together as a two-digit
-binary number*. That single act of reading is the whole difference between logic and
-arithmetic, and it is worth slowing down for.
+## Before you start
 
-Along the way you learn the one CircuitVerse feature the rest of the course depends on:
-**subcircuits**. A circuit you have drawn can be packed into a single block and dropped into
-another drawing. That is how [Lab 04](labs/lab-04-full-adder-overview.md) fits on one page.
+- Finish [Lab 02](labs/lab-02-gates-from-one-gate-overview.md): five green tables, and a saved Xor
+  built from four Nand Gates. Work in the same browser you saved it in, or open your exported
+  `.cv` file with **Project → Import file**.
+- Read [Truth tables](guide/the-table-is-the-design.md) and
+  [Adding one bit](guide/adding-one-bit.md).
+- Allow pop-ups for `circuitverse.org` in your browser. CircuitVerse's test creator in Part 6 opens
+  in a pop-up window.
+- Print the [worksheet](labs/lab-03-half-adder-overview.md#printable-worksheet) at the bottom of
+  this page, or copy it into a notes file.
 
-## Prerequisites
+Time: about 1 hour.
 
-- [Lab 02](labs/lab-02-gates-from-one-gate-overview.md) finished — five green tables, and a working
-  Xor built from four Nand Gates that you saved
-- The same browser you saved it in, or your exported `.cv` file
+## Part 1: Generate an XOR from its table
 
-## Objectives
+1. In the top menu bar choose **Tools → Combinational Analysis** (`Shift + A`). A small dialog
+   appears. Fill it in:
+   - *Enter Input names separated by commas:* type `a, b`
+   - *Enter Output names separated by commas:* type `y`
+   - *Enter Boolean Function:* leave this empty
+   - *I need a decimal column.* is optional; it numbers the rows.
 
-- Turn a circuit you drew into a reusable **subcircuit** with named pins
-- Build a half adder and verify all four rows by toggling
-- Read a pair of output bits as a single binary number
-- Predict a gate count from parts you already priced, be off by one, and find the one
+   Click **Next**.
 
-## Theory (short)
+2. You get a four-row table, and every cell in the `y` column shows `x`, not `0`. That's normal:
+   `x` means *don't care*, "I haven't said what this row should do." Click a cell to cycle it
+   `x` → `0` → `1` → `x`. Click your way to the XOR column: `0`, `1`, `1`, `0`, top to bottom.
 
-Add two single bits. There are exactly four cases:
+3. Before you go on, write down what you think CircuitVerse will draw. You built XOR from four
+   Nand Gates; do you expect four Nand Gates?
 
-$$0+0=0 \qquad 0+1=1 \qquad 1+0=1 \qquad 1+1=2$$
+4. Press **Generate Circuit**.
 
-Three of those fit in one bit. The fourth does not — `2` is `10` in binary, and it needs two.
-So a one-bit adder has **two** outputs: the low bit, called **sum**, and the high bit, called
-**carry**.
+5. Toggle all four input combinations and check the output against the XOR table. When you're
+   done looking, delete the generated circuit. It was a demonstration, not your design.
 
-Now look at the two columns separately.
+You should see two AND gates feeding a single OR gate, plus inverters so that both `a` and *not*
+`a` reach the AND gates. It's a different circuit from yours, with different gates, a different
+number of them and different wiring, and it gives the same four rows. Both circuits are XOR,
+because both match the table. [Truth tables](guide/the-table-is-the-design.md) explains why
+CircuitVerse drew this shape.
 
-- **sum** is `1` exactly when the inputs differ. That is Xor.
-- **carry** is `1` exactly when both inputs are `1`. That is And.
+## Part 2: Type a Boolean expression
 
-You built both last lab. The adder is not a new invention; it is two old circuits and a
-decision about how to read them.
+The same dialog has a second way in: type an expression into **Enter Boolean Function** and
+CircuitVerse fills the table in for you. Its notation is its own:
 
-> nandgame called these two outputs **`h`** and **`l`** — high and low. Same wires. From here
-> on this course calls them **carry** and **sum**, because that is what DD102's SystemVerilog
-> will call them.
+| You want | You type |
+|---|---|
+| AND | put the letters together: `AB` |
+| OR | `+`, as in `A+B` |
+| NOT | a trailing apostrophe: `A'` |
+| grouping | ordinary brackets: `(A+B)C` |
 
-## Procedure
+1. Open **Tools → Combinational Analysis** again. Leave both name boxes empty and type `A^B` into
+   **Enter Boolean Function**.
 
-### 1 — Pack the Xor into a block
+   You get an alert:
 
-CircuitVerse projects hold several **circuits** at once, listed under the **Circuit** menu,
-and any one of them can be inserted into another as a block.
+   ```
+   One of the characters is not allowed.
+   ```
 
-- **Try this:**
-  1. **Circuit → New Circuit +** (`Shift + N`). Name it `xor4`.
-  2. Draw your four-Nand-Gate Xor in it. The **Input** and **Output** elements you place
-     become the *pins* of the block, and the **Label:** you give each one in the Properties
-     panel becomes the pin's name. Label the inputs `a` and `b`, and the output `out`.
-  3. Switch back to your first circuit (the tabs are along the bottom).
-  4. **Circuit → Insert SubCircuit** (`Shift + C`), pick `xor4`, place it.
+   There is no `^` and no `*`. The box accepts letters, `0`, `1`, `+`, `'`, brackets and spaces,
+   and nothing else.
 
-- **What you should see:** one block with three named stubs — `a`, `b`, `out` — that behaves
-  exactly like the four gates inside it. Toggle its inputs and confirm you still get the Xor
-  table before you build anything on top of it.
+2. Replace it with XOR spelled out the long way, `AB'+A'B`, and continue.
 
-- **The message that means "you have not made one yet":**
+You should see the same four rows you clicked in by hand in Part 1.
 
-  ```
-  Looks like there are no other circuits which doesn't have this circuit as a dependency. Create a new one!
-  ```
+Three more messages the dialog can give you:
 
-  That is CircuitVerse's own sentence, grammar and all. It appears in the Insert SubCircuit
-  dialog when there is nothing eligible to insert — usually because you drew the Xor in the
-  *same* circuit you are trying to insert it into. A circuit cannot contain itself, and
-  CircuitVerse blocks the loop rather than hanging. Make a new circuit, move the Xor into it,
-  try again.
+| What you see | What you did |
+|---|---|
+| `Use Either Combinational Analysis Or Boolean Function To Generate Circuit!` | You filled in the input/output names **and** the Boolean Function box. Pick one and clear the other. |
+| `Enter Input / Output Variable(s) OR Boolean Function!` | You filled in neither, or only one of the two name boxes. |
+| `You can only have 8 variables at a time.` | Your expression used more than eight different letters. Eight inputs is 256 rows, and that's the limit. |
 
-- **Why an engineer cares:** you have just done, by hand, the thing that every level of this
-  industry is built on. `xor4` is now a part with a name and an interface, and whoever uses it
-  does not need to know there are four Nand Gates inside. In DD102 the same act is called
-  *instantiating a module*; in DD103 the parts come from a factory's library and the interface
-  is a datasheet. Same gesture, all the way up.
+## Part 3: Pack the Xor into a block
 
-### 2 — Predict the gate count
+A CircuitVerse project holds several **circuits** at once, listed under the **Circuit** menu, and
+any one of them can be inserted into another as a block.
 
-- **Try this:** A half adder is `xor4` for the sum and an And for the carry. You priced both in
-  [Lab 02](labs/lab-02-gates-from-one-gate-overview.md): Xor is 4 Nand Gates, And is 2. **Write your
-  total down.**
+1. Choose **Circuit → New Circuit +** (`Shift + N`). Name it `xor4`.
+2. Draw your four-Nand-Gate Xor in it. The **Input** and **Output** elements you place become the
+   *pins* of the block, and the **Label:** you give each one in the Properties panel becomes the
+   pin's name. Label the inputs `a` and `b`, and the output `out`.
+3. Switch back to your first circuit (the tabs are along the bottom).
+4. Choose **Circuit → Insert SubCircuit** (`Shift + C`), pick `xor4`, and place it.
+5. Toggle the block's inputs and confirm you still get the Xor table before you build anything on
+   top of it. Fill in table 1 on your worksheet.
 
-$$4 + 2 = 6$$
+You should see one block with three named stubs, `a`, `b` and `out`, that behaves exactly like the
+four gates inside it.
 
-- **What you should see:** your Lab 01 budget sheet says a half adder costs **5**. You are one
-  gate over.
+If the Insert SubCircuit dialog shows this instead, there is nothing eligible to insert:
 
-- **Where the one goes.** Look inside your Xor. The very first thing it computes, before
-  anything else, is $\overline{a \cdot b}$ — a Nand of the two inputs. Now look at your And:
-  it is a Nand of the two inputs, followed by an inverter. **The Nand at the front of your And
-  is a gate you already have.** Delete it, tap the Xor's internal first node instead, and
-  invert that.
+```
+Looks like there are no other circuits which doesn't have this circuit as a dependency. Create a new one!
+```
 
-$$\underbrace{4}_{\texttt{xor}} + \underbrace{2}_{\texttt{and}} - \underbrace{1}_{\text{the duplicate }\overline{a \cdot b}} = 5$$
+That's CircuitVerse's own sentence, grammar and all. Usually it means you drew the Xor in the same
+circuit you're trying to insert it into. A circuit can't contain itself, and CircuitVerse blocks
+the loop rather than hanging. Make a new circuit, move the Xor into it, and try again.
 
-- **Why an engineer cares:** the saving did not come from a cleverer adder. It came from
-  noticing that two blocks you had already drawn were computing the same intermediate value,
-  and that you were paying for it twice. That is called **common subexpression elimination**,
-  it is one of the first things a synthesizer does to your SystemVerilog, and you just did it
-  by looking.
+On your worksheet, answer: what has to be true about two circuits before one can be a subcircuit
+of the other?
 
-  > **The reflex:** when two blocks sit next to each other, look at what each of them computes
-  > *first*. Shared front ends are the cheapest optimisation there is, and they are invisible
-  > from outside the blocks.
+`xor4` is now a part with a name and an interface, and whoever uses it doesn't need to know there
+are four Nand Gates inside. In DD102 the same act is called *instantiating a module*. In DD103 the
+parts come from a factory's library and the interface is a datasheet.
 
-  Keeping the tidy 5-gate version is optional. **Keeping a version that works is not**, and
-  [Lab 04](labs/lab-04-full-adder-overview.md) is easier if your half adder is a clean subcircuit rather
-  than a clever one. Build whichever you like; just know why the two numbers differ.
+## Part 4: Predict the gate count
 
-### 3 — Fill the table by toggling
+1. A half adder is `xor4` for the sum and an And for the carry. You priced both in Lab 02: Xor is
+   4 Nand Gates and And is 2. Write the total in box 2 on your worksheet:
 
-Make a new circuit called `half_adder` containing the Xor and the And, with Inputs labelled
-`a` and `b` and Outputs labelled `carry` and `sum`.
+   $$4 + 2 = 6$$
 
-- **Try this:** Walk all four input combinations in order — `00`, `01`, `10`, `11` — and write
-  down both outputs each time. Read them off the screen. Do **not** fill this in from memory;
-  the point of the exercise is that the circuit tells you, not that you tell the circuit.
+2. Compare it with your Lab 01 budget sheet, which says a half adder costs **5**. You are one gate
+   over.
 
-- **What you should see:**
+3. Find the one. Look inside your Xor: the very first thing it computes is
+   $\overline{a \cdot b}$, a Nand of the two inputs. Your And is a Nand of the two inputs followed
+   by an inverter. The Nand at the front of your And is a gate you already have. Delete it, take
+   the Xor's first internal node instead, and invert that.
 
-  | a | b | carry | sum | | read `carry sum` as binary | which is |
-  |---|---|-------|-----|---|---|---|
-  | 0 | 0 | 0 | 0 | | `00` | 0 |
-  | 0 | 1 | 0 | 1 | | `01` | 1 |
-  | 1 | 0 | 0 | 1 | | `01` | 1 |
-  | 1 | 1 | **1** | **0** | | `10` | **2** |
+   $$\underbrace{4}_{\texttt{xor}} + \underbrace{2}_{\texttt{and}} - \underbrace{1}_{\text{the duplicate }\overline{a \cdot b}} = 5$$
 
-  The last row is the entire lab. `1 + 1` is not `1`, and it is not an error — it is `2`, and
-  `2` in binary is `10`, and the circuit put a `1` on the carry line and a `0` on the sum line
-  because that is what `10` means.
+4. On your worksheet, answer: why is a half adder 5 Nand Gates and not 6?
 
-- **Get the verdict.** Open
-  [`check.html`](https://uoftasic.com/dd101/check/half-adder.html)
-  from the lab package, fill in both tables, press **Check this table**.
+You should see the gap close: 6 − 1 = 5, the Lab 01 target.
 
-  ```
-  Tables finished: 2 of 2.
-  ```
+The saving came from noticing that two blocks were computing the same intermediate value and you
+were paying for it twice. That's called **common subexpression elimination**, and it's one of the
+first things a synthesizer does to your SystemVerilog. When two blocks sit next to each other,
+look at what each of them computes first.
 
-  If a row is wrong, the checker tells you which one and does the arithmetic for you:
+Building the 5-gate version is optional. Lab 04 is easier if your half adder is a clean
+subcircuit, so build whichever you like, as long as it works and you know why the two numbers
+differ.
 
-  ```
-  FAIL — 1 row disagrees, 0 still blank.
-    * row 4 (a=1 b=1): you wrote sum=1; the reference says sum=0.  1 + 1 = 2, which is 10 in binary: carry=1, sum=0.
-  ```
+## Part 5: Build the half adder and fill in its table
 
-- **Why an engineer cares:** nothing in the circuit changed when you decided to call those two
-  wires a number. The gates do not know. **Meaning is something you impose on wires from
-  outside**, by agreeing what the bits stand for — and that agreement is exactly what a
-  *specification* is. Every argument you will ever have about a chip is an argument about what
-  the wires are supposed to mean, not about what they do.
+1. Make a new circuit called `half_adder`. Put your Xor (the `xor4` block) and an And in it.
+2. Place two Inputs and two Outputs, and label them before you wire anything: Inputs `a` and `b`,
+   the Output on the Xor `sum`, the Output on the And `carry`. Click each element; the
+   **Properties** panel on the right has a **Label:** field.
 
-### 4 — Save it as a subcircuit
+   Label first because CircuitVerse's testbench finds your inputs and outputs by their labels and
+   by nothing else. [CircuitVerse's own
+   documentation](https://docs.circuitverse.org/chapter7/chapter7-testcircuits) says: *"The
+   testbench uses the element labels to identify Input and Output elements. So make sure they are
+   labelled the same as that in the tests."* An unlabelled output is invisible to it, and if you
+   wire first, the error later points at a component you're sure you built.
+3. Wire it.
+4. Walk all four input combinations in order, `00`, `01`, `10`, `11`, and write down both outputs
+   each time in table 3 on your worksheet. Read them off the screen. Don't fill this in from
+   memory: the circuit tells you, not the other way round.
+5. Open the checker,
+   [`check.html`](https://uoftasic.com/dd101/check/half-adder.html), fill in both tables (your
+   `xor4` from Part 3 and the half adder), and press **Check this table** on each.
+6. On your worksheet, answer: which output of the half adder is Xor, which is And, and why? And
+   what does the `1` in the carry column mean, in a sentence with the word "two" in it?
 
-Save `half_adder` the way you saved everything else: **Project → Save Offline** and
-**Project → Export as file** to a `.cv` on your disk. You will insert this exact block twice
-in the next lab.
+You should see this table on screen:
 
-## Expected results
+| a | b | carry | sum | | read `carry sum` as binary | which is |
+|---|---|-------|-----|---|---|---|
+| 0 | 0 | 0 | 0 | | `00` | 0 |
+| 0 | 1 | 0 | 1 | | `01` | 1 |
+| 1 | 0 | 0 | 1 | | `01` | 1 |
+| 1 | 1 | **1** | **0** | | `10` | **2** |
+
+and in the checker:
 
 ```
 Tables finished: 2 of 2.
 ```
 
-Plus a project containing at least three circuits — your top-level sandbox, `xor4`, and
-`half_adder` — and a `.cv` file on your own machine.
+If a row is wrong, the checker names it and does the arithmetic for you:
 
-You are done when you can answer these in one sentence each:
+```
+FAIL — 1 row disagrees, 0 still blank.
+  * row 4 (a=1 b=1): you wrote sum=1; the reference says sum=0.  1 + 1 = 2, which is 10 in binary: carry=1, sum=0.
+```
 
-1. Which output of the half adder is Xor, which is And, and why?
-2. What does the `1` in the carry column *mean*, in a sentence with the word "two" in it?
-3. Why is a half adder 5 Nand Gates and not 6?
-4. What has to be true about two circuits before one can be a subcircuit of the other?
+The last row is the point of the lab. `1 + 1` is `2`, and `2` in binary is `10`, so the circuit
+puts a `1` on the carry line and a `0` on the sum line. Nothing in the circuit changed when you
+decided to read those two wires as a number; the gates don't know. Meaning is something you agree
+on from outside, and that agreement is what a *specification* is.
 
+## Part 6: Attach a CircuitVerse test
 
-## The blank worksheet
+The checker page is the course's test. CircuitVerse can run its own, inside the simulator, and
+that habit scales to circuits too big to toggle by hand.
 
-Print from here if you would rather not open the repo. Everything you need is on this page — you never have to download anything to finish this lab.
+1. With the `half_adder` circuit open, find the **Testbench** panel at the bottom of the
+   simulator. Before you've made a test it says:
 
-Fill in from your own circuit, by toggling. Then type it into [`check.html`](https://uoftasic.com/dd101/check/half-adder.html).
+   ```
+   No Test is attached to the current circuit
+   ```
+
+2. Click **Attach Test**. The test creator opens in a pop-up window at
+   `circuitverse.org/testbench`. If nothing happens at all, your browser blocked the pop-up
+   without telling you or CircuitVerse. Allow pop-ups for `circuitverse.org` and click again.
+
+3. In the creator: give the test a Title and choose **Combinational Test**. Add two inputs with
+   the `+` next to **INPUTS** and label them `a` and `b`. Add two outputs under **OUTPUTS**
+   labelled `carry` and `sum`. Leave every **Bitwidth** at 1. Type in your four rows, then attach
+   the test.
+
+4. Back in the simulator, press **Validate**. You want:
+
+   ```
+   All good. No validation errors
+   ```
+
+5. Press **Run All** and read the **Tests Passed** count.
+
+You should see 4 out of 4 tests passed. A green Validate only means the test *can find* your
+inputs and outputs; it says nothing about whether they're correct. **Run All** answers that.
+
+## Part 7: Break the test on purpose
+
+Reading a FAIL is easiest to practise when you know exactly what you broke.
+
+1. Click the Output you labelled `carry`, clear its **Label:** field, and press **Validate**
+   again.
+
+   Instead of the tick you get *Please fix these errors to run tests*, and a two-column table:
+
+   | Identifier | Error |
+   |---|---|
+   | `carry` | `Output is not present in the circuit` |
+
+   Read it literally. Your gates are untouched and still correct; the test can't find the thing it
+   was told to look at. That's the difference between a wrong answer and a check that never ran. A
+   test that can't find your circuit will never fail, and a test that never fails tells you
+   nothing.
+
+2. The dialog also offers an **Auto Fix** button, which invents the missing element for you.
+   Don't use it here; you want to see the error.
+
+3. Put the label back, press **Validate**, then **Run All**.
+
+You should see 4 of 4 tests passed again.
+
+## Part 8: Save it
+
+1. Choose **Project → Save Offline**.
+2. Choose **Project → Export as file** and save a `.cv` to your disk. You'll insert this exact
+   `half_adder` block twice in the next lab.
+
+You should see a `.cv` file in your Downloads folder.
+
+Lab 04 is made entirely of subcircuits, which is the case where **Tools → Export Verilog** is
+known to go wrong ([details](reference/circuitverse-survival-guide.md#export-verilog)). Draw in
+CircuitVerse; don't export code from it.
+
+## Finishing
+
+You're done when:
+
+- the checker says `Tables finished: 2 of 2.`
+- the CircuitVerse test on `half_adder` reports 4 of 4 tests passed
+- your project has at least three circuits, your top-level sandbox, `xor4` and `half_adder`, and
+  you have an exported `.cv` file on your own machine
+- the four questions on your worksheet are answered.
+
+Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
+
+Next: read [Where the carry goes](guide/where-the-carry-goes.md), then do
+[Lab 04](labs/lab-04-full-adder-overview.md). Lab 04 is the one you keep.
+
+## Printable worksheet
+
+This is the same sheet as
+[`worksheet-half-adder.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-03-half-adder/worksheet-half-adder.md)
+in the lab package. Fill it in from your own circuit by toggling, then type the tables into
+[`check.html`](https://uoftasic.com/dd101/check/half-adder.html).
 
 Name: ______________________  Date: ____________
 
 ### 1. Your Xor subcircuit
 
-Check it still works *before* you build anything on top of it.
+Check it still works before you build anything on top of it.
 
 | a | b | out |
 |---|---|-----|
@@ -234,14 +336,15 @@ ______________________________________________________________________
 | 1 | 0 | | | | |
 | 1 | 1 | | | | |
 
-The last row is the whole lab. Write out what it means:
+Write out what the last row means:
 
 `1 + 1 = ____`, which in binary is `____`, so carry is `____` and sum is `____`.
 
 ### Tally
 
 ```
-Tables finished in check.html:  ____ of 2
+Tables finished in check.html:   ____ of 2
+CircuitVerse Tests Passed:       ____ of 4
 ```
 
 ### Saved
@@ -267,17 +370,3 @@ Tables finished in check.html:  ____ of 2
 4. What has to be true about two circuits before one can be a subcircuit of the other?
 
    ______________________________________________________________________
-
-## Links
-
-- [Lab package](https://github.com/uoftasic/dd101/tree/main/labs/lab-03-half-adder) ·
-  [offline checker](https://uoftasic.com/dd101/check/half-adder.html) ·
-  [worksheet](https://github.com/uoftasic/dd101/blob/main/labs/lab-03-half-adder/worksheet-half-adder.md)
-- Reminder from [Lab 02](labs/lab-02-gates-from-one-gate-overview.md): **Tools → Export Verilog** is
-  broken for subcircuits ([issue #5328](https://github.com/CircuitVerse/CircuitVerse/issues/5328)),
-  and you are about to build a design made entirely of subcircuits. Draw; do not export code.
-- Stuck? [Team Discord](https://discord.gg/hrJnP5UsGz).
-- Read next: [Adding one bit](guide/adding-one-bit.md) and
-  [Where the carry goes](guide/where-the-carry-goes.md) — the same arithmetic on paper, and where
-  the third input comes from.
-- Next lab: [Lab 04 — The full adder](labs/lab-04-full-adder-overview.md). It is the one you keep.
