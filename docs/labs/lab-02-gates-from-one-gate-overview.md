@@ -31,7 +31,9 @@ Time: about 1 hour.
    *Untitled*.
 
 2. Check the screen. You should get a canvas with a **Circuit Elements** panel on the left and
-   four menus across the top: **Project**, **Circuit**, **Tools**, **Help**.
+   four menus across the top: **Project**, **Circuit**, **Tools**, **Help**. The panel is grouped
+   into **Input**, **Output**, **Gates**, **Decoders & Plexers**, **Sequential Elements**,
+   **Annotation** and **Misc**; this course uses the first three.
 
    If you get this line instead of a canvas, your window is taller than it is wide:
 
@@ -48,10 +50,11 @@ Time: about 1 hour.
 
 You should see the canvas with the four menus, and a `.cv` file in your Downloads folder.
 
-Two messages in this lab are not errors in your circuit:
+Two messages you may see in this lab:
 
 - When you leave the page with unsaved work, the browser asks for confirmation with a message
-  beginning `You have unsaved changes on this page.` Part 7 is how you stop losing work.
+  beginning `You have unsaved changes on this page.` That's expected, and Part 7 is how you stop
+  losing work.
 - `Contention Error: One or more bus contentions in the circuit (check highlighted nodes)` means
   two outputs are driving the same wire. In this lab it almost always means you dropped a second
   element on top of a wire, or wired two gate outputs into one node. The nodes are highlighted;
