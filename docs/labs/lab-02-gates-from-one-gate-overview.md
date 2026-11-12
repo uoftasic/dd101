@@ -328,6 +328,8 @@ Tables finished in check.html:   ____ of 5
 Gate counts matching Lab 01:     ____ of 4
 ```
 
+Counts, not scores.
+
 ### Saved
 
 - ☐ **Project → Save Offline** (this browser's storage)

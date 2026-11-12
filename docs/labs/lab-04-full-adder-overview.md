@@ -319,3 +319,5 @@ ______________________________________________________________________
 Bring this sheet. DD102 starts with you putting it next to an empty file called `full_adder.sv`
 and typing your drawing into it, line by line. Your eight rows then become the expected values in
 a testbench, and your own table is what proves your own SystemVerilog correct.
+
+There is no export button in this course, on purpose: the transcription is the lesson.

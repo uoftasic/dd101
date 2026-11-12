@@ -1,12 +1,14 @@
-# DD101 Lab 03 — half adder worksheet
+# DD101 Lab 03: half adder worksheet
 
-Fill in from your own circuit, by toggling. Then type it into [`check.html`](check.html).
+Fill this in from your own circuit, by toggling. Then type the tables into
+[`check.html`](check.html). The lab writeup is
+[`docs/labs/lab-03-half-adder-overview.md`](../../docs/labs/lab-03-half-adder-overview.md).
 
 Name: ______________________  Date: ____________
 
 ## 1. Your Xor subcircuit
 
-Check it still works *before* you build anything on top of it.
+Check it still works before you build anything on top of it.
 
 | a | b | out |
 |---|---|-----|
@@ -42,14 +44,15 @@ ______________________________________________________________________
 | 1 | 0 | | | | |
 | 1 | 1 | | | | |
 
-The last row is the whole lab. Write out what it means:
+Write out what the last row means:
 
 `1 + 1 = ____`, which in binary is `____`, so carry is `____` and sum is `____`.
 
 ## Tally
 
 ```
-Tables finished in check.html:  ____ of 2
+Tables finished in check.html:   ____ of 2
+CircuitVerse Tests Passed:       ____ of 4
 ```
 
 ## Saved

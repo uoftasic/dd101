@@ -1,28 +1,31 @@
-# DD101 Lab 01 — NAND budget sheet
+# DD101 Lab 01: NAND budget sheet
 
-**Print this, or copy it into a notes file.** Fill a row in as you finish each level, *before*
-you click `Next level` — the numbers are on screen for about two seconds and then they are
-gone.
+Print this, or copy it into a notes file. It goes with the lab writeup,
+[`docs/labs/lab-01-nand-is-enough-overview.md`](../../docs/labs/lab-01-nand-is-enough-overview.md).
+
+Fill in a row as you finish each level, before you click `Next level`. The numbers are on screen
+for about two seconds after that.
 
 Name: ______________________  Started: ____________  Finished: ____________
 
-The two right-hand columns are nandgame's own targets. Yours match, or they do not; that is the
-whole verdict, and nobody else has to see it.
+The two target columns are nandgame's own best results. The last column asks whether you got the
+best verdict: `This is optimal!`, or `This is the simplest possible solution!` on the four levels
+where nandgame doesn't count NAND gates.
 
-## Group 1 — Logic Gates
+## Group 1: Logic Gates
 
-| # | Level | Your components | Your NAND total | Target components | Target NANDs | `This is optimal!`? |
-|---|-------|-----------------|-----------------|------------------:|-------------:|---------------------|
+| # | Level | Your components | Your NAND total | Target components | Target NANDs | Best verdict? |
+|---|-------|-----------------|-----------------|------------------:|-------------:|---------------|
 | 1 | Nand | | | 2 relays | — | ☐ |
 | 2 | Invert | | | 1 | 1 | ☐ |
 | 3 | And | | | 2 | 2 | ☐ |
 | 4 | Or | | | 3 | 3 | ☐ |
 | 5 | Xor | | | 3 | 4 | ☐ |
 
-## Group 2 — Arithmetics
+## Group 2: Arithmetics
 
-| # | Level | Your components | Your NAND total | Target components | Target NANDs | `This is optimal!`? |
-|---|-------|-----------------|-----------------|------------------:|-------------:|---------------------|
+| # | Level | Your components | Your NAND total | Target components | Target NANDs | Best verdict? |
+|---|-------|-----------------|-----------------|------------------:|-------------:|---------------|
 | 6 | Half Adder | | | 2 | 5 | ☐ |
 | 7 | Full Adder | | | 3 | 9 | ☐ |
 | 8 | Multi-bit Adder | | | 2 | 18 | ☐ |
@@ -31,27 +34,27 @@ whole verdict, and nobody else has to see it.
 | 11 | Equal to Zero | | | 4 | 10 | ☐ |
 | 12 | Less than Zero | | | 0 | not tracked | ☐ |
 
-## Group 3 — Switching
+## Group 3: Switching
 
-| # | Level | Your components | Your NAND total | Target components | Target NANDs | `This is optimal!`? |
-|---|-------|-----------------|-----------------|------------------:|-------------:|---------------------|
+| # | Level | Your components | Your NAND total | Target components | Target NANDs | Best verdict? |
+|---|-------|-----------------|-----------------|------------------:|-------------:|---------------|
 | 13 | Selector | | | 4 | 4 | ☐ |
 | 14 | Switch | | | 3 | 4 | ☐ |
 
-**Stop here.** Group 4 is the ALU and group 5 is Memory. Both are DD102/DD103 material.
+Stop here. Group 4 is the ALU and group 5 is Memory; both belong to later courses.
 
 ## Tally
 
 ```
-Levels finished:                                  ____ of 14
-Levels where the game said "This is optimal!":    ____ of 14
+Levels finished:                    ____ of 14
+Levels with the best verdict:       ____ of 14
 ```
 
 Counts, not scores. There is no mark to reach.
 
-## The full adder, worked out
+## Full adder prediction
 
-Fill this in when you get to level 7. It is the point of the lab.
+Fill this in when you reach level 7.
 
 ```
 Your Half Adder cost                                ____ NAND gates   (target 5)
@@ -64,13 +67,9 @@ The target:                                            9 NAND gates
 The gap:                                            ____ gates
 ```
 
-The gap is two carry inverters (2 gates) plus one Or (3 gates), which together compute
-`or(not x, not y)` — and `or(not x, not y)` is one `nand(x, y)`. Five gates become one, so the
-saving is four, and $13 - 4 = 9$.
-
 ## Four questions
 
-Answer in one sentence each, in your own words, from your own numbers.
+Answer each in one sentence, in your own words, from your own numbers.
 
 1. Why can a NAND gate build an inverter when an AND gate cannot?
 

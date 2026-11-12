@@ -352,6 +352,8 @@ Levels finished:                    ____ of 14
 Levels with the best verdict:       ____ of 14
 ```
 
+Counts, not scores. There is no mark to reach.
+
 ### Full adder prediction
 
 Fill this in when you reach level 7.
