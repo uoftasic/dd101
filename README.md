@@ -2,7 +2,7 @@
 
 Logic from first principles: yes/no, gates, and how they compose into anything.
 
-The first course in the UofT ASIC Team digital track (`uoftasic`). Published docs live under `./docs`; runnable labs, scripts, notebooks, and data stay in the repo root. Zero build for GitHub Pages — Markdown, MathJax, and images work out of the box.
+The first course in the UofT ASIC Team digital track (`uoftasic`). Published docs live under `./docs`; lab packages, scripts, notebooks and data stay in the repo root. GitHub Pages needs no build step: Markdown, MathJax and images work as they are.
 
 Org: [github.com/uoftasic](https://github.com/uoftasic)
 
@@ -12,9 +12,13 @@ Org: [github.com/uoftasic](https://github.com/uoftasic)
 
 **Education hub:** https://edu.uoftasic.com/
 
-DD101 runs entirely in the browser — nandgame, CircuitVerse and Falstad CircuitJS. Nothing in
-this repo needs to be installed to take the course; `labs/` holds the printable worksheets and
-the offline truth-table checkers, which are also served from the site above.
+DD101 runs entirely in the browser, in nandgame, CircuitVerse and Falstad CircuitJS. Nothing in
+this repo needs to be installed to take the course. `labs/` holds the printable worksheets and
+the offline truth-table checkers; the site serves copies of the checkers from `docs/check/`.
+
+The course home page, `docs/README.md`, has a numbered Course path that alternates guide pages
+(`docs/guide/`, reading only) with labs (`docs/labs/`, where all the hands-on steps are).
+`docs/_sidebar.md` lists the pages in the same order.
 
 ## Quick start
 
@@ -37,8 +41,10 @@ Tool-heavy courses that need IIC-OSIC-TOOLS / SKY130 should document the team wo
 | Path | On Pages? | Purpose |
 |------|-----------|---------|
 | `docs/` | **Yes** | Human-facing Docsify site |
-| `docs/labs/` | Yes | Lab *writeups* (procedure, theory) |
-| `labs/` | No | Runnable packages (HDL, Python, data, graders) |
+| `docs/guide/` | Yes | Guide pages: concepts and worked examples, no hands-on steps |
+| `docs/labs/` | Yes | Lab *writeups*: the numbered steps and checks |
+| `docs/check/` | Yes | Published copies of the lab checkers (`check.html`) |
+| `labs/` | No | Lab packages (worksheets, offline checkers) |
 | `scripts/` | No | Team utilities / automation |
 | `notebooks/` | No | Exploratory / assignment notebooks |
 | `data/`, `figures/` | No | Shared datasets / source figures |

@@ -8,8 +8,8 @@ Utilities for **DD101 — Intro to Digital Logic** under the UofT ASIC org (`uof
 |--------|---------|
 | `hello.py` | Smoke-check that Python runs in this clone |
 | `init-template.py` | Fill `dd101` / title / description after using the template |
-| `build-truth-table-checkers.py` | Writes the offline `check.html` grader into each lab package. **Re-run after editing it and commit the output.** |
-| `check-gate-card.py` | Re-verifies every claim on `docs/reference/the-gates.md`: simulates all seven NAND constructions on all four rows, and re-derives the minimum NAND count for each gate by exhaustive search. Standard library only. `--break` mis-wires the XOR on purpose so students can read a FAIL. |
+| `build-truth-table-checkers.py` | Writes the offline `check.html` checker into each lab package (`labs/*/check.html`). Re-run it after editing and commit the output. It does not write `docs/check/`; copy each file there too, because that is the copy the site serves. |
+| `check-gate-card.py` | Checks the wiring lists and gate counts on `docs/reference/the-gates.md`: simulates all seven NAND constructions on all four rows, and finds the minimum NAND count for each gate by exhaustive search. Standard library only. `--break` mis-wires the XOR on purpose so students can read a FAIL. |
 
 ## Usage
 
@@ -20,7 +20,7 @@ python3 scripts/hello.py
 # Regenerate labs/*/check.html — every reference answer is computed, not typed
 python3 scripts/build-truth-table-checkers.py
 
-# Re-check the gate cheat-sheet. Exit 0 and "PASS ..." means the card is honest.
+# Check the gate card. Exit 0 and "PASS ..." means the card matches.
 python3 scripts/check-gate-card.py
 python3 scripts/check-gate-card.py --break     # exit 1, one MISMATCH, on purpose
 
