@@ -27,19 +27,19 @@ there, but DD101 doesn't use it.
 > sideways.
 
 > **Your work lives in your browser, not in the cloud.** nandgame keeps your progress in this
-> browser's local storage and has no login to recover it from. CircuitVerse's **Save Offline** is
+> browser's local storage and has no login to recover it from. CircuitVerse's Save Offline is
 > the same. A private window, a cleared cache, a different browser or a shared lab machine all lose
 > it. End every CircuitVerse session with **Project → Export as file**, which puts a `.cv` file in
 > your Downloads folder that you keep.
 
 ## What you'll do
 
-1. Build a **NAND gate out of two relays**, then build NOT, AND, OR and XOR out of nothing but that
+1. Build a NAND gate out of two relays, then build NOT, AND, OR and XOR out of nothing but that
    NAND, and see that you never need a fifth kind of part
-2. Look inside a NAND gate and count the transistors. There are **four**.
+2. Look inside a NAND gate and count the transistors. There are four.
 3. Turn a truth table into a drawing, then watch a tool do the same translation in one click
-4. Build a **half adder**, name it, and drop it into a bigger circuit as a single block
-5. Build a **full adder** out of two half adders. Every later course in this track builds on it.
+4. Build a half adder, name it, and drop it into a bigger circuit as a single block
+5. Build a full adder out of two half adders. Every later course in this track builds on it.
 
 ## Course path
 
@@ -72,9 +72,9 @@ start to finish:
 There are no grades, no exams and nobody marking your work. Every lab still tells you whether you
 got it right:
 
-- **nandgame checks you.** Every level runs its own test vectors against the circuit you drew and
+- nandgame checks you. Every level runs its own test vectors against the circuit you drew and
   won't unlock the next one until they pass. That's a testbench; DD104 gives it the name.
-- **The truth table checks you.** Every CircuitVerse lab starts with a table on paper and ends with
+- The truth table checks you. Every CircuitVerse lab starts with a table on paper and ends with
   you toggling the inputs until the circuit agrees with it, row for row, plus a checker page that
   compares your rows with the right answers. A disagreement is a bug, and finding it is the skill
   you're learning.
@@ -83,8 +83,8 @@ got it right:
 
 Nothing digital crosses from DD101 into DD102: no file, no export, no download. You hand forward:
 
-1. your **hand-drawn full-adder diagram**, on paper, photographed, and
-2. your **filled-in 8-row truth table**, also on paper.
+1. your hand-drawn full-adder diagram, on paper, photographed, and
+2. your filled-in 8-row truth table, also on paper.
 
 DD102 opens by putting that drawing on the desk next to an empty `full_adder.sv` and asking you to
 type it out. Doing that transcription yourself is the lesson. Your eight rows then become the
@@ -100,11 +100,11 @@ still have it in a month.
 ## Where this goes
 
 In Lab 01, nandgame has you build a full adder out of parts you built yourself, and its scoreboard
-counts the whole thing back down to NAND gates. Its reference solution comes to **nine**. In Lab 04
+counts the whole thing back down to NAND gates. Its reference solution comes to nine. In Lab 04
 you draw the same function again, your way, on paper.
 
 In DD103 you hand that logic to a synthesis tool aimed at a real 130 nm chip process, and it comes
-back as **two** cells:
+back as two cells:
 
 ```
         2   33.782 cells
@@ -114,18 +114,18 @@ back as **two** cells:
    Chip area for module '\fulladder': 33.782400
 ```
 
-Nine gates by hand; two cells on silicon; **33.7824 square micrometres**. A human hair is roughly
+Nine gates by hand; two cells on silicon; 33.7824 square micrometres. A human hair is roughly
 70 µm across, so the cross-section of one hair, about 3,800 µm², has room for something like
-**110** of those adders. You won't run that tool in this course; you'll draw the thing it describes.
+110 of those adders. You won't run that tool in this course; you'll draw the thing it describes.
 
 Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
 [Getting help](guide/getting-started.md#getting-help) says what to include in your question.
 
 ## Next courses
 
-- **[DD102](https://uoftasic.com/dd102/)**, Digital Logic & FPGAs: your drawing, transcribed into
+- [DD102](https://uoftasic.com/dd102/), Digital Logic & FPGAs: your drawing, transcribed into
   SystemVerilog, simulated, and ending on a 4-bit ripple adder
-- **DD103**, RTL on FPGAs & ASICs
-- **DD104**, Pre-Silicon Verification
+- DD103, RTL on FPGAs & ASICs
+- DD104, Pre-Silicon Verification
 
 Start with [Getting started](guide/getting-started.md).
