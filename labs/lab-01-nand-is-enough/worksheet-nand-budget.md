@@ -4,7 +4,7 @@ Print this, or copy it into a notes file. It goes with the lab writeup,
 [`docs/labs/lab-01-nand-is-enough-overview.md`](../../docs/labs/lab-01-nand-is-enough-overview.md).
 
 Fill in a row as you finish each level, before you click `Next level`. The numbers are on screen
-for about two seconds after that.
+for about two seconds and then they're gone.
 
 Name: ______________________  Started: ____________  Finished: ____________
 

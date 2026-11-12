@@ -49,7 +49,7 @@ you start" section lists the pages it expects you to have read.
 
 | # | | Pages | Time |
 |---|---|---|---|
-| 1 | Read | [Getting started](guide/getting-started.md) · [Why only two values?](guide/why-two-values.md) · [Inside a CMOS gate](guide/a-gate-is-four-transistors.md) | 1 h |
+| 1 | Read | [Getting started](guide/getting-started.md) (it opens with the 18-minute video) · [Why only two values?](guide/why-two-values.md) · [Inside a CMOS gate](guide/a-gate-is-four-transistors.md) | 1 h |
 | 2 | Do | [Lab 01: NAND gates in Falstad and nandgame](labs/lab-01-nand-is-enough-overview.md). Open a real CMOS NAND, then build every gate and an adder from NAND in nandgame. | 1 h 45 min |
 | 3 | Read | [Building every gate from NAND](guide/one-gate-is-enough.md) | 30 min |
 | 4 | Do | [Lab 02: Every gate from NAND in CircuitVerse](labs/lab-02-gates-from-one-gate-overview.md). Rebuild Not, And, Or and Xor from Nand Gates, check them, and save your work. | 1 h |
@@ -117,7 +117,7 @@ back as two cells:
 
 Nine gates by hand; two cells on silicon; 33.7824 square micrometres. A human hair is roughly
 70 µm across, so the cross-section of one hair, about 3,800 µm², has room for something like
-110 of those adders. You won't run that tool in this course; you'll draw the circuit it was given.
+110 of those adders. You won't run that tool in this course; you'll draw the full adder it was given.
 
 Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
 [Getting help](guide/getting-started.md#getting-help) says what to include in your question.

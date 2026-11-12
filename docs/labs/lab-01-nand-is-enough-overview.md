@@ -50,7 +50,7 @@ Time: about 1 hour 45 minutes.
    Both inputs at `L` with the output at `H` is correct: NAND of 0 and 0 is 1. If the output
    showed `L` here, that would be the bug.
 
-3. Click directly on the top input box. It flips from `L` to `H`. The output stays at `H`, and
+3. Click directly on the upper of the two input boxes. It flips from `L` to `H`. The output stays at `H`, and
    the short piece of wire between the two lower transistors turns from grey to green: one of
    those two transistors has switched on and connected that piece of wire up to the output, which
    is still high.
@@ -168,7 +168,8 @@ order; nandgame locks a level until the ones before it are solved.
    ```
 
    That circuit has no stable answer, so the simulator gives up rather than show you a wrong one.
-   On your sheet, answer: what does this message tell you that a wrong truth table would not?
+   On your sheet, answer question 4: what does this message tell you that a wrong truth table
+   would not?
 
 3. When it is right, the completion dialog reports two counts. This example is the full adder
    you'll build in Part 5:
@@ -197,7 +198,8 @@ order; nandgame locks a level until the ones before it are solved.
    screen for about two seconds and then they're gone, and the sheet is the only record you'll
    have. Its two target columns are nandgame's own best results, taken from its level data.
 
-5. On your sheet, answer: why can a NAND gate build an inverter, when an AND gate cannot?
+5. On your sheet, answer question 1: why can a NAND gate build an inverter, when an AND gate
+   cannot?
 
 6. Build **And**, **Or** and **Xor** the same way, recording each one.
 
@@ -205,8 +207,8 @@ order; nandgame locks a level until the ones before it are solved.
    The rest of this course, and DD102's SystemVerilog, calls them `carry` and `sum`: `h` is
    `carry`.
 
-8. On your sheet, answer: your Xor cost 4 NAND gates and your Half Adder cost 5. What is the
-   fifth gate doing?
+8. On your sheet, answer question 2: your Xor cost 4 NAND gates and your Half Adder cost 5.
+   What is the fifth gate doing?
 
 You should see a ✓ on all five Logic Gates levels and on Half Adder, with six rows filled in on
 your sheet.
@@ -261,7 +263,7 @@ toolbox so that you can do exactly that, with three blocks.
 4. Rebuild the full adder from raw NAND gates, feeding the two internal signals straight into one
    final NAND, and press **Check solution** again.
 
-5. On your sheet, answer: "fewest components" and "fewest NAND gates" disagree on the full adder.
+5. On your sheet, answer question 3: "fewest components" and "fewest NAND gates" disagree on the full adder.
    Which one would a chip factory charge you for?
 
 You should see `This is optimal!` at 9 NAND gates.
@@ -320,7 +322,7 @@ This is the same sheet as
 in the lab package, so you can print it from here.
 
 Fill in a row as you finish each level, before you click `Next level`. The numbers are on screen
-for about two seconds after that.
+for about two seconds and then they're gone.
 
 Name: ______________________  Started: ____________  Finished: ____________
 
