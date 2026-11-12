@@ -1,26 +1,25 @@
 - [Home](README.md)
-- **Guide**
+- **1–2. Gates from switches**
   - [Getting started](guide/getting-started.md)
-  - **I. What digital is**
-    - [Why only two values?](guide/why-two-values.md)
-    - [A gate is four transistors](guide/a-gate-is-four-transistors.md)
-    - [One gate is enough](guide/one-gate-is-enough.md)
-  - **II. Drawing what you mean**
-    - [The table is the design](guide/the-table-is-the-design.md)
-  - **III. Building an adder**
-    - [Adding one bit](guide/adding-one-bit.md)
-    - [Where the carry goes](guide/where-the-carry-goes.md)
-  - **Wrap-up**
-    - [Your drawing is a specification](guide/your-drawing-is-a-specification.md)
-- **Labs**
-  - [Lab 01 — Nand is enough](labs/lab-01-nand-is-enough-overview.md)
-  - [Lab 02 — Every gate, from one gate](labs/lab-02-gates-from-one-gate-overview.md)
-  - [Lab 03 — The half adder](labs/lab-03-half-adder-overview.md)
-  - [Lab 04 — The full adder](labs/lab-04-full-adder-overview.md)
+  - [Why only two values?](guide/why-two-values.md)
+  - [Inside a CMOS gate](guide/a-gate-is-four-transistors.md)
+  - [Lab 01: NAND gates in Falstad and nandgame](labs/lab-01-nand-is-enough-overview.md)
+- **3–4. Every gate from NAND**
+  - [Building every gate from NAND](guide/one-gate-is-enough.md)
+  - [Lab 02: Every gate from NAND in CircuitVerse](labs/lab-02-gates-from-one-gate-overview.md)
+- **5–6. The half adder**
+  - [Truth tables](guide/the-table-is-the-design.md)
+  - [Adding one bit](guide/adding-one-bit.md)
+  - [Lab 03: The half adder](labs/lab-03-half-adder-overview.md)
+- **7–8. The full adder**
+  - [Where the carry goes](guide/where-the-carry-goes.md)
+  - [Lab 04: The full adder](labs/lab-04-full-adder-overview.md)
+- **9. Wrap-up**
+  - [Your drawing as a specification](guide/your-drawing-is-a-specification.md)
 - **Reference**
-  - [The gates, on one card](reference/the-gates.md)
-  - [Binary and hex without tears](reference/binary-and-hex.md)
-  - [When CircuitVerse misbehaves](reference/circuitverse-survival-guide.md)
+  - [The gates on one card](reference/the-gates.md)
+  - [Binary and hex](reference/binary-and-hex.md)
+  - [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md)
   - [Where to go deeper](reference/where-to-go-deeper.md)
 - **Repo**
   - [Lab packages](https://github.com/uoftasic/dd101/tree/main/labs)
