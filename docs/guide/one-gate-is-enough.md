@@ -6,8 +6,8 @@ then checks the same constructions against a real synthesis tool.
 
 The claim is strong:
 
-> **Every computation ever performed by any digital computer could have been built out of nothing
-> but NAND gates.** Not just in principle, with enough cleverness, but mechanically, by a
+> Every computation ever performed by any digital computer could have been built out of nothing
+> but NAND gates. Not just in principle, with enough cleverness, but mechanically, by a
 > procedure, from any truth table you can write down.
 
 You'll build it up one gate at a time, then see the synthesis tool do the same thing on its own.
@@ -71,7 +71,7 @@ NOT it:
 
 $$\text{AND}(a,b) = \text{NOT}(\text{NAND}(a,b)) = \text{NAND}\big(\text{NAND}(a,b),\ \text{NAND}(a,b)\big)$$
 
-That's **two NANDs**. Cover the last column with your hand and fill it in yourself before you read
+That's two NANDs. Cover the last column with your hand and fill it in yourself before you read
 it:
 
 | a | b | NAND(a,b) | AND = NAND of that with itself |
@@ -94,7 +94,7 @@ multiplication and addition, though they behave a lot like them.
 
 Start from a sentence about ordinary language:
 
-> "**a or b**" is false in exactly one case: when **a is false and b is false**.
+> "a or b" is false in exactly one case: when a is false and b is false.
 
 So OR is the opposite of an AND of the opposites of the inputs:
 
@@ -104,7 +104,7 @@ $$a + b = \text{NOT}\big(\text{NOT}(a) \cdot \text{NOT}(b)\big)$$
 
 $$a + b = \text{NAND}\big(\text{NOT}(a),\ \text{NOT}(b)\big)$$
 
-Invert both inputs, then NAND them. Each inverter is itself a NAND, so that's **three NANDs** in
+Invert both inputs, then NAND them. Each inverter is itself a NAND, so that's three NANDs in
 total.
 
 Check all four rows. That's the entire proof:
@@ -145,11 +145,11 @@ this one:
 
 Build it mechanically:
 
-1. **Look at every row where the output is 1.** There are four here.
-2. **For each of those rows, write an AND** that is true for that row and no other. Row four is
+1. Look at every row where the output is 1. There are four here.
+2. For each of those rows, write an AND that is true for that row and no other. Row four is
    $a{=}0, b{=}1, c{=}1$, so its AND is $\text{NOT}(a) \cdot b \cdot c$. Row six is
    $a \cdot \text{NOT}(b) \cdot c$. And so on.
-3. **OR all of those ANDs together.** The result is 1 exactly when you're in one of the rows that
+3. OR all of those ANDs together. The result is 1 exactly when you're in one of the rows that
    should give 1, and 0 otherwise, which is what it means to have built the function.
 
 That procedure never fails and never needs insight, and it works for a truth table with eight rows
@@ -160,14 +160,14 @@ A gate you can build everything else from is called **functionally complete**. N
 NOR. AND on its own is not, and neither is OR, because no arrangement of them can ever produce an
 inversion. That's why NAND is the building block and not something friendlier-looking.
 
-The function in the table above has a name. It is 1 when **at least two of the three inputs** are
+The function in the table above has a name. It is 1 when at least two of the three inputs are
 1, and it's called the **majority** function. It is exactly the carry-out of a one-bit adder. You'll
 meet it again in DD102, and then with a price tag in DD103.
 
 ### What about memory?
 
 Everything so far has no memory: the output depends only on the inputs right now. Memory comes from
-NANDs too. Falstad's **SR Flip-Flop** example is **two NAND gates**, each one's output wired back
+NANDs too. Falstad's SR Flip-Flop example is two NAND gates, each one's output wired back
 into the other's input, with buttons labelled `set` and `reset` and an output `Q`. Press `set` and
 let go, and `Q` stays high after your finger has left. That circuit remembers one bit, using two
 NANDs and four wires. That is one bit of every memory in every computer you've used. DD103 builds
@@ -175,9 +175,9 @@ one properly and calls it a *latch*.
 
 ## NAND-only XOR and majority
 
-Falstad's **Exclusive OR** example computes XOR ("one or the other, but not both") with **four
-gates, every one a NAND**. XOR isn't one of the three operations above, and the circuit still uses
-nothing but NANDs. Its **Majority Logic** example is the function from the table above, also from
+Falstad's Exclusive OR example computes XOR ("one or the other, but not both") with four
+gates, every one a NAND. XOR isn't one of the three operations above, and the circuit still uses
+nothing but NANDs. Its Majority Logic example is the function from the table above, also from
 four NANDs: three two-input ones feeding one three-input one. You'll open all three of these
 circuits in [Lab 02, Part 8](labs/lab-02-gates-from-one-gate-overview.md#part-8-compare-with-falstads-nand-only-circuits).
 
@@ -228,8 +228,8 @@ stat
         2   $_NOT_
 ```
 
-Yosys built XOR from **three NANDs and two inverters**. Each inverter is one more NAND with its
-inputs tied together, so that's **five NAND gates**. Nobody told it how; it was handed the operator
+Yosys built XOR from three NANDs and two inverters. Each inverter is one more NAND with its
+inputs tied together, so that's five NAND gates. Nobody told it how; it was handed the operator
 `^` and a kit containing one gate.
 
 Asked for the netlist, it writes:
@@ -274,7 +274,7 @@ GATE NOT    2 Y=!A;                 PIN * INV     1 999 1 0 1 0
 GATE NAND   4 Y=!(A*B);             PIN * INV     1 999 1 0 1 0
 ```
 
-The number after each gate name is its price: **`NOT` costs 2, `NAND` costs 4.** In this price list
+The number after each gate name is its price: `NOT` costs 2, `NAND` costs 4. In this price list
 an inverter is worth half a NAND. Score the two designs in that currency:
 
 - Yosys's answer: $3 \times 4 + 2 \times 2 = \mathbf{16}$
@@ -283,7 +283,7 @@ an inverter is worth half a NAND. Score the two designs in that currency:
 It's a tie. The tool found one of two equally priced answers in the only currency it was given.
 
 Now score them in silicon. On [Inside a CMOS gate](guide/a-gate-is-four-transistors.md) you saw
-that `inv_1` and `nand2_1` are **both 3.7536 µm²**. In real silicon an inverter costs exactly what a
+that `inv_1` and `nand2_1` are both 3.7536 µm². In real silicon an inverter costs exactly what a
 NAND costs, not half.
 
 - Yosys's answer: $5 \times 3.7536 = \mathbf{18.7680}$ µm²
@@ -301,11 +301,11 @@ after this one.
 
 If NAND is sufficient, why does anyone build anything else?
 
-The SKY130 standard cell library ships **428 cells**: **158 distinct cell types** once you collapse
+The SKY130 standard cell library ships 428 cells: 158 distinct cell types once you collapse
 the drive-strength variants (`and2_0`, `and2_1`, `and2_2` and `and2_4` are one type sold in four
 sizes). Somebody could have shipped one type. They shipped 158.
 
-> **In DD103 you'll see the number 143 for the same library, and both are right.** 158 counts
+> In DD103 you'll see the number 143 for the same library, and both are right. 158 counts
 > distinct *names*. 143 counts distinct values of the library's own `cell_footprint` field, which
 > files a few families under one entry: nine names (`buf`, `bufbuf`, four `clkdlybuf4s*` and three
 > `dlygate4sd*`) all share the footprint `buf`. Six such groupings absorb 15 names, and
@@ -361,15 +361,15 @@ wired the same way. The tool reads the function and the price, not the name.
 
 The gaps are exact too:
 
-- **NOT** is the one case where building from NAND costs nothing extra. A NAND with its inputs tied
+- NOT is the one case where building from NAND costs nothing extra. A NAND with its inputs tied
   is 3.7536 µm², and the library's own `inv_1` is also 3.7536 µm². Different circuits, four
   transistors against two, in identical rectangles, for the reason on
   [Inside a CMOS gate](guide/a-gate-is-four-transistors.md).
-- **AND:** $7.5072 - 6.2560 = 1.2512$ µm², exactly one of the 0.460 × 2.720 steps these cells are
+- AND: $7.5072 - 6.2560 = 1.2512$ µm², exactly one of the 0.460 × 2.720 steps these cells are
   drawn on. `and2_0` has the same six transistors you'd have built, a NAND followed by an inverter,
   but fits them in one box instead of two, which saves one step of width.
-- **XOR:** $15.0144 - 8.7584 = 6.2560$ µm² saved, exactly the area of one AND gate. `xor2_1` does
-  it with **10 transistors** where four NANDs need **16**.
+- XOR: $15.0144 - 8.7584 = 6.2560$ µm² saved, exactly the area of one AND gate. `xor2_1` does
+  it with 10 transistors where four NANDs need 16.
 
 "Can be built from" and "should be built from" are different questions. The first is a proof, and
 it's why you can be shown the foundation of computing in an afternoon. The second is engineering: a
@@ -378,19 +378,19 @@ floor exists. It doesn't tell you to build everything on it.
 
 ## Summary
 
-- **NAND(a, a) = NOT a.** One gate, inputs tied together.
-- **AND = 2 NANDs. OR = 3 NANDs** (invert both inputs, then NAND: De Morgan). Both checked row by
+- NAND(a, a) = NOT a. One gate, inputs tied together.
+- AND = 2 NANDs. OR = 3 NANDs (invert both inputs, then NAND: De Morgan). Both checked row by
   row, which is the whole proof.
-- Any truth table becomes an **OR of ANDs of inputs and their inversions**, so NOT + AND + OR is
-  enough for everything, so **NAND is enough for everything**.
-- Yosys, restricted to NAND, produced **2, 3, 5 and 6** gates for AND, OR, XOR and majority. The
+- Any truth table becomes an OR of ANDs of inputs and their inversions, so NOT + AND + OR is
+  enough for everything, so NAND is enough for everything.
+- Yosys, restricted to NAND, produced 2, 3, 5 and 6 gates for AND, OR, XOR and majority. The
   first two are the circuits you built by hand.
-- Yosys's XOR and the textbook's XOR **tied at 16** in the tool's own price list and differed by
-  **exactly one 3.7536 µm² gate** in real silicon. Read the price list before you argue.
-- Real libraries ship **158 cell types** (143 distinct `cell_footprint` values), not one, because
-  `xor2_1` is **8.7584 µm² and 10 transistors** against **15.0144 µm² and 16 transistors** for the
+- Yosys's XOR and the textbook's XOR tied at 16 in the tool's own price list and differed by
+  exactly one 3.7536 µm² gate in real silicon. Read the price list before you argue.
+- Real libraries ship 158 cell types (143 distinct `cell_footprint` values), not one, because
+  `xor2_1` is 8.7584 µm² and 10 transistors against 15.0144 µm² and 16 transistors for the
   NAND version. Sufficiency is a proof, not a plan.
-- A cell's **name** records what someone meant it for. The tool matches on **function and area**,
+- A cell's name records what someone meant it for. The tool matches on function and area,
   which is how a plain `a | b` came back as `lpflow_inputiso1p_1`.
 
 Next: [Lab 02](labs/lab-02-gates-from-one-gate-overview.md), where you build these gates again in

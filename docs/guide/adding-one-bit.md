@@ -11,7 +11,7 @@ Add two one-bit numbers. There are four sums, and you can do all four in your he
 $$0 + 0 = 0 \qquad 0 + 1 = 1 \qquad 1 + 0 = 1 \qquad 1 + 1 = \;?$$
 
 In decimal the last one is 2. In binary, 2 is written `10`, and that doesn't fit in one bit. So
-**adding two one-bit numbers gives a two-bit answer**, always. You usually get a leading zero and
+adding two one-bit numbers gives a two-bit answer, always. You usually get a leading zero and
 don't notice.
 
 The circuit therefore needs two outputs. Call the right-hand bit **`sum`**, and the left-hand bit
@@ -19,8 +19,8 @@ The circuit therefore needs two outputs. Call the right-hand bit **`sum`**, and 
 These are the names you'll put on the pins in Lab 03, the names its checker looks for, and the names
 DD102's SystemVerilog uses.
 
-> Textbooks usually shorten them to **`s`** and **`c`**, and nandgame called them **`h`** and
-> **`l`**. They're the same two wires every time. This course spells them out so that the label you
+> Textbooks usually shorten them to `s` and `c`, and nandgame called them `h` and
+> `l`. They're the same two wires every time. This course spells them out so that the label you
 > type into a tool is the word you just read.
 
 ## The table
@@ -74,7 +74,7 @@ that never fails tells you nothing.
 Count the half adder's inputs: two.
 
 Now go back to adding on paper. Add `11 + 01`. In the right-hand column you add two digits. In the
-next column you add two digits **and the carry that came in from the right**: three things, not
+next column you add two digits and the carry that came in from the right: three things, not
 two.
 
 The half adder has nowhere to put the third one. With no input for a carry coming in, it can only
@@ -82,11 +82,11 @@ ever handle the first column of a sum. That's why it's called a *half* adder.
 
 ## Common mistakes
 
-**"Addition is one operation, so it has one answer."** It has two bits of answer, and the second
+*"Addition is one operation, so it has one answer."* It has two bits of answer, and the second
 one is the reason the next page exists. Anywhere you see a single output on something that adds,
 look harder: the carry is somewhere.
 
-**"I'll label things later."** Later is after you've wired everything, and by then the testbench
+*"I'll label things later."* Later is after you've wired everything, and by then the testbench
 can't see your circuit and the error message points at a component you're sure you built.
 
 Next: [Where the carry goes](guide/where-the-carry-goes.md): the three-input version, an eight-row

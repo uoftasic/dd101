@@ -17,14 +17,14 @@ right column first:
 ```
 
 Right column: $1 + 1 = 10$. Write `0`, carry `1`.
-Next column: $1 + 0$, **plus the carry**, $= 10$. Write `0`, carry `1`.
-Next column: $1 + 0$, **plus the carry**, $= 10$. Write `0`, carry `1`.
-Left column: $0 + 0$, **plus the carry**, $= 1$. Write `1`.
+Next column: $1 + 0$, plus the carry, $= 10$. Write `0`, carry `1`.
+Next column: $1 + 0$, plus the carry, $= 10$. Write `0`, carry `1`.
+Left column: $0 + 0$, plus the carry, $= 1$. Write `1`.
 
 Answer: `1000`. Seven plus one is eight.
 
-Now count the inputs to each step. The rightmost column added **two** things. Every other column
-added **three**, and the third one didn't come from either of your numbers. It came from the column
+Now count the inputs to each step. The rightmost column added two things. Every other column
+added three, and the third one didn't come from either of your numbers. It came from the column
 to its right.
 
 Your half adder has two inputs. Every column except the first needs three.
@@ -61,11 +61,11 @@ This is a **full adder**. Those eight rows are its complete specification.
 ## Splitting the columns
 
 Cover `cout` and look only at the `sum` column: `0 1 1 0 1 0 0 1`. Count the ones across each row.
-`sum` is 1 exactly when **an odd number of the three inputs is 1**. That's XOR again, with three
+`sum` is 1 exactly when an odd number of the three inputs is 1. That's XOR again, with three
 inputs instead of two.
 
-Now cover `sum` and look at `cout`: `0 0 0 1 0 1 1 1`. `cout` is 1 exactly when **at least two of
-the three inputs are 1**. Not any, not all, but at least two. That's the **majority** function:
+Now cover `sum` and look at `cout`: `0 0 0 1 0 1 1 1`. `cout` is 1 exactly when at least two of
+the three inputs are 1. Not any, not all, but at least two. That's the **majority** function:
 whichever value most of the inputs have wins.
 
 Remember those two names, *three-input XOR* and *majority*, because they come back as physical
@@ -127,7 +127,7 @@ just gets longer, and that has a cost.
 Before you read on, guess: how long does a 4-bit adder take to produce an answer, compared with one
 full adder on its own? The same, a bit longer, or four times as long?
 
-**Bit 1 can't start until bit 0 has finished**, because bit 1 is waiting on bit 0's carry. Bit 2
+Bit 1 can't start until bit 0 has finished, because bit 1 is waiting on bit 0's carry. Bit 2
 waits on bit 1, and bit 3 waits on bit 2. It's a queue of four, and no cleverness in the wiring
 removes the wait, because the carry into bit 3 genuinely depends on `a[0]` and `b[0]`.
 
@@ -136,7 +136,7 @@ column to reach the far end.
 
 When this design is built from real chip cells, the majority gate is the part the carry travels
 through. Send the 4-bit version to sky130 in the DD103 workbench and the longest path in it runs
-through **four majority gates, one after another**. The 8-bit version runs through **eight**. That's
+through four majority gates, one after another. The 8-bit version runs through eight. That's
 one hop per bit, as you drew it, and the tool finds that chain on its own.
 
 Any time a result waits on the answer to its right, you've built a queue, and the length of that
@@ -150,8 +150,8 @@ For now, you can see why someone would pay for it.
 
 Add `1111 + 0001` on a 4-bit adder: the four sum outputs read `0000`, and `cout` is 1.
 
-The answer is `10000`, sixteen, and four sum bits can't hold it. `cout` is the **most significant
-bit of the answer**. Throw it away and you've computed $15 + 1 = 0$, silently, with every gate
+The answer is `10000`, sixteen, and four sum bits can't hold it. `cout` is the most significant
+bit of the answer. Throw it away and you've computed $15 + 1 = 0$, silently, with every gate
 working perfectly.
 
 That is **overflow**. Hardware that ignores it has a bug you can't see on a waveform, which is why
@@ -159,15 +159,15 @@ every real adder brings `cout` out to a pin.
 
 ## Common mistakes
 
-**"The carry is a small detail."** The carry is the design. Look at what crosses from one column to
+*"The carry is a small detail."* The carry is the design. Look at what crosses from one column to
 the next: `a[2]` and `b[2]` never touch column 1, and `s[2]` never leaves column 2. The carry is the
 only wire that goes sideways, and it's the reason four small circuits form one long chain instead of
 four independent ones.
 
-**"More bits is just more copies, so it must be just as fast."** More copies means more waiting. The
+*"More bits is just more copies, so it must be just as fast."* More copies means more waiting. The
 parts stay the same size; the queue gets longer.
 
-**"Two carries might collide."** They can't. You proved it in *Why an OR is enough*, from all eight
+*"Two carries might collide."* They can't. You proved it in *Why an OR is enough*, from all eight
 cases.
 
 Next: [Lab 04](labs/lab-04-full-adder-overview.md), where you build this full adder, check all eight

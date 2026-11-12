@@ -4,7 +4,7 @@ A wire can carry any voltage at all, so why does a computer use exactly two?
 
 Nothing in physics says two. You could build a computer that used ten voltages per wire, or a
 hundred, and people have tried. The two-value machines won, and the reason is not that two is
-simpler. Two values let a signal be substantially **wrong** and still be read correctly. This page
+simpler. Two values let a signal be substantially wrong and still be read correctly. This page
 is about what that choice costs and what it buys. It takes about twenty minutes.
 
 ## Video: why two values
@@ -39,11 +39,11 @@ a billion times a second, through material that damages every value it carries.
 ## The two-value rule
 
 The answer is to throw almost all of the information away. You pick a supply voltage (SKY130, the open-source process this whole track uses, runs its logic
-at **1.8 V**) and you announce a rule:
+at 1.8 V) and you announce a rule:
 
-> Anything near 0 V, I will call **0**.
-> Anything near 1.8 V, I will call **1**.
-> Anything in the middle is **not allowed**, and if I see it I will still pick one.
+> Anything near 0 V, I will call 0.
+> Anything near 1.8 V, I will call 1.
+> Anything in the middle is not allowed, and if I see it I will still pick one.
 
 That rule is what "digital" means. It isn't a discovery about electricity; it's an agreement, and
 every gate on the chip is a machine built to enforce it.
@@ -103,26 +103,26 @@ vol                 =  2.69966e-09 at=  1.78700e+00
 
 Two lines in that output are not results. The doubled `Reference value :` line is `ngspice`
 reporting on its own solver; it changes from run to run, and a real `ngspice` failure says
-`Error`. And `vol` is reported at an input of **1.787 V** rather than 1.8 V because the last few
+`Error`. And `vol` is reported at an input of 1.787 V rather than 1.8 V because the last few
 millivolts of the sweep move the output by less than a nanovolt, so the minimum lands wherever the
 arithmetic happens to bottom out. It is 2.7 nanovolts either way.
 
-The tipping point, `vm`, is **0.790872 V**. So a wire that is supposed to be at 0 V can be wrong by **0.79 volts**, **43.94 % of the entire
-supply**, and the gate reading it still gets the right answer. Going the other way, a wire that is
-supposed to be at 1.8 V can sag by $1.8 - 0.790872 = 1.009128$ V, or **56.06 %**, and still reads
+The tipping point, `vm`, is 0.790872 V. So a wire that is supposed to be at 0 V can be wrong by
+0.79 volts, 43.94 % of the entire supply, and the gate reading it still gets the right answer. Going the other way, a wire that is
+supposed to be at 1.8 V can sag by $1.8 - 0.790872 = 1.009128$ V, or 56.06 %, and still reads
 as a 1.
 
 You gave up every value between the two, and in exchange you got roughly half the supply voltage
 of slack on every wire.
 
-> **The strict version.** Engineers don't usually quote the tipping point. They quote $V_{IL}$ and
+> A stricter measure: engineers don't usually quote the tipping point. They quote $V_{IL}$ and
 > $V_{IH}$, the input voltages where the transfer curve's slope reaches $-1$. On this same sweep
-> those land at **0.688 V** and **0.872 V**, giving noise margins of **0.641 V** low and
-> **0.884 V** high. Stricter, and still large. The analog track draws that curve properly.
+> those land at 0.688 V and 0.872 V, giving noise margins of 0.641 V low and
+> 0.884 V high. Stricter, and still large. The analog track draws that curve properly.
 
 ## Checking your guess
 
-If you guessed 0.9 V, half of 1.8, you were close. The tipping point is a little **below** half.
+If you guessed 0.9 V, half of 1.8, you were close. The tipping point is a little below half.
 That tells you the transistor pulling the output down beats the transistor pulling it up, so it
 takes slightly less input voltage than you'd expect to flip the gate. That isn't a defect. It
 follows from how wide someone chose to draw those two transistors, and you'll read their widths
@@ -135,7 +135,7 @@ be right enough to be rounded correctly.
 
 Half the supply of slack on one wire is a nice property. It isn't yet a computer.
 
-What makes it work is that a logic gate doesn't pass its input along. It **reads** the input,
+What makes it work is that a logic gate doesn't pass its input along. It reads the input,
 decides which side of the tipping point it is on, and then drives its output all the way to a
 fresh, full-strength 0 V or 1.8 V using its own connection to the power supply.
 
@@ -144,7 +144,7 @@ signal arriving at the far end isn't a worn-down copy of the one that left; it's
 every gate along the way.
 
 That's what the other two measurements in the run show. Across the whole 1.8 V sweep the
-inverter's output never goes higher than **1.80000 V** and never lower than **2.69966e-09 V**,
+inverter's output never goes higher than 1.80000 V and never lower than 2.69966e-09 V,
 which is 2.7 nanovolts. The gate doesn't produce "roughly 0". It produces 0.
 
 This answers "why two". Two is the smallest number of values that still leaves a gap between them,
@@ -181,23 +181,23 @@ You probably arrived thinking that 0 and 1 are what electricity *is*, that a wir
 digital the way a light switch is up or down.
 
 It's the other way round. The wire is always analog, at every point in every chip. The 0 and the 1
-live in the **reading**, not in the wire. "Digital" is a discipline that billions of transistors
+live in the reading, not in the wire. "Digital" is a discipline that billions of transistors
 agree to follow, and it holds only as long as every one of them keeps winning against the noise.
 The most reliable machines people build are reliable because every wire is allowed to be wrong by
 about 44 % of the supply, all the time.
 
 ## Summary
 
-- A wire carries a **voltage**, never a value. Digital is a **rule for reading it**, not a property
+- A wire carries a voltage, never a value. Digital is a rule for reading it, not a property
   of the wire.
-- SKY130 logic runs at **1.8 V**. A real `sky130_fd_sc_hd__inv_1` changes its mind at
-  **0.790872 V**, so a wire meant to be 0 V can be wrong by **43.94 %** of the supply and still be
+- SKY130 logic runs at 1.8 V. A real `sky130_fd_sc_hd__inv_1` changes its mind at
+  0.790872 V, so a wire meant to be 0 V can be wrong by 43.94 % of the supply and still be
   read correctly.
-- Two values is the fewest that leaves a **gap**, and the gap is what you're paying for. That's
+- Two values is the fewest that leaves a gap, and the gap is what you're paying for. That's
   why two and not ten.
-- Every gate **re-decides and redraws** at full strength, so damage never accumulates. Over the
-  whole sweep that inverter's output stayed between **2.69966e-09 V** and **1.80000 V**.
-- The price: digital fails **all at once**, perfect until it starts inventing bits. Ask what ate
+- Every gate re-decides and redraws at full strength, so damage never accumulates. Over the
+  whole sweep that inverter's output stayed between 2.69966e-09 V and 1.80000 V.
+- The price: digital fails all at once, perfect until it starts inventing bits. Ask what ate
   the margin.
 
 Next: [Inside a CMOS gate](guide/a-gate-is-four-transistors.md), which looks at the four

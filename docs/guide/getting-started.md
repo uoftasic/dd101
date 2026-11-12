@@ -58,23 +58,23 @@ nandgame keeps your progress in this browser's local storage, under keys startin
 window, a cleared cache, a different browser or a shared lab computer all start you at level one.
 Finish a group of levels in one sitting, on your own laptop.
 
-CircuitVerse's **Project → Save Offline** has the same weakness: it writes to this browser's local
-storage. **Project → Export as file** writes a real `.cv` file to your Downloads folder, and that
+CircuitVerse's Project → Save Offline has the same weakness: it writes to this browser's local
+storage. Project → Export as file writes a real `.cv` file to your Downloads folder, and that
 file survives anything the browser does. You'll export at the end of every CircuitVerse session.
 
 ## CircuitVerse's Export Verilog button
 
-CircuitVerse has **Tools → Export Verilog**. It looks like exactly what you want: draw the circuit
+CircuitVerse has Tools → Export Verilog. It looks like exactly what you want: draw the circuit
 here, export the code, hand it to DD102. Don't use it, and don't plan around it. There are two
 reasons, and either one is enough:
 
-1. **It is known to be wrong on the circuits this course builds.** CircuitVerse issue
+1. It is known to be wrong on the circuits this course builds. CircuitVerse issue
    [#5328](https://github.com/CircuitVerse/CircuitVerse/issues/5328), filed 2025-01-17 and still
    open, is a hierarchy bug: a sub-circuit can come out un-instantiated, with expressions like
    `B ^ B` where `A ^ B` belongs. It triggers when you edit a sub-circuit's layout after wiring it
    into a parent, which is the Lab 03 → Lab 04 workflow. You'd get a silently wrong netlist and
    probably blame yourself.
-2. **The transcription is DD102.** Typing your own diagram out, port by port, is the lesson that
+2. The transcription is DD102. Typing your own diagram out, port by port, is the lesson that
    course is built around. A button that skips it skips the lesson.
 
 You'll meet this situation again in DD103 and DD104: a tool that sits right there, looks
@@ -84,9 +84,9 @@ official, and is wrong for your case, with no warning label on it.
 
 There are no exams, no grades and nobody marking anything. Two things check you instead:
 
-- **nandgame's own verifier.** It runs test vectors against the diagram you drew and won't unlock
+- nandgame's own verifier. It runs test vectors against the diagram you drew and won't unlock
   the next level until every one passes. That is a testbench; DD104 will give it its name.
-- **Your truth table.** In the CircuitVerse labs you write the table first, then toggle every
+- Your truth table. In the CircuitVerse labs you write the table first, then toggle every
   input combination and check the circuit against your own rows. When row 6 disagrees, the bug is
   in one of two places, and finding out which is the skill.
 
@@ -102,17 +102,17 @@ now even if today goes perfectly.
 
 Four things make an answer arrive faster:
 
-- **No question is too basic.** You are days into a field that took the rest of us years, and
+- No question is too basic. You are days into a field that took the rest of us years, and
   most of what looks like your mistake is a tool being unhelpful. Nobody on that server got there
   without asking.
-- **Quote the exact words on the screen.** Paste the text, not a summary.
+- Quote the exact words on the screen. Paste the text, not a summary.
   `Please switch to the landscape mode and refresh to access the simulator` gets answered in one
   message; "the simulator won't load" takes ten. If the message is a picture rather than text,
   post a screenshot.
-- **Say what you clicked, and what you expected instead.** "nandgame says my adder is 12 nand
+- Say what you clicked, and what you expected instead. "nandgame says my adder is 12 nand
   gates but the page said 9" is answerable. "It doesn't work" is not. Name the page and the level
   or lab number.
-- **When a tool prints several messages, the first one is the one to read.** Everything below it
+- When a tool prints several messages, the first one is the one to read. Everything below it
   is usually fallout from the first. Read from the top and quote from the top. In DD102 and DD103
   one mistake can produce a screen and a half of red, so this habit matters more later.
 
