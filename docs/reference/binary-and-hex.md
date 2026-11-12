@@ -223,7 +223,7 @@ the lap the odometer loses is exactly the lap that turns "add 251" into "subtrac
 complement works *because* the wires wrap. That's why it won over several more obvious
 representations people tried first: it makes subtraction free.
 
-## The bits don't know what they mean
+## Signed or unsigned
 
 Line 4:
 
@@ -245,7 +245,7 @@ Check it both ways on `11010011`:
 - **Signed:** the top bit is 1, so it's negative. Invert to get `00101100`, add one to get
   `00101101` = 45. So it's $\mathbf{-45}$. And $211 + 45 = 256$, the lap again.
 
-## −128 has no positive twin
+## Negating −128
 
 Line 6:
 

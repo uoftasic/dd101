@@ -4,7 +4,7 @@ How do you know when your circuit is right? When you wire five gates together an
 on, how do you know it's the light that was supposed to turn on? The answer is the most useful idea
 in this course, and it is simple: you check it against a table.
 
-## A circuit has a finite number of inputs
+## Every input combination
 
 A circuit with two inputs can be handed four different situations, `00`, `01`, `10` and `11`, and
 that's all. There is no fifth, no input you forgot, no edge case waiting six months to appear, no
