@@ -28,8 +28,8 @@ Time: about 1 hour.
 
 ## Part 1: Generate an XOR from its table
 
-1. In the top menu bar choose **Tools → Combinational Analysis** (`Shift + A`). A small dialog
-   appears. Fill it in:
+1. Open your Lab 02 project in CircuitVerse. In the top menu bar choose
+   **Tools → Combinational Analysis** (`Shift + A`). A small dialog appears. Fill it in:
    - *Enter Input names separated by commas:* type `a, b`
    - *Enter Output names separated by commas:* type `y`
    - *Enter Boolean Function:* leave this empty
@@ -79,7 +79,7 @@ CircuitVerse fills the table in for you. Its notation is its own:
    There is no `^` and no `*`. The box accepts letters, `0`, `1`, `+`, `'`, brackets and spaces,
    and nothing else.
 
-2. Replace it with XOR spelled out the long way, `AB'+A'B`, and continue.
+2. Replace it with XOR spelled out the long way, `AB'+A'B`, and click **Next**.
 
 You should see the same four rows you clicked in by hand in Part 1.
 
@@ -138,7 +138,8 @@ parts come from a factory's library and the interface is a datasheet.
 3. Find the one. Look inside your Xor: the very first thing it computes is
    $\overline{a \cdot b}$, a Nand of the two inputs. Your And is a Nand of the two inputs followed
    by an inverter. The Nand at the front of your And is a gate you already have. Delete it, take
-   the Xor's first internal node instead, and invert that.
+   the Xor's first internal node instead, and invert that. (You can't reach inside the `xor4`
+   block from outside, so the 5-gate version means drawing the half adder from loose Nand Gates.)
 
    $$\underbrace{4}_{\texttt{xor}} + \underbrace{2}_{\texttt{and}} - \underbrace{1}_{\text{the duplicate }\overline{a \cdot b}} = 5$$
 
@@ -157,7 +158,8 @@ differ.
 
 ## Part 5: Build the half adder and fill in its table
 
-1. Make a new circuit called `half_adder`. Put your Xor (the `xor4` block) and an And in it.
+1. Make a new circuit called `half_adder` (**Circuit → New Circuit +**). Insert your `xor4` block
+   with **Circuit → Insert SubCircuit**, and place an **And Gate** from the **Gates** group.
 2. Place two Inputs and two Outputs, and label them before you wire anything: Inputs `a` and `b`,
    the Output on the Xor `sum`, the Output on the And `carry`. Click each element; the
    **Properties** panel on the right has a **Label:** field.

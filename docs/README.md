@@ -18,8 +18,8 @@ Part of the UofT ASIC Team education materials, published at <https://uoftasic.c
 
 Nothing in DD101 gets installed: no Docker, no container, no accounts, no command line. You need
 browser tabs and a sheet of paper. [IC101](https://uoftasic.com/ic101/) is still the prerequisite
-for the whole track, and [DD102](https://uoftasic.com/dd102/) needs the workbench you set up there,
-but DD101 doesn't use it.
+for the whole track, and [DD102](https://uoftasic.com/dd102/) needs the container workbench you set up
+there, but DD101 doesn't use it.
 
 > **A phone is not enough for most of the labs.** CircuitVerse won't open in portrait orientation;
 > it replaces the canvas with the line *"Please switch to the landscape mode and refresh to access
