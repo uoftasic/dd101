@@ -41,7 +41,7 @@ Lab IDs: `lab-NN-short-name` (e.g. `lab-02-counter-sv`).
 3. Add a Do row to the Course path table in `docs/README.md` and link the writeup from `docs/_sidebar.md` in the same position (and `_navbar.md` only if it belongs in top nav).
 4. Cross-link: writeup → GitHub `labs/<lab-id>/`; package README → `docs/labs/<lab-id>-overview.md`.
 
-**Writeups teach; packages execute.** Do not dump long HDL into Docsify pages — reference files under `labs/`.
+**Writeups teach; packages execute.** Do not dump long HDL into Docsify pages; reference the files under `labs/` instead.
 
 ## Adding a guide page
 
@@ -63,8 +63,8 @@ Lab IDs: `lab-NN-short-name` (e.g. `lab-02-counter-sv`).
 ## Tooling norms
 
 - Python helpers and graders: under `labs/<id>/src/` or `scripts/`; list entry points in the nearest `README.md`.
-- SystemVerilog/Verilog: under `labs/<id>/src/` (or `rtl/`, `tb/` if you split — stay consistent within the course).
-- Heavy outputs (GDS, large FSDB/VCD, PDK caches): local `results/` or LFS — never under `docs/`.
+- SystemVerilog/Verilog: under `labs/<id>/src/` (or `rtl/` and `tb/` if you split them; stay consistent within the course).
+- Heavy outputs (GDS, large FSDB/VCD, PDK caches): local `results/` or LFS, never under `docs/`.
 - Preview docs locally: `npx docsify-cli serve docs` → http://localhost:3000
 
 ## What not to do
