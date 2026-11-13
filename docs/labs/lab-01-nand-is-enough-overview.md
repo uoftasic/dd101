@@ -191,7 +191,8 @@ inside, so they can't show you any of this. You'll use the Combinational Logic e
 
 5. Set both inputs to `H`, so the output goes to `L`, and watch the dots.
 
-6. Go back to the CMOS NAND and look for an input combination that makes dots flow the same way.
+6. Go back to the CMOS NAND and try all four input combinations, looking for one that makes dots
+   flow the same way.
 
 7. What is the current you saw in step 5 costing the NMOS gate, and why does that matter?
 
@@ -353,7 +354,7 @@ If you get stuck on a level:
 
    It makes the carry. The first thing a 4-gate Xor computes is `n = nand(a, b)`, and the carry,
    `a` AND `b`, is that same signal inverted. So the half adder reuses the Xor's first NAND and
-   adds one more NAND that does nothing but flip it. Part 5 uses this.
+   adds one more NAND that does nothing but flip it.
 
    </details>
 

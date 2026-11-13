@@ -187,7 +187,8 @@ Two messages you may see from here on:
 1. In the **Circuit Elements** panel, open **Input** and click **Input**, then click on the
    canvas to place it. Place a second Input the same way. Then place one **Nand Gate** from
    **Gates** and one **Output** from **Output**.
-2. Wire them: drag from an element's output stub to the gate's input stub.
+2. Wire them: drag from an output stub to an input stub, from each Input to the gate and from the
+   gate to the Output.
 3. Click the first Input, and in the **Properties** panel on the right set **Label:** to `a`.
    Label the second Input `b` and the Output `out`. (`Ctrl + L` jumps straight to the label box.)
 4. Toggle an Input by clicking on it. Its tooltip says *"Input ToolTip: Toggle the individual
@@ -202,7 +203,8 @@ Two messages you may see from here on:
    PASS — all 4 rows match the reference. This table is finished.
    ```
 
-7. Press **Show me a FAIL** on the same table, then **Check this table** again:
+7. Press **Show me a FAIL** on the same table. It replaces your rows with the right table with one
+   output flipped on the last row, and checks it:
 
    ```
    FAIL — 1 row disagrees, 0 still blank.
@@ -210,8 +212,8 @@ Two messages you may see from here on:
    ```
 
    The best time to practise reading a FAIL is when you caused it on purpose. The message tells
-   you which row, which output, what you wrote, what it should be, and why. Press **Clear** and
-   enter the table again.
+   you which row, which output, what you wrote, what it should be, and why. Press **Clear**, enter
+   your four rows again and press **Check this table**.
 
 You should see the Output read `1` for three of the four input combinations and `0` only when `a`
 and `b` are both `1`, and a PASS for the first table.
