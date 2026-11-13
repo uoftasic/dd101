@@ -30,6 +30,11 @@ profile. Finish groups in single sittings.
 The two short side groups, **Transistor level** and **Functional completeness**, are DD101 material
 rather than DD202 material.
 
+nandgame has no export: the string `verilog` appears nowhere in its program. Third-party converters
+exist; one was tested against the team toolchain, and the design it produced optimises away to zero
+cells, because the clock it generates is a simulation-only oscillator with no connection to the
+outside world. Nothing you build in nandgame carries into DD102 as a file.
+
 ### nand2tetris
 
 **<https://nand2tetris.github.io/web-ide/chip/>**: free, in the browser, no account, no install.

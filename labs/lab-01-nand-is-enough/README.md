@@ -20,6 +20,6 @@ There are no make targets and nothing to grade: nandgame checks every level itse
 
 | File | What it is |
 |---|---|
-| [`worksheet-nand-budget.md`](worksheet-nand-budget.md) | Printable budget sheet: one row per level (fourteen rows) with nandgame's targets, the full adder prediction, and four questions. The writeup has the same sheet at the bottom. |
+| [`worksheet-nand-budget.md`](worksheet-nand-budget.md) | Printable budget sheet: one row per level (fourteen rows) with nandgame's targets, the full adder prediction, and four questions. The writeup has the same sheet, collapsed under Before you start. |
 
 The targets on the sheet come from nandgame's own level data (bundle served 2026-07-27).
