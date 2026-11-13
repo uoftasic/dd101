@@ -7,9 +7,10 @@ Optimize for **clear student learning paths**, not template maintenance. Prefer 
 ## Goals
 
 - Teach IC development skills: RTL (SystemVerilog/Verilog), simulation, synthesis, FPGA bring-up, and/or open ASIC flows (e.g. Yosys, LibreLane, SKY130) as the course requires.
-- Keep each lab **self-contained**: what you'll build → before you start → time → numbered parts with "You should see" checks → finishing.
+- Keep each lab **self-contained**: what you'll build → before you start → time → numbered parts, each opening with the question it answers, with numbered steps and ending in a "You should see" check → Finishing → Going further (optional) → the "Next on the Course path" line, which is the last line of the page. Optional parts go at the end, marked "(optional)", outside the time estimate.
+- Finishing is always the same three things, in this order: **You're done when** (one checkable line tied to the student's own work: their checker tables, their CircuitVerse test, their sheet), **Questions** (if any, each with a collapsed answer or a pointer to the step that answers it) and **Submit** (what to submit, or "Nothing to submit.").
 - Separate **reading** from **doing**. Guide pages (`docs/guide/`) explain; lab writeups (`docs/labs/`) hold every step a student performs. Runnable files live in `labs/`, `scripts/` and `notebooks/`.
-- Keep the **Course path** table on `docs/README.md` (alternating Read and Do rows, with times) and `docs/_sidebar.md` in the same order.
+- Keep the **Course path** table on `docs/README.md` (alternating Read and Do rows, with times) and `docs/_sidebar.md` in the same order. The table has the columns `| # | | What | Time |`; Read and Do are plain text; Read rows link guide pages separated by ` · `; Do rows link `[Lab NN: Title](labs/...)` followed by one sentence on what the student does. The row times add up to the course total stated on the home page. Lab page titles (`#` headers) and sidebar entries use the same "Lab NN: Title" form.
 - Never publish grades, solution keys, or PII under `docs/`. Put keys in `labs/**/solutions/` and gitignore them on student forks when policy requires.
 
 ## Layout (do not fight this)
@@ -37,8 +38,8 @@ Lab IDs: `lab-NN-short-name` (e.g. `lab-02-counter-sv`).
    - `src/`: HDL / Python / entrypoints (DD101's browser labs have worksheets and `check.html` instead)
    - `data/`: small inputs (large binaries → Git LFS or external)
    - `requirements.txt` or tool notes when needed
-2. Add `docs/labs/<lab-id>-overview.md` with: what you'll build or measure (2–3 lines); Before you start (guide pages to read, setup); a time estimate; numbered parts, each with numbered steps and a closing "You should see …" check; Finishing (how to tell you're done, what to keep). Put each question at the step where it comes up.
-3. Add a Do row to the Course path table in `docs/README.md` and link the writeup from `docs/_sidebar.md` in the same position (and `_navbar.md` only if it belongs in top nav).
+2. Add `docs/labs/<lab-id>-overview.md` in the shape described under Goals: what you'll build or measure (2–3 lines); Before you start (guide pages to read, setup, and in DD101 the printable worksheet, a copy of `labs/<lab-id>/worksheet-*.md` in a collapsed `<details>` block with `####` headings so it stays out of the sidebar); a time estimate; numbered parts; Finishing; Going further (optional); the Next on the Course path line. Put each question at the step where it comes up, with the answer in a collapsed `<details><summary>Answer</summary>` block directly under it, and ask for a written prediction before any step whose result the student can reasonably predict. Lookup material (troubleshooting tables, message catalogues) goes on a reference page such as `docs/reference/circuitverse-survival-guide.md`, linked from the step where it comes up.
+3. Add a Do row to the Course path table in `docs/README.md` (title, one sentence, time; update the course total) and link the writeup from `docs/_sidebar.md` in the same position (and `_navbar.md` only if it belongs in top nav).
 4. Cross-link: writeup → GitHub `labs/<lab-id>/`; package README → `docs/labs/<lab-id>-overview.md`.
 
 **Writeups teach; packages execute.** Do not dump long HDL into Docsify pages; reference the files under `labs/` instead.

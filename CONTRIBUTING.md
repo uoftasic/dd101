@@ -30,11 +30,13 @@ Only these three are fillable:
 | Lab IDs | `lab-NN-short-name` |
 | Adding a doc page | add `.md` under `docs/`, link in `docs/_sidebar.md` |
 | Adding a lab | `labs/<id>/` + `docs/labs/<id>-overview.md` + a row in the Course path table on `docs/README.md` + sidebar entry in the same order |
+| Course path rows | columns `\| # \| \| What \| Time \|`; plain Read / Do; Do rows are `[Lab NN: Title](labs/...)` plus one sentence on what the student does; row times add up to the course total on the home page |
+| Lab titles | `# Lab NN: Title` in the writeup, and the same text in the sidebar and the Course path |
 | Binaries | small images in `docs/assets/`; large data → Git LFS or external |
 
 ## Docs vs labs
 
-- **`docs/`**: the published site. Guide pages in `docs/guide/` are reading only; every hands-on step lives in a lab *writeup* in `docs/labs/`.
+- **`docs/`**: the published site. Guide pages in `docs/guide/` are reading only; every hands-on step lives in a lab *writeup* in `docs/labs/`. Each writeup ends with Finishing (You're done when, Questions with collapsed answers, Submit), then Going further (optional), then the "Next on the Course path" line. Troubleshooting tables and message catalogues go on the reference pages in `docs/reference/`.
 - **`labs/`**: lab packages (here, worksheets and offline checkers). Each `labs/<id>/README.md` links to its Docsify writeup.
 - **`scripts/`**: utilities; list entry points in `scripts/README.md`.
 
