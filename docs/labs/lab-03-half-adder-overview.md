@@ -425,8 +425,8 @@ You should see a `.cv` file in your Downloads folder.
 ### You're done when
 
 the checker says `Tables finished: 2 of 2.`, the CircuitVerse test on `half_adder` reports 4 of 4
-tests passed, and your project, with your first circuit, `xor4` and `half_adder` in it, is
-exported to a `.cv` file on your own machine.
+tests passed, your project, with your first circuit, `xor4` and `half_adder` in it, is exported
+to a `.cv` file on your own machine, and the four questions on your worksheet are answered.
 
 ### Questions
 

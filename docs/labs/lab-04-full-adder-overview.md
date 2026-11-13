@@ -296,8 +296,10 @@ What circuit does CircuitVerse build from your table, and does it agree with you
    There are no half adders, no shared structure and no carry: one And gate for each input
    combination that produces a `1`, all Or'd together. That's **sum of products**, the most
    mechanical way to turn a table into gates.
-6. On your worksheet, record how many rows disagreed, and answer question 3: your circuit and the
-   generated one look nothing alike and disagree on nothing. Which of them is the specification?
+6. In the rival circuit box on your worksheet, record how many rows disagreed and answer its
+   one-sentence question: if two circuits that look nothing alike are both correct, what are they
+   both correct about? Then answer question 3: your circuit and the generated one look nothing
+   alike and disagree on nothing. Which of them is the specification?
 
    <details>
    <summary>Answer</summary>

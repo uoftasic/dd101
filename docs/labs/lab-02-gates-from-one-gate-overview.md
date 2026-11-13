@@ -397,7 +397,8 @@ flip-flop, `Q` stays high after you let go of `set`.
 
 [`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html) shows all five tables
 green with `Tables finished: 5 of 5.`, your gate counts match your Lab 01 sheet (Not 1, And 2,
-Or 3, Xor 4), and a named `.cv` file of your circuits is on your own disk.
+Or 3, Xor 4), a named `.cv` file of your circuits is on your own disk, and the four questions on
+your worksheet are answered.
 
 ### Questions
 
