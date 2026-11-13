@@ -17,6 +17,7 @@ Find the row that matches your screen:
 | **Attach Test** does nothing at all | [Nothing happens when I click](reference/circuitverse-survival-guide.md#nothing-happens-when-i-click) |
 | Outputs are red, or say `x` | [Red wires and x](reference/circuitverse-survival-guide.md#red-wires-and-x) |
 | My subcircuit did not update | [The subcircuit is stale](reference/circuitverse-survival-guide.md#the-subcircuit-is-stale) |
+| **Tools → Combinational Analysis** shows an alert | [Combinational Analysis messages](reference/circuitverse-survival-guide.md#combinational-analysis-messages) |
 | An empty box where my circuit should be embedded | [The embed shows nothing](reference/circuitverse-survival-guide.md#the-embed-shows-nothing) |
 | I want to export Verilog for DD102 | [Export Verilog](reference/circuitverse-survival-guide.md#export-verilog) |
 
@@ -112,6 +113,19 @@ already wrong, it's faster to delete the box and place a fresh one than to untan
 > This is the same operation that triggers the export bug in
 > [Export Verilog](reference/circuitverse-survival-guide.md#export-verilog). Layout edits after wiring
 > are where CircuitVerse is weakest.
+
+## Combinational Analysis messages
+
+The **Tools → Combinational Analysis** dialog (`Shift + A`) takes either input and output names or
+a Boolean expression, never both. [Lab 03, Part 2](labs/lab-03-half-adder-overview.md#part-2-type-a-boolean-expression)
+covers its notation.
+
+| What you see | What you did |
+|---|---|
+| `One of the characters is not allowed.` | Your expression used a character the box doesn't accept, such as `^` or `*`. It accepts letters, `0`, `1`, `+`, `'`, brackets and spaces, and nothing else. |
+| `Use Either Combinational Analysis Or Boolean Function To Generate Circuit!` | You filled in the input/output names **and** the Boolean Function box. Pick one and clear the other. |
+| `Enter Input / Output Variable(s) OR Boolean Function!` | You filled in neither, or only one of the two name boxes. |
+| `You can only have 8 variables at a time.` | Your expression used more than eight different letters. Eight inputs is 256 rows, and that's the limit. |
 
 ## The embed shows nothing
 

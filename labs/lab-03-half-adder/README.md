@@ -20,7 +20,7 @@ There are no make targets. When both tables pass, the checker shows `Tables fini
 | File | What it is |
 |---|---|
 | [`check.html`](check.html) | The offline checker for the two tables. Same file as `docs/check/half-adder.html`. |
-| [`worksheet-half-adder.md`](worksheet-half-adder.md) | Printable version of both tables, the gate-count prediction and the lab's four questions. The writeup has the same sheet at the bottom. |
+| [`worksheet-half-adder.md`](worksheet-half-adder.md) | Printable version of both tables, the gate-count prediction and the lab's four questions. The writeup has the same sheet, collapsed under Before you start. |
 
 ## Regenerating `check.html`
 
