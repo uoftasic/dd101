@@ -61,7 +61,9 @@ built.
 > you were shown.
 
 The same dialog also accepts a Boolean expression in CircuitVerse's own notation (no `^` for XOR;
-you spell it out as `AB'+A'B`). Lab 03, Part 2 covers the notation and its error messages.
+you spell it out as `AB'+A'B`). Lab 03, Part 2 covers the notation, and
+[CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#combinational-analysis-messages)
+lists the dialog's error messages.
 
 ## Truth tables and timing
 
