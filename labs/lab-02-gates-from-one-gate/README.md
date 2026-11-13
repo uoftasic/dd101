@@ -23,7 +23,7 @@ reload to start over.
 | File | What it is |
 |---|---|
 | [`check.html`](check.html) | The offline checker for the five tables. Same file as `docs/check/gates-from-one-gate.html`. |
-| [`worksheet-gate-tables.md`](worksheet-gate-tables.md) | Printable version of the five tables and the lab's four questions. The writeup has the same sheet at the bottom. |
+| [`worksheet-gate-tables.md`](worksheet-gate-tables.md) | Printable version of the five tables and the lab's four questions. The writeup has the same sheet, collapsed under Before you start. |
 
 ## Regenerating `check.html`
 

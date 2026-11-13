@@ -20,12 +20,120 @@ Lab package (offline checker and worksheet):
 - Use a laptop, or a tablet held sideways. You don't need an account: CircuitVerse has a
   *Sign In* button in the top right, and drawing, simulating, exporting an image and saving to
   your own machine all work signed out.
-- Print the [worksheet](labs/lab-02-gates-from-one-gate-overview.md#printable-worksheet) at the
-  bottom of this page, or copy it into a notes file.
+- Print the worksheet below, or copy it into a notes file. It has your five tables and the lab's
+  four questions.
+
+<details>
+<summary>Gate tables worksheet (printable)</summary>
+
+This is the same sheet as
+[`worksheet-gate-tables.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-02-gates-from-one-gate/worksheet-gate-tables.md)
+in the lab package. Fill the tables in from your CircuitVerse circuits by toggling, then type them
+into [`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html).
+
+Name: ______________________  Date: ____________
+
+#### 1. Nand Gate (the warm-up)
+
+| a | b | out |
+|---|---|-----|
+| 0 | 0 | |
+| 0 | 1 | |
+| 1 | 0 | |
+| 1 | 1 | |
+
+Nand Gates used: ____  (there is one)
+
+#### 2. Not from Nand Gates
+
+| a | out |
+|---|-----|
+| 0 | |
+| 1 | |
+
+Nand Gates used: ____  (target 1)
+
+#### 3. And from Nand Gates
+
+| a | b | out |
+|---|---|-----|
+| 0 | 0 | |
+| 0 | 1 | |
+| 1 | 0 | |
+| 1 | 1 | |
+
+Nand Gates used: ____  (target 2)
+
+#### 4. Or from Nand Gates
+
+Before you draw it: And cost 2. Your prediction for Or: ____ gates.
+
+| a | b | out |
+|---|---|-----|
+| 0 | 0 | |
+| 0 | 1 | |
+| 1 | 0 | |
+| 1 | 1 | |
+
+Nand Gates used: ____  (target 3)
+
+Why is it not 2? ________________________________________________
+
+#### 5. Xor from Nand Gates
+
+| a | b | out |
+|---|---|-----|
+| 0 | 0 | |
+| 0 | 1 | |
+| 1 | 0 | |
+| 1 | 1 | |
+
+Nand Gates used: ____  (target 4)
+
+#### Tally
+
+```
+Tables finished in check.html:   ____ of 5
+Gate counts matching Lab 01:     ____ of 4
+```
+
+Counts, not scores.
+
+#### Saved
+
+- ☐ **Project → Save Offline** (this browser's storage)
+- ☐ **Project → Export as file** → a `.cv` on my own disk
+
+The second one is the copy that survives clearing browser data.
+
+#### Four questions
+
+Answer each in one sentence.
+
+1. Why does And cost 2 Nand Gates and Or cost 3, when they look symmetric on paper?
+
+   ______________________________________________________________________
+
+2. What is the difference between **Save Offline** and **Export as file**, and which one
+   survives clearing your browser data?
+
+   ______________________________________________________________________
+
+3. `Contention Error`: what did you do wrong, in terms of drivers and readers?
+
+   ______________________________________________________________________
+
+4. Why does this course tell you not to use a menu item that the tool ships?
+
+   ______________________________________________________________________
+
+</details>
 
 Time: about 1 hour.
 
 ## Part 1: Open CircuitVerse
+
+Does CircuitVerse open on your screen, and where does it put a file you save?
 
 1. Open <https://circuitverse.org/simulator>. It loads straight into an empty circuit called
    *Untitled*.
@@ -50,34 +158,42 @@ Time: about 1 hour.
 
 You should see the canvas with the four menus, and a `.cv` file in your Downloads folder.
 
-Two messages you may see in this lab:
-
-- When you leave the page with unsaved work, the browser asks for confirmation with a message
-  beginning `You have unsaved changes on this page.` That's expected, and Part 7 is how you stop
-  losing work.
-- `Contention Error: One or more bus contentions in the circuit (check highlighted nodes)` means
-  two outputs are driving the same wire. In this lab it almost always means you dropped a second
-  element on top of a wire, or wired two gate outputs into one node. The nodes are highlighted;
-  delete one of the two drivers. A wire may be *read* by any number of inputs, but it may be
-  *driven* by exactly one output. On your worksheet, answer: in terms of drivers and readers, what
-  did you do wrong when you see `Contention Error`?
-
 ## Part 2: Warm up with one Nand Gate
+
+Does the checker agree with a table you already know?
 
 Build a bare Nand Gate first. You know its truth table, so if the checker agrees with you here,
 you can trust it later.
 
-1. In the **Circuit Elements** panel, open **Input** and click **Input**. Click on the canvas to
-   place it. Place a second Input the same way.
-2. Open **Gates** and place one **Nand Gate**.
-3. Open **Output** and place one **Output**.
-4. Wire them: drag from an element's output stub to the gate's input stub.
-5. Click the first Input, and in the **Properties** panel on the right set **Label:** to `a`.
+Two messages you may see from here on:
+
+- When you leave the page with unsaved work, the browser asks for confirmation with a message
+  beginning `You have unsaved changes on this page.` That's expected, and Part 7 is how you stop
+  losing work.
+- `Contention Error: One or more bus contentions in the circuit (check highlighted nodes)`. In
+  this lab it almost always means you dropped a second element on top of a wire, or wired two gate
+  outputs into one node. The nodes are highlighted; delete one of the two drivers. On your
+  worksheet, answer question 3: in terms of drivers and readers, what did you do wrong when you
+  see `Contention Error`?
+
+  <details>
+  <summary>Answer</summary>
+
+  Two outputs are driving the same wire. A wire may be *read* by any number of inputs, but it may
+  be *driven* by exactly one output.
+
+  </details>
+
+1. In the **Circuit Elements** panel, open **Input** and click **Input**, then click on the
+   canvas to place it. Place a second Input the same way. Then place one **Nand Gate** from
+   **Gates** and one **Output** from **Output**.
+2. Wire them: drag from an element's output stub to the gate's input stub.
+3. Click the first Input, and in the **Properties** panel on the right set **Label:** to `a`.
    Label the second Input `b` and the Output `out`. (`Ctrl + L` jumps straight to the label box.)
-6. Toggle an Input by clicking on it. Its tooltip says *"Input ToolTip: Toggle the individual
+4. Toggle an Input by clicking on it. Its tooltip says *"Input ToolTip: Toggle the individual
    bits by clicking on them."* There is no run button; the circuit is always live.
-7. Write the four rows on your worksheet.
-8. Open the checker,
+5. Write the four rows on your worksheet.
+6. Open the checker,
    [`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html). It opens in a new
    tab, with nothing to download. Type your four rows into the first table and press
    **Check this table**.
@@ -86,7 +202,7 @@ you can trust it later.
    PASS — all 4 rows match the reference. This table is finished.
    ```
 
-9. Press **Show me a FAIL** on the same table, then **Check this table** again:
+7. Press **Show me a FAIL** on the same table, then **Check this table** again:
 
    ```
    FAIL — 1 row disagrees, 0 still blank.
@@ -102,6 +218,8 @@ and `b` are both `1`, and a PASS for the first table.
 
 ## Part 3: Not from one Nand Gate
 
+How do you make a one-input gate out of a two-input one?
+
 1. Place one Input, one Nand Gate and one Output. Feed the same input into both of the Nand
    Gate's input pins.
 
@@ -111,13 +229,22 @@ and `b` are both `1`, and a PASS for the first table.
 
 2. Toggle the input, fill in the table, and check it.
 
+3. You spent a two-input part on a one-input job. Did that cost anything extra?
+
+   <details>
+   <summary>Answer</summary>
+
+   No, because the part was already there. An FPGA does the same with a lookup table, and a
+   standard-cell library does it with its inverter, which is why DD103 can give you the price of
+   an inverter in square micrometres.
+
+   </details>
+
 You should see two rows, `0 → 1` and `1 → 0`, from **1** Nand Gate.
 
-You spent a two-input part on a one-input job, and it cost nothing extra because the part was
-already there. An FPGA does the same with a lookup table, and a standard-cell library does it with
-its inverter, which is why DD103 can give you the price of an inverter in square micrometres.
-
 ## Part 4: And
+
+Can you build And from the gates you have so far?
 
 1. Build And. It is a Nand with its output inverted, and you built the inverter in Part 3.
 2. Fill in the table and check it.
@@ -126,28 +253,37 @@ You should see the And truth table from **2** Nand Gates, which matches your Lab
 
 ## Part 5: Or
 
+Does Or cost the same as And?
+
 1. And cost you 2 Nand Gates. Before you draw Or, write on your worksheet what you think it will
    cost.
 2. Build Or, fill in the table and check it.
-3. On your worksheet, answer: why does And cost 2 Nand Gates and Or cost 3, when they look
-   symmetric on paper?
+3. On your worksheet, answer question 1: why does And cost 2 Nand Gates and Or cost 3, when they
+   look symmetric on paper?
+
+   <details>
+   <summary>Answer</summary>
+
+   And is one Nand plus one inversion on the **output**: 1 + 1 = 2. Or, by De Morgan, is one Nand
+   with an inversion on **each input**: 1 + 1 + 1 = 3. A NAND already inverts its output, so an
+   output inversion is a gate you can often delete. An input inversion costs one gate per input,
+   every time, and Or needs two of them.
+
+   $$\underbrace{1}_{\texttt{nand}} + \underbrace{1}_{\overline{a}} + \underbrace{1}_{\overline{b}} = 3$$
+
+   Your Lab 01 sheet said And 2, Or 3, from a different tool. "AND and OR are mirror images" is
+   true in algebra and false in hardware: which one is cheap depends on which gate the technology
+   builds, and every real technology builds inverting gates, because they are smaller. When a
+   design needs an inversion, ask whether you can move it to an output instead of an input. In
+   DD103 you'll watch a synthesizer ask that question for you.
+
+   </details>
 
 You should see the Or table from **3** Nand Gates, not 2.
 
-Here is why. And is one Nand plus one inversion on the **output**: 1 + 1 = 2. Or, by De Morgan,
-is one Nand with an inversion on **each input**: 1 + 1 + 1 = 3. A NAND already inverts its
-output, so an output inversion is a gate you can often delete. An input inversion costs one gate
-per input, every time, and Or needs two of them.
-
-$$\underbrace{1}_{\texttt{nand}} + \underbrace{1}_{\overline{a}} + \underbrace{1}_{\overline{b}} = 3$$
-
-Your Lab 01 sheet said And 2, Or 3, from a different tool. "AND and OR are mirror images" is true
-in algebra and false in hardware: which one is cheap depends on which gate the technology builds,
-and every real technology builds inverting gates, because they are smaller. When a design needs an
-inversion, ask whether you can move it to an output instead of an input. In DD103 you'll watch a
-synthesizer ask that question for you.
-
 ## Part 6: Xor
+
+Can you rebuild Xor at its Lab 01 price?
 
 1. Build Xor: `1` when the inputs differ. Your Lab 01 sheet says the answer is **4** Nand Gates.
    Don't look it up; you solved this once already.
@@ -168,6 +304,8 @@ Xor in [Lab 03](labs/lab-03-half-adder-overview.md), and a tidy one is easier to
 
 ## Part 7: Save your work
 
+Which way of saving survives a cleared browser?
+
 You need these circuits in the next lab. CircuitVerse has three ways to get work out of the page:
 
 | Menu | What it does | Where it goes |
@@ -179,30 +317,49 @@ You need these circuits in the next lab. CircuitVerse has three ways to get work
 1. Choose **Project → Save Offline**.
 2. Choose **Project → Export as file**. Type a name you'll recognise into the **File Name** box
    rather than keeping the default, so you don't end up with several files all called
-   `untitled.cv`.
-3. On your worksheet, answer: what is the difference between Save Offline and Export as file, and
-   which one survives clearing your browser data?
+   `untitled.cv`. Make exporting the last thing you do in every CircuitVerse session.
+3. On your worksheet, answer question 2: what is the difference between Save Offline and Export
+   as file, and which one survives clearing your browser data?
+
+   <details>
+   <summary>Answer</summary>
+
+   Save Offline lives in one browser's storage. Clearing site data deletes it, and there is no
+   cloud copy without an account. Export as file writes a real `.cv` file to your disk, and that
+   is the copy that survives.
+
+   </details>
+
+4. Don't use **Tools → Export Verilog**. It looks like a shortcut past DD102, and it is known to
+   produce wrong Verilog for the subcircuit designs you build in Labs 03 and 04, with no error
+   message. [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#export-verilog)
+   has the details. On your worksheet, answer question 4: why does this course tell you not to use
+   a menu item that the tool ships?
+
+   <details>
+   <summary>Answer</summary>
+
+   Either of two reasons is enough. It is known to be wrong on the circuits this course builds,
+   silently, so you'd get a wrong netlist and probably blame yourself. And typing your own diagram
+   out is the lesson DD102 is built around, so a button that skips it skips the lesson.
+   [Getting started](guide/getting-started.md#circuitverses-export-verilog-button) has both.
+
+   </details>
 
 You should see the toast message, and a named `.cv` file in your Downloads folder.
 
-Save Offline lives in one browser's storage. Clearing site data deletes it, and there is no cloud
-copy without an account. The exported file is the copy that survives. Make exporting the last
-thing you do in every CircuitVerse session.
-
-Don't use **Tools → Export Verilog**. It looks like a shortcut past DD102, and it is known to
-produce wrong Verilog for the subcircuit designs you build in Labs 03 and 04, with no error
-message. [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#export-verilog)
-has the details. On your worksheet, answer: why does this course tell you not to use a menu item
-that the tool ships?
-
 ## Part 8: Compare with Falstad's NAND-only circuits
 
+Do Falstad's NAND-only circuits use the same number of gates as yours?
+
 [Building every gate from NAND](guide/one-gate-is-enough.md) refers to three circuits from
-Falstad's examples. Open them now that you've built your own.
+Falstad's examples. They are built from Falstad's ideal gate symbols, not transistors. That's fine
+here, because this part is about logic, not voltages.
 
 1. Open **Circuits ▸ Combinational Logic ▸ Exclusive OR** in
    [CircuitJS](https://www.falstad.com/circuit/circuitjs.html), or go straight there:
-   <https://www.falstad.com/circuit/circuitjs.html?startCircuit=xor.txt>. Count the gates.
+   <https://www.falstad.com/circuit/circuitjs.html?startCircuit=xor.txt>. Before you count the
+   gates, write down how many you expect. Then count them.
 
    Both input boxes start at `H`, so the output starts at `L`: XOR of 1 and 1 is 0. That starting
    state is correct, even though it can make you think you opened the wrong example. Toggle the
@@ -217,146 +374,44 @@ Falstad's examples. Open them now that you've built your own.
 3. Open **Circuits ▸ Sequential Logic ▸ Flip-Flops ▸ SR Flip-Flop**
    (<https://www.falstad.com/circuit/circuitjs.html?startCircuit=nandff.txt>). It is two NAND
    gates, each one's output wired back into the other's input, labelled `set`, `reset` and `Q`.
-   Press `set` and let go. The two buttons are momentary, so they spring back.
+   The two buttons are momentary, so they spring back. Write down what you expect `Q` to do after
+   you let go of `set`, then press `set` and let go.
+
+4. What does `Q` do after you let go, and what does that tell you about this circuit?
+
+   <details>
+   <summary>Answer</summary>
+
+   `Q` stays high after your finger has left `set`. The circuit remembers one bit, and it is two
+   NANDs and four wires. DD103 builds one properly and calls it a *latch*.
+
+   </details>
 
 You should see four NAND gates in the Exclusive OR circuit, the same count as yours. The Majority
 Logic circuit is four NANDs as well: three two-input ones feeding one three-input one. In the SR
-flip-flop, `Q` stays high after you let go of `set`. That circuit remembers one bit, and it is two
-NANDs and four wires.
-
-These examples are built from Falstad's ideal gate symbols, not transistors. That's fine here,
-because this part is about logic, not voltages.
+flip-flop, `Q` stays high after you let go of `set`.
 
 ## Finishing
 
-You're done when:
+### You're done when
 
-- all five tables in
-  [`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html) are green and the page
-  says:
+[`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html) shows all five tables
+green with `Tables finished: 5 of 5.`, your gate counts match your Lab 01 sheet (Not 1, And 2,
+Or 3, Xor 4), and a named `.cv` file of your circuits is on your own disk.
 
-  ```
-  Tables finished: 5 of 5.
-  ```
+### Questions
 
-- your gate counts match Lab 01:
+The four questions on your worksheet are asked, and answered, at the steps where they come up:
+question 1 in Part 5 step 3, question 2 in Part 7 step 3, question 3 in the Contention Error note
+at the start of Part 2, and question 4 in Part 7 step 4.
 
-  | Gate | Nand Gates | Your Lab 01 sheet said |
-  |------|-----------:|-----------------------:|
-  | Not  | 1 | 1 |
-  | And  | 2 | 2 |
-  | Or   | 3 | 3 |
-  | Xor  | 4 | 4 |
+### Submit
 
-- you have a named `.cv` file on your own disk, and the four questions on your worksheet are
-  answered.
+Nothing to submit. Keep your `.cv` file: Lab 03 starts from it.
 
 Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz). The
 [CircuitVerse docs](https://docs.circuitverse.org/) cover the tool itself.
 
-Next: read [Truth tables](guide/the-table-is-the-design.md) and
-[Adding one bit](guide/adding-one-bit.md), then do
-[Lab 03](labs/lab-03-half-adder-overview.md).
-
-## Printable worksheet
-
-This is the same sheet as
-[`worksheet-gate-tables.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-02-gates-from-one-gate/worksheet-gate-tables.md)
-in the lab package. Fill the tables in from your CircuitVerse circuits by toggling, then type them
-into [`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html).
-
-Name: ______________________  Date: ____________
-
-### 1. Nand Gate (the warm-up)
-
-| a | b | out |
-|---|---|-----|
-| 0 | 0 | |
-| 0 | 1 | |
-| 1 | 0 | |
-| 1 | 1 | |
-
-Nand Gates used: ____  (there is one)
-
-### 2. Not from Nand Gates
-
-| a | out |
-|---|-----|
-| 0 | |
-| 1 | |
-
-Nand Gates used: ____  (target 1)
-
-### 3. And from Nand Gates
-
-| a | b | out |
-|---|---|-----|
-| 0 | 0 | |
-| 0 | 1 | |
-| 1 | 0 | |
-| 1 | 1 | |
-
-Nand Gates used: ____  (target 2)
-
-### 4. Or from Nand Gates
-
-Before you draw it: And cost 2. Your prediction for Or: ____ gates.
-
-| a | b | out |
-|---|---|-----|
-| 0 | 0 | |
-| 0 | 1 | |
-| 1 | 0 | |
-| 1 | 1 | |
-
-Nand Gates used: ____  (target 3)
-
-Why is it not 2? ________________________________________________
-
-### 5. Xor from Nand Gates
-
-| a | b | out |
-|---|---|-----|
-| 0 | 0 | |
-| 0 | 1 | |
-| 1 | 0 | |
-| 1 | 1 | |
-
-Nand Gates used: ____  (target 4)
-
-### Tally
-
-```
-Tables finished in check.html:   ____ of 5
-Gate counts matching Lab 01:     ____ of 4
-```
-
-Counts, not scores.
-
-### Saved
-
-- ☐ **Project → Save Offline** (this browser's storage)
-- ☐ **Project → Export as file** → a `.cv` on my own disk
-
-The second one is the copy that survives clearing browser data.
-
-### Four questions
-
-Answer each in one sentence.
-
-1. Why does And cost 2 Nand Gates and Or cost 3, when they look symmetric on paper?
-
-   ______________________________________________________________________
-
-2. What is the difference between **Save Offline** and **Export as file**, and which one
-   survives clearing your browser data?
-
-   ______________________________________________________________________
-
-3. `Contention Error`: what did you do wrong, in terms of drivers and readers?
-
-   ______________________________________________________________________
-
-4. Why does this course tell you not to use a menu item that the tool ships?
-
-   ______________________________________________________________________
+Next on the [Course path](README.md#course-path): read
+[Truth tables](guide/the-table-is-the-design.md) and [Adding one bit](guide/adding-one-bit.md),
+then do [Lab 03: The half adder](labs/lab-03-half-adder-overview.md).
