@@ -146,7 +146,7 @@ Does a CMOS NAND give the NAND truth table, and does current flow while it holds
    Both inputs at `L` with the output at `H` is correct: NAND of 0 and 0 is 1. If the output
    showed `L` here, that would be the bug.
 
-3. Write down the output you expect for the other three input combinations, `LH`, `HL` and `HH`.
+3. Write down the output you expect for each of the other three input combinations.
 
 4. Click directly on the upper of the two input boxes. It flips from `L` to `H`. The output stays
    at `H`, and the short piece of wire between the two lower transistors turns from grey to
@@ -171,9 +171,9 @@ almost no moving dots in any of the four states.
 How does a NOR differ from a NAND, and what does the older NMOS NAND cost to run?
 
 Stay in **Circuits ▸ Logic Families** for this part. The gate under **Draw ▸ Logic Gates, Input
-and Output ▸ Add NAND Gate**, and everything under **Circuits ▸ Combinational Logic**, are ideal
-symbols with no transistors inside, so they can't show you any of this. You'll come back to
-Falstad for the Combinational Logic examples in
+and Output ▸ Add NAND Gate**, and everything under **Circuits ▸ Combinational Logic**, are
+[ideal symbols](guide/a-gate-is-four-transistors.md#ideal-gate-symbols) with no transistors
+inside, so they can't show you any of this. You'll use the Combinational Logic examples in
 [Lab 02, Part 8](labs/lab-02-gates-from-one-gate-overview.md#part-8-compare-with-falstads-nand-only-circuits).
 
 1. Open **Circuits ▸ Logic Families ▸ CMOS ▸ CMOS NOR**, or
@@ -277,8 +277,7 @@ If you get stuck on a level:
 
   Nothing in groups 1–3 needs the skip button. Use the hint.
 
-1. Build the next level, **Invert**, and press **Check solution**. Its hover text says *"Click
-   here when you believe you have designed the component correctly."* nandgame runs your diagram
+1. Build the next level, **Invert**, and press **Check solution**. nandgame runs your diagram
    against a fixed set of input combinations, the same way a testbench does.
 
 2. If the circuit is wrong, you get a dialog headed `Level is not correct.` with the line
@@ -375,8 +374,8 @@ is two half adders and an Or. nandgame puts your own `add` (half adder) block in
 toolbox so that you can do exactly that, with three blocks.
 
 1. Before you build it, fill in the "Full adder prediction" box on your sheet. You solved Half
-   Adder at 5 NAND gates and Or at 3, so write down the total you expect for two half adders and
-   an Or.
+   Adder at 5 NAND gates and Or at 3 (use your own counts if yours were higher), so write down the
+   total you expect for two half adders and an Or.
 
 2. Build it from two half adders and an Or, and press **Check solution**.
 
@@ -405,8 +404,9 @@ toolbox so that you can do exactly that, with three blocks.
 
    </details>
 
-4. Rebuild the full adder from raw NAND gates without those 4 gates: feed the two internal
-   signals straight into one final NAND. Press **Check solution** again.
+4. Rebuild the full adder from raw NAND gates instead of `add` blocks, so that you can reach the
+   two internal signals, and feed them straight into one final NAND. Press **Check solution**
+   again.
 
 5. On your sheet, answer question 3: "fewest components" and "fewest NAND gates" disagree on the
    full adder. Which one would a chip factory charge you for?
@@ -469,11 +469,10 @@ question 4 in Part 4 step 2.
 Nothing to submit; nobody marks this lab. Both tally numbers count things you finished, and
 neither is a grade. Keep the sheet: Lab 02 compares your CircuitVerse gate counts against it.
 
-Someone may tell you to export your nandgame designs to Verilog and skip DD102's typing. nandgame
-has no export, and the design a third-party converter produced optimised away to zero cells when
-the team tested it ([Where to go deeper](reference/where-to-go-deeper.md#the-rest-of-nandgame) has the details).
-Nothing digital crosses from DD101 into DD102: what you take forward is the paper drawing you make
-in [Lab 04](labs/lab-04-full-adder-overview.md), and typing it out is DD102's first lesson.
+nandgame has no export, so you can't skip DD102's typing with it
+([Where to go deeper](reference/where-to-go-deeper.md#the-rest-of-nandgame) says what a
+third-party converter produced). What you take forward is the paper drawing you make in
+[Lab 04](labs/lab-04-full-adder-overview.md).
 
 ## Going further (optional)
 

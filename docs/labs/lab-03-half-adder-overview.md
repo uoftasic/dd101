@@ -131,7 +131,9 @@ What circuit does CircuitVerse draw from the XOR table, and is it still XOR?
 3. Before you go on, write down what you think CircuitVerse will draw. You built XOR from four
    Nand Gates; do you expect four Nand Gates?
 
-4. Press **Generate Circuit**.
+4. Press **Generate Circuit**. You should see two AND gates feeding a single OR gate, plus
+   inverters so that both `a` and *not* `a` reach the AND gates. It's a different circuit from
+   yours, with different gates, a different number of them and different wiring.
 
 5. Toggle all four input combinations and check the output against the XOR table.
 
@@ -148,9 +150,8 @@ What circuit does CircuitVerse draw from the XOR table, and is it still XOR?
 7. When you're done looking, delete the generated circuit. It was a demonstration, not your
    design.
 
-You should see two AND gates feeding a single OR gate, plus inverters so that both `a` and *not*
-`a` reach the AND gates. It's a different circuit from yours, with different gates, a different
-number of them and different wiring, and it gives the same four rows.
+You should see the generated circuit give the same four rows as yours, `0`, `1`, `1`, `0`, from
+different gates.
 
 ## Part 2: Type a Boolean expression
 
@@ -181,7 +182,7 @@ CircuitVerse fills the table in for you. Its notation is its own:
 2. Replace it with XOR spelled out the long way, `AB'+A'B`, and click **Next**. If the dialog
    gives you a different message,
    [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#combinational-analysis-messages)
-   says what you did.
+   says what each one means.
 
 You should see the same four rows you clicked in by hand in Part 1.
 
@@ -379,8 +380,8 @@ Reading a FAIL is easiest to practise when you know exactly what you broke.
 1. Click the Output you labelled `carry` and clear its **Label:** field. Before you press
    **Validate**, write down what you expect it to report.
 
-2. Press **Validate**. Instead of the tick you get *Please fix these errors to run tests*, and a
-   two-column table:
+2. Press **Validate**. Instead of `All good. No validation errors` you get *Please fix these
+   errors to run tests*, and a two-column table:
 
    | Identifier | Error |
    |---|---|
@@ -424,7 +425,7 @@ You should see a `.cv` file in your Downloads folder.
 ### You're done when
 
 the checker says `Tables finished: 2 of 2.`, the CircuitVerse test on `half_adder` reports 4 of 4
-tests passed, and your project, with your top-level sandbox, `xor4` and `half_adder` in it, is
+tests passed, and your project, with your first circuit, `xor4` and `half_adder` in it, is
 exported to a `.cv` file on your own machine.
 
 ### Questions
@@ -456,4 +457,5 @@ Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
 
 Next on the [Course path](README.md#course-path): read
 [Where the carry goes](guide/where-the-carry-goes.md), then do
-[Lab 04: The full adder](labs/lab-04-full-adder-overview.md). Lab 04 is the one you keep.
+[Lab 04: The full adder](labs/lab-04-full-adder-overview.md), whose drawing and table you take to
+DD102.

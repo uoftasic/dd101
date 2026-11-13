@@ -291,6 +291,11 @@ What circuit does CircuitVerse build from your table, and does it agree with you
 4. Before you press **Generate Circuit**, write down two predictions: what the circuit will look
    like, and on how many of the eight rows it will disagree with yours.
 5. Press **Generate Circuit**, then toggle the generated circuit through all eight rows.
+   CircuitVerse draws a column of **Not** gates on the left, a bank of **And** gates in the middle
+   and one **Or** gate per output on the right, plus a stray constant element labelled `_C_`.
+   There are no half adders, no shared structure and no carry: one And gate for each input
+   combination that produces a `1`, all Or'd together. That's **sum of products**, the most
+   mechanical way to turn a table into gates.
 6. On your worksheet, record how many rows disagreed, and answer question 3: your circuit and the
    generated one look nothing alike and disagree on nothing. Which of them is the specification?
 
@@ -310,12 +315,8 @@ What circuit does CircuitVerse build from your table, and does it agree with you
 7. Delete the generated circuit when you're done looking at it. It was a demonstration, not your
    design.
 
-You should see zero disagreements, from a circuit that looks nothing like yours. You drew three
-blocks. CircuitVerse draws a column of **Not** gates on the left, a bank of **And** gates in the
-middle and one **Or** gate per output on the right, plus a stray constant element labelled `_C_`.
-There are no half adders, no shared structure and no carry: one And gate for each input
-combination that produces a `1`, all Or'd together. That's **sum of products**, the most
-mechanical way to turn a table into gates.
+You should see zero disagreements, from a sum-of-products circuit that looks nothing like your
+three blocks.
 
 ## Part 6: Get it out of the browser
 
