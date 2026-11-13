@@ -13,7 +13,7 @@ Part of the UofT ASIC Team education materials, published at <https://uoftasic.c
 | **Prerequisites** | [IC101](https://uoftasic.com/ic101/). No Docker use, no programming, no prior electronics. |
 | **Math** | High-school. Truth tables and counting in twos. No algebra. |
 | **Tools** | [nandgame](https://nandgame.com/) · [CircuitVerse](https://circuitverse.org/simulator) · [Falstad CircuitJS](https://www.falstad.com/circuit/circuitjs.html) · one 18-minute video ([Sebastian Lague, *Exploring How Computers Work*](https://www.youtube.com/watch?v=QZwneRb-zqA)). All free, all in the browser. |
-| **Time** | 6–8 hours, self-paced |
+| **Time** | About 7 h 40 min, self-paced |
 | **Machine** | Any laptop with a browser and a mouse or trackpad |
 
 Nothing in DD101 gets installed: no Docker, no container, no accounts, no command line. You need
@@ -43,11 +43,11 @@ workbench you set up there. DD101 itself doesn't use it.
 
 ## Course path
 
-Work down this table in order. A *Read* row is guide pages: concepts, figures and worked examples,
-with nothing to run. A *Do* row is one lab, where all the hands-on work happens. Each lab's "Before
-you start" section lists the pages it expects you to have read.
+Work down this table in order. Read rows are guide pages: concepts, figures and worked examples,
+with nothing to run. Do rows are labs, where all the hands-on work happens. Each lab's "Before you
+start" section lists the pages it expects you to have read. The times add up to about 7 h 40 min.
 
-| # | | Pages | Time |
+| # | | What | Time |
 |---|---|---|---|
 | 1 | Read | [Getting started](guide/getting-started.md) (it opens with the 18-minute video) · [Why only two values?](guide/why-two-values.md) · [Inside a CMOS gate](guide/a-gate-is-four-transistors.md) | 1 h |
 | 2 | Do | [Lab 01: NAND gates in Falstad and nandgame](labs/lab-01-nand-is-enough-overview.md). Open a real CMOS NAND, then build every gate and an adder from NAND in nandgame. | 1 h 45 min |
