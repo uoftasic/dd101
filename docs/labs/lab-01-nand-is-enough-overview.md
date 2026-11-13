@@ -282,7 +282,8 @@ If you get stuck on a level:
 
 2. If the circuit is wrong, you get a dialog headed `Level is not correct.` with the line
    `The current diagram does not comply with the specification.` and a table showing the input
-   row that failed and what your circuit produced. Fix that row and press `Close`.
+   row that failed and what your circuit produced. Note that row, press `Close`, and fix your
+   circuit.
 
    A different message means you made a loop, where an output feeds back into its own input
    chain:
@@ -304,17 +305,11 @@ If you get stuck on a level:
 
    </details>
 
-3. When it is right, the completion dialog reports two counts. This example is the full adder
-   you'll build in Part 5:
-
-   ```
-   3 components used.  13 nand gates in total.
-   ```
-
-   The first is how many blocks you placed. The second is what the design would cost if every
-   block were expanded all the way down into the NAND gates you built it from: your inverter is
-   1 NAND, your Xor is however many NANDs your Xor turned out to be, and so on. Then comes one
-   verdict sentence:
+3. When it is right, the completion dialog reports two counts on one line, a number of
+   `components used.` and a number of `nand gates in total.` The first is how many blocks you
+   placed. The second is what the design would cost if every block were expanded all the way down
+   into the NAND gates you built it from: your inverter is 1 NAND, your Xor is however many NANDs
+   your Xor turned out to be, and so on. Then comes one verdict sentence:
 
    | The game says | It means |
    |---|---|
@@ -371,7 +366,9 @@ What should a full adder built from your own blocks cost, and can you make it ch
 
 A full adder adds three bits: `a`, `b`, and a carry `c` coming in. The standard way to build one
 is two half adders and an Or. nandgame puts your own `add` (half adder) block in the Full Adder
-toolbox so that you can do exactly that, with three blocks.
+toolbox so that you can do exactly that, with three blocks. If you can't see how to wire them,
+[Where the carry goes](guide/where-the-carry-goes.md#two-half-adders-and-an-or-gate) draws it;
+you'll read that page properly before Lab 04.
 
 1. Before you build it, fill in the "Full adder prediction" box on your sheet. You solved Half
    Adder at 5 NAND gates and Or at 3 (use your own counts if yours were higher), so write down the
@@ -430,14 +427,13 @@ Can you finish groups 2 and 3, and what does each of the remaining levels cost?
    each one on your sheet.
 
 2. **Less than Zero** (level 12) hands you a 16-bit signed number and asks whether it is
-   negative. Before you build anything, write down what would have to be computed, and how many
-   components you expect to need. [Binary and hex](reference/binary-and-hex.md) explains which
-   bit is the sign.
+   negative. Before you build anything, write down what would have to be computed.
+   [Binary and hex](reference/binary-and-hex.md) explains which bit is the sign.
 
    <details>
    <summary>Answer</summary>
 
-   None. In two's complement a number is negative exactly when its top bit is `1`, so the answer
+   Nothing. In two's complement a number is negative exactly when its top bit is `1`, so the answer
    is already on a wire. Drop in a splitter and connect bit 15 to the output. A splitter decides
    nothing; it relabels wires you already had. Two's complement was designed so that this test is
    free.
