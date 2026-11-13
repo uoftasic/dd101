@@ -22,7 +22,7 @@ There are no make targets. When the table passes, the checker shows
 | File | What it is |
 |---|---|
 | [`check.html`](check.html) | The offline checker for the eight-row table. Same file as `docs/check/full-adder.html`. |
-| [`worksheet-full-adder.md`](worksheet-full-adder.md) | The handoff sheet to print: the drawing box, the blank eight-row table, the rival-circuit count and four questions. The writeup has the same sheet at the bottom. |
+| [`worksheet-full-adder.md`](worksheet-full-adder.md) | The handoff sheet to print: the drawing box, the blank eight-row table, the rival-circuit count and four questions. The writeup has the same sheet, collapsed under Before you start. |
 
 ## Regenerating `check.html`
 

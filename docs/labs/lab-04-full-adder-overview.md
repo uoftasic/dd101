@@ -18,10 +18,120 @@ Lab package (offline checker and the handoff sheet):
 - Have a printer, or a sheet of paper and a pen, and your phone's camera. You need these in
   Part 7.
 - Keep pop-ups allowed for `circuitverse.org`; Part 4 attaches a test.
+- Print the handoff sheet below, or
+  [`worksheet-full-adder.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/worksheet-full-adder.md)
+  from the lab package. You answer its questions as you go, and draw on it in Part 7.
+
+<details>
+<summary>Full adder handoff sheet (printable)</summary>
+
+This is the same sheet as
+[`worksheet-full-adder.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/worksheet-full-adder.md)
+in the lab package. It is the thing DD102 asks you to bring.
+
+Name: ______________________  Date: ____________
+
+#### My full adder
+
+Redraw your CircuitVerse circuit here by hand. Three blocks or nine gates, either is fine; boxes
+and lines are fine too. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals
+running between the two half adders.
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+Parts I used:  ____ half adders,  ____ Or Gate(s)
+
+#### My truth table
+
+Read every row off your own circuit, by toggling. Eight rows, in this order. Don't fill this in
+from arithmetic; a table you worked out in your head can't test anything.
+
+| a | b | cin | cout | sum | `cout sum` as binary | = | a + b + cin |
+|---|---|-----|------|-----|----------------------|---|-------------|
+| 0 | 0 | 0 | | | | | |
+| 0 | 0 | 1 | | | | | |
+| 0 | 1 | 0 | | | | | |
+| 0 | 1 | 1 | | | | | |
+| 1 | 0 | 0 | | | | | |
+| 1 | 0 | 1 | | | | | |
+| 1 | 1 | 0 | | | | | |
+| 1 | 1 | 1 | | | | | |
+
+**Verdict from `check.html`:** ☐ `PASS — all 8 rows match the reference.`
+
+**CircuitVerse test:** ☐ 8 of 8 tests passed
+
+#### The rival circuit
+
+`Tools → Combinational Analysis` → type this table in → `Generate Circuit`.
+
+```
+Rows where the generated circuit disagreed with mine:   ____ of 8
+```
+
+In one sentence: if two circuits that look nothing alike are both correct, what is the thing they
+are both correct about?
+
+______________________________________________________________________
+
+#### Files I kept
+
+- ☐ `full_adder.cv`  (Project → Export as file)
+- ☐ `full_adder.png` (Tools → Download Image → PNG, Full Circuit View, 2x)
+- ☐ this sheet, drawn on and filled in
+
+#### Four questions
+
+1. Why is the half adder called *half*?
+
+   ______________________________________________________________________
+
+2. Why is an Or enough for the carry out? What makes it impossible for both half adders to
+   carry at the same time?
+
+   ______________________________________________________________________
+
+3. My circuit and the generated one look nothing alike and disagree on nothing. Which of them
+   is the specification?
+
+   ______________________________________________________________________
+
+4. Which row has `cout` and `sum` both `1`, and what number is that?
+
+   ______________________________________________________________________
+
+#### For DD102
+
+Bring this sheet. DD102 starts with you putting it next to an empty file called `full_adder.sv`
+and typing your drawing into it, line by line. Your eight rows then become the expected values in
+a testbench, and your own table is what proves your own SystemVerilog correct.
+
+There is no export button in this course, on purpose: the transcription is the lesson.
+
+</details>
 
 Time: about 1 hour 15 minutes.
 
 ## Part 1: Fix the half adder's pins before you use it
+
+Are your `half_adder`'s pins labelled and placed where they'll stay?
 
 CircuitVerse can lose wires if you change a subcircuit's layout after you've wired it into
 another circuit. [CircuitVerse's own
@@ -46,6 +156,8 @@ it.
 
 ## Part 2: Draw the full adder
 
+Can you build a full adder from two half adders and one Or Gate?
+
 1. Choose **Circuit → New Circuit +** and name it `full_adder`.
 2. Place three **Input** elements and label them `a`, `b`, `cin`.
 3. Choose **Circuit → Insert SubCircuit** (`Shift + C`) and pick `half_adder`. It arrives as one
@@ -61,19 +173,46 @@ it.
    [Where the carry goes](guide/where-the-carry-goes.md) calls the two inner signals `s1` and
    `c1`, and the second carry `c2`. Those are wires inside your circuit that nothing outside has
    to find by name, so they don't need labels.
-7. On your worksheet, answer: why is the half adder called *half*? And why is an Or enough for the
-   carry out: what makes it impossible for both half adders to carry at once?
+
+   If you get
+   `Contention Error: One or more bus contentions in the circuit (check highlighted nodes)`, two
+   outputs are fighting over one wire. Most likely both `carry` outputs went straight to `cout`
+   instead of through the Or Gate. One driver per wire.
+7. On your worksheet, answer question 1: why is the half adder called *half*?
+
+   <details>
+   <summary>Answer</summary>
+
+   It has only two inputs, so it has nowhere to put a carry coming in from the column to its
+   right. It can only ever handle the first column of a sum. Your full adder's second half adder
+   is what takes `cin`.
+
+   </details>
+
+8. Answer question 2: why is an Or enough for the carry out? What makes it impossible for both
+   half adders to carry at once?
+
+   <details>
+   <summary>Answer</summary>
+
+   `c1` is 1 only when `a` and `b` are both 1, and if both are 1, then `s1` is 0, so
+   `c2 = s1 AND cin` is 0 too. `c1` and `c2` are never both 1, so an Or gives the exact answer.
+   [Where the carry goes](guide/where-the-carry-goes.md#why-an-or-is-enough) checks it against all
+   eight cases.
+
+   </details>
 
 You should see a drawing that fits on one screen, eight elements and eight wires, with no red
 highlighting. It is three blocks, the same shape nandgame scored at 3 components in
 [Lab 01](labs/lab-01-nand-is-enough-overview.md).
 
-If you get
-`Contention Error: One or more bus contentions in the circuit (check highlighted nodes)`, two
-outputs are fighting over one wire. Most likely both `carry` outputs went straight to `cout`
-instead of through the Or Gate. One driver per wire.
-
 ## Part 3: Walk all eight rows
+
+Does your circuit give the right two-bit answer on every input it can ever be given?
+
+Eight rows is the entire behaviour of this circuit: every input it can ever be given is a row of
+your table. This is the last design you'll meet that is small enough for that to be true; from here on,
+"have I tested everything?" stops having a yes.
 
 1. Toggle through `000`, `001`, `010`, `011`, `100`, `101`, `110`, `111` (that's `a b cin`) in
    that order, and write down `cout` and `sum` each time in the table on your sheet. Read them off
@@ -83,7 +222,16 @@ instead of through the Or Gate. One driver per wire.
    [`check.html`](https://uoftasic.com/dd101/check/full-adder.html). It opens in a new tab, with
    nothing to download. (The lab package ships the same file; double-click your own copy and it
    runs with the network off.) Type your eight rows in and press **Check this table**.
-3. On your worksheet, answer: which row has `cout` and `sum` both `1`, and what number is that?
+3. On your worksheet, answer question 4: which row has `cout` and `sum` both `1`, and what number
+   is that?
+
+   <details>
+   <summary>Answer</summary>
+
+   The last row, `a b cin` = `1 1 1`. Three ones is 3, which is `11` in binary, so both outputs
+   are 1.
+
+   </details>
 
 You should see this table on screen, where every row satisfies
 $\text{sum} + 2 \times \text{cout} = a + b + c_{\text{in}}$:
@@ -114,11 +262,9 @@ FAIL — 1 row disagrees, 0 still blank.
   * row 8 (a=1 b=1 cin=1): you wrote sum=0; the reference says sum=1.  1 + 1 + 1 = 3, which is 11 in binary: cout=1, sum=1.
 ```
 
-Eight rows is the entire behaviour of this circuit. Every input it can ever be given is on that
-page. This is the last design you'll meet that is small enough for that to be true; from here on,
-"have I tested everything?" stops having a yes.
-
 ## Part 4: Test it in CircuitVerse
+
+Does CircuitVerse's own test agree with your eight rows?
 
 1. With the `full_adder` circuit open, click **Attach Test** in the **Testbench** panel, the same
    way you did in [Lab 03, Part 6](labs/lab-03-half-adder-overview.md#part-6-attach-a-circuitverse-test).
@@ -132,19 +278,35 @@ All. Don't go on until you have 8 of 8.
 
 ## Part 5: Generate a rival circuit
 
-CircuitVerse can build a circuit from a truth table. Give it yours and see what it comes up with.
+What circuit does CircuitVerse build from your table, and does it agree with yours?
 
 1. Choose **Tools → Combinational Analysis** (`Shift + A`).
 2. Fill in `Enter Input names separated by commas:` with `a, b, cin` and
    `Enter Output names separated by commas:` with `cout, sum`. Leave the boolean-function box
-   empty. Tick `I need a decimal column.` if you want row numbers. Press **Next**.
+   empty. Tick `I need a decimal column.` if you want row numbers. Press **Next**. If you get an
+   alert instead, [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#combinational-analysis-messages)
+   says what it means.
 3. A table appears with eight rows and both output columns full of `x`. Clicking an output cell
    cycles it `x` → `0` → `1` → `x`. Enter your eight rows.
 4. Before you press **Generate Circuit**, write down two predictions: what the circuit will look
    like, and on how many of the eight rows it will disagree with yours.
 5. Press **Generate Circuit**, then toggle the generated circuit through all eight rows.
-6. On your worksheet, record how many rows disagreed, and answer: your circuit and the generated
-   one look nothing alike and disagree on nothing. Which of them is the specification?
+6. On your worksheet, record how many rows disagreed, and answer question 3: your circuit and the
+   generated one look nothing alike and disagree on nothing. Which of them is the specification?
+
+   <details>
+   <summary>Answer</summary>
+
+   Neither. The table is the **specification** and each drawing is one **implementation**. A truth
+   table doesn't have *a* circuit. It has infinitely many, and they are all correct. Yours is
+   small and made of reusable parts; the generated one is large, flat and regular. Both are
+   right, because right means "agrees with the table". In DD102 a synthesizer will choose a third
+   implementation from your SystemVerilog, and in DD103 you'll make it choose more and measure how
+   much silicon each one costs. When someone shows you a circuit and asks "is it right?", ask for
+   the table first.
+
+   </details>
+
 7. Delete the generated circuit when you're done looking at it. It was a demonstration, not your
    design.
 
@@ -155,14 +317,9 @@ There are no half adders, no shared structure and no carry: one And gate for eac
 combination that produces a `1`, all Or'd together. That's **sum of products**, the most
 mechanical way to turn a table into gates.
 
-A truth table doesn't have *a* circuit. It has infinitely many, and they are all correct. Yours is
-small and made of reusable parts; the generated one is large, flat and regular. Both are right,
-because right means "agrees with the table". The table is the **specification** and each drawing
-is one **implementation**. In DD102 a synthesizer will choose a third implementation from your
-SystemVerilog, and in DD103 you'll make it choose more and measure how much silicon each one costs.
-When someone shows you a circuit and asks "is it right?", ask for the table first.
-
 ## Part 6: Get it out of the browser
+
+Do you have copies of your full adder that survive a cleared browser?
 
 Make three copies, because browsers lose things.
 
@@ -178,17 +335,7 @@ You should see `full_adder.cv` and a PNG of your circuit in your Downloads folde
 
 ## Part 7: Put it on paper
 
-1. Print the [handoff sheet](labs/lab-04-full-adder-overview.md#printable-handoff-sheet) below, or
-   [`worksheet-full-adder.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/worksheet-full-adder.md)
-   from the lab package.
-2. Redraw your full adder in the box **by hand**. Boxes and lines are fine; it doesn't have to be
-   pretty. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals running between
-   the half adders.
-3. Copy your eight rows into the table, from your own circuit.
-4. Photograph the sheet, and keep the paper somewhere you'll find it in a month.
-
-You should see a sheet with a labelled drawing, eight filled-in rows and four answers, and a photo
-of it on your phone.
+Is your full adder on paper, ready to carry into DD102?
 
 This is paper on purpose. You'll type the drawing into SystemVerilog by hand in DD102, whose
 one-line brief is "create your diagram and transcribe it to RTL". The transcription is the lesson,
@@ -196,128 +343,44 @@ and a tool that did it for you would skip the only part that teaches you anythin
 export path in this course: nandgame has none, and CircuitVerse's **Tools → Export Verilog** is
 known to be wrong on exactly this kind of subcircuit design
 ([CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#export-verilog) has the
-issue and the example). Your eight rows have a second job in DD102: they become the expected values
-in a testbench the course supplies, so your own table is what proves your SystemVerilog correct.
-Get them from your circuit, not from this page.
+issue and the example).
+
+1. Take the handoff sheet you printed or copied in Before you start.
+2. Redraw your full adder in the box **by hand**. Boxes and lines are fine; it doesn't have to be
+   pretty. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals running between
+   the half adders.
+3. Copy your eight rows into the table, from your own circuit, not from this page. Your eight rows
+   have a second job in DD102: they become the expected values in a testbench the course
+   supplies, so your own table is what proves your SystemVerilog correct.
+4. Photograph the sheet, and keep the paper somewhere you'll find it in a month.
+
+You should see a sheet with a labelled drawing, eight filled-in rows and four answers, and a photo
+of it on your phone.
 
 ## Finishing
 
-You're done when you have:
+### You're done when
 
-- `Tables finished: 1 of 1.` in the checker
-- 8 of 8 tests passed in CircuitVerse
-- a `full_adder` circuit built from two `half_adder` subcircuits and one Or Gate
-- `full_adder.cv` and a `.png` on your own machine
-- a sheet of paper with your drawing, eight filled-in rows and four answers, and a photo of it.
+the checker shows `Tables finished: 1 of 1.`, CircuitVerse reports 8 of 8 tests passed on your
+`full_adder` (two `half_adder` subcircuits and one Or Gate), `full_adder.cv` and a `.png` are on
+your own machine, and you have a sheet of paper with your drawing, eight filled-in rows and four
+answers, and a photo of it.
 
-DD102 starts with your sheet of paper and an empty file called `full_adder.sv`. You'll type your
-drawing into it line by line, then run it against a testbench built from your eight rows. Bring
-the paper.
+### Questions
+
+The four questions on your sheet are asked, and answered, at the steps where they come up:
+questions 1 and 2 in Part 2 steps 7 and 8, question 3 in Part 5 step 6, and question 4 in Part 3
+step 3.
+
+### Submit
+
+Nothing to submit in DD101. Bring the paper to DD102: it starts with your sheet and an empty file
+called `full_adder.sv`. You'll type your drawing into it line by line, then run it against a
+testbench built from your eight rows.
 
 Stuck, or want someone to look at your drawing? Ask in the
 [team Discord](https://discord.gg/hrJnP5UsGz).
 
-Next: read [Your drawing as a specification](guide/your-drawing-is-a-specification.md), then go
-on to [DD102: Digital Logic & FPGAs](https://uoftasic.com/dd102/).
-
-## Printable handoff sheet
-
-This is the same sheet as
-[`worksheet-full-adder.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-04-full-adder/worksheet-full-adder.md)
-in the lab package. It is the thing DD102 asks you to bring.
-
-Name: ______________________  Date: ____________
-
-### My full adder
-
-Redraw your CircuitVerse circuit here by hand. Three blocks or nine gates, either is fine; boxes
-and lines are fine too. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals
-running between the two half adders.
-
-```
-┌──────────────────────────────────────────────────────────────────────────┐
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-│                                                                          │
-└──────────────────────────────────────────────────────────────────────────┘
-```
-
-Parts I used:  ____ half adders,  ____ Or Gate(s)
-
-### My truth table
-
-Read every row off your own circuit, by toggling. Eight rows, in this order. Don't fill this in
-from arithmetic; a table you worked out in your head can't test anything.
-
-| a | b | cin | cout | sum | `cout sum` as binary | = | a + b + cin |
-|---|---|-----|------|-----|----------------------|---|-------------|
-| 0 | 0 | 0 | | | | | |
-| 0 | 0 | 1 | | | | | |
-| 0 | 1 | 0 | | | | | |
-| 0 | 1 | 1 | | | | | |
-| 1 | 0 | 0 | | | | | |
-| 1 | 0 | 1 | | | | | |
-| 1 | 1 | 0 | | | | | |
-| 1 | 1 | 1 | | | | | |
-
-**Verdict from `check.html`:** ☐ `PASS — all 8 rows match the reference.`
-
-**CircuitVerse test:** ☐ 8 of 8 tests passed
-
-### The rival circuit
-
-`Tools → Combinational Analysis` → type this table in → `Generate Circuit`.
-
-```
-Rows where the generated circuit disagreed with mine:   ____ of 8
-```
-
-In one sentence: if two circuits that look nothing alike are both correct, what is the thing they
-are both correct about?
-
-______________________________________________________________________
-
-### Files I kept
-
-- ☐ `full_adder.cv`  (Project → Export as file)
-- ☐ `full_adder.png` (Tools → Download Image → PNG, Full Circuit View, 2x)
-- ☐ this sheet, drawn on and filled in
-
-### Four questions
-
-1. Why is the half adder called *half*?
-
-   ______________________________________________________________________
-
-2. Why is an Or enough for the carry out? What makes it impossible for both half adders to
-   carry at the same time?
-
-   ______________________________________________________________________
-
-3. My circuit and the generated one look nothing alike and disagree on nothing. Which of them
-   is the specification?
-
-   ______________________________________________________________________
-
-4. Which row has `cout` and `sum` both `1`, and what number is that?
-
-   ______________________________________________________________________
-
-### For DD102
-
-Bring this sheet. DD102 starts with you putting it next to an empty file called `full_adder.sv`
-and typing your drawing into it, line by line. Your eight rows then become the expected values in
-a testbench, and your own table is what proves your own SystemVerilog correct.
-
-There is no export button in this course, on purpose: the transcription is the lesson.
+Next on the [Course path](README.md#course-path): read
+[Your drawing as a specification](guide/your-drawing-is-a-specification.md), then go on to
+[DD102: Digital Logic & FPGAs](https://uoftasic.com/dd102/).
