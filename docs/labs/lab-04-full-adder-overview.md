@@ -233,7 +233,7 @@ your table. This is the last design you'll meet that is small enough for that to
 
    </details>
 
-You should see this table on screen, where every row satisfies
+You should see these rows as you toggle your circuit, where every row satisfies
 $\text{sum} + 2 \times \text{cout} = a + b + c_{\text{in}}$:
 
 | a | b | cin | cout | sum | | `cout sum` in binary | = | a + b + cin |
@@ -375,9 +375,7 @@ step 3.
 
 ### Submit
 
-Nothing to submit in DD101. Bring the paper to DD102: it starts with your sheet and an empty file
-called `full_adder.sv`. You'll type your drawing into it line by line, then run it against a
-testbench built from your eight rows.
+Nothing to submit in DD101. Bring the sheet and its photo to DD102.
 
 Stuck, or want someone to look at your drawing? Ask in the
 [team Discord](https://discord.gg/hrJnP5UsGz).

@@ -405,8 +405,8 @@ toolbox so that you can do exactly that, with three blocks.
    </details>
 
 4. Rebuild the full adder from raw NAND gates instead of `add` blocks, so that you can reach the
-   two internal signals, and feed them straight into one final NAND. Press **Check solution**
-   again.
+   first NAND inside each half adder (`x` and `y` in the answer above). Feed those two signals
+   straight into one final NAND for the carry out, and press **Check solution** again.
 
 5. On your sheet, answer question 3: "fewest components" and "fewest NAND gates" disagree on the
    full adder. Which one would a chip factory charge you for?
@@ -469,9 +469,9 @@ question 4 in Part 4 step 2.
 Nothing to submit; nobody marks this lab. Both tally numbers count things you finished, and
 neither is a grade. Keep the sheet: Lab 02 compares your CircuitVerse gate counts against it.
 
-nandgame has no export, so you can't skip DD102's typing with it
-([Where to go deeper](reference/where-to-go-deeper.md#the-rest-of-nandgame) says what a
-third-party converter produced). What you take forward is the paper drawing you make in
+DD102 starts by having you type your drawing into SystemVerilog by hand. nandgame has no export
+to skip that with ([Where to go deeper](reference/where-to-go-deeper.md#the-rest-of-nandgame)
+covers the third-party converters), so what you take forward is the paper drawing you make in
 [Lab 04](labs/lab-04-full-adder-overview.md).
 
 ## Going further (optional)
