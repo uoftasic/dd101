@@ -3,8 +3,8 @@
 Print this, or copy it into a notes file. It goes with the lab writeup,
 [`docs/labs/lab-01-nand-is-enough-overview.md`](../../docs/labs/lab-01-nand-is-enough-overview.md).
 
-Fill in a row as you finish each level, before you click `Next level`. The numbers are on screen
-for about two seconds and then they're gone.
+Fill in a row as you finish each level, before you click `Next level`, because nandgame shows the
+numbers for only about two seconds.
 
 Name: ______________________  Started: ____________  Finished: ____________
 
@@ -50,7 +50,7 @@ Levels finished:                    ____ of 14
 Levels with the best verdict:       ____ of 14
 ```
 
-Counts, not scores. There is no mark to reach.
+These are counts for your own record. They are not marked, and there is no score to reach.
 
 ## Full adder prediction
 

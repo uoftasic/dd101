@@ -3,8 +3,8 @@
 Writeup: [`docs/labs/lab-01-nand-is-enough-overview.md`](../../docs/labs/lab-01-nand-is-enough-overview.md)
 
 This lab runs in the browser, in [Falstad CircuitJS](https://www.falstad.com/circuit/circuitjs.html)
-and at [nandgame.com](https://nandgame.com/). Nothing here installs or runs; the package is the
-printable budget sheet.
+and at [nandgame.com](https://nandgame.com/), so this package has nothing to install or run. All
+it holds is the printable budget sheet.
 
 ## How to run it
 
@@ -14,12 +14,12 @@ printable budget sheet.
 3. Stop after the **Switch** level: fourteen levels in groups 1 (Logic Gates), 2 (Arithmetics) and
    3 (Switching).
 
-There are no make targets and nothing to grade: nandgame checks every level itself.
+There are no make targets and nothing to grade, because nandgame checks every level itself.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| [`worksheet-nand-budget.md`](worksheet-nand-budget.md) | Printable budget sheet: one row per level (fourteen rows) with nandgame's targets, the full adder prediction, and four questions. The writeup has the same sheet, collapsed under Before you start. |
+| [`worksheet-nand-budget.md`](worksheet-nand-budget.md) | Printable budget sheet: one row per level (fourteen rows) with nandgame's targets, the full adder prediction, and four questions. The writeup has the same sheet under Before you start, collapsed on the site. |
 
 The targets on the sheet come from nandgame's own level data (bundle served 2026-07-27).
