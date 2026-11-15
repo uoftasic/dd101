@@ -1,7 +1,8 @@
 # DD101 — Intro to Digital Logic
 
 Everything a computer does is built from one kind of switch, wired to itself in a pattern you can
-draw on paper. In this course you draw it: from a single gate up to a full adder.
+draw on paper. In this course you draw that pattern yourself, starting from a single gate and
+working up to a full adder.
 
 Part of the UofT ASIC Team education materials, published at <https://uoftasic.com/dd101/>.
 
@@ -9,37 +10,38 @@ Part of the UofT ASIC Team education materials, published at <https://uoftasic.c
 
 | | |
 |---|---|
-| **Who it's for** | Students starting the digital track. This is the first course in it. |
-| **Prerequisites** | [IC101](https://uoftasic.com/ic101/). No Docker use, no programming, no prior electronics. |
-| **Math** | High-school. Truth tables and counting in twos. No algebra. |
-| **Tools** | [nandgame](https://nandgame.com/) · [CircuitVerse](https://circuitverse.org/simulator) · [Falstad CircuitJS](https://www.falstad.com/circuit/circuitjs.html) · one 18-minute video ([Sebastian Lague, *Exploring How Computers Work*](https://www.youtube.com/watch?v=QZwneRb-zqA)). All free, all in the browser. |
+| **Who it's for** | Students starting the digital track; DD101 is its first course |
+| **Prerequisites** | [IC101](https://uoftasic.com/ic101/). You won't use Docker, and you don't need any programming or prior electronics. |
+| **Math** | High-school level: truth tables and counting in twos, with no algebra |
+| **Tools** | [nandgame](https://nandgame.com/) · [CircuitVerse](https://circuitverse.org/simulator) · [Falstad CircuitJS](https://www.falstad.com/circuit/circuitjs.html) · one 18-minute video ([Sebastian Lague, *Exploring How Computers Work*](https://www.youtube.com/watch?v=QZwneRb-zqA)). All of them are free and run in the browser. |
 | **Time** | About 7 h 40 min, self-paced |
 | **Machine** | Any laptop with a browser and a mouse or trackpad |
 
-Nothing in DD101 gets installed: no Docker, no container, no accounts, no command line. You need
-four browser tabs and a sheet of paper. [IC101](https://uoftasic.com/ic101/) is the prerequisite
-for the whole digital track, and [DD102](https://uoftasic.com/dd102/) needs the container
-workbench you set up there. DD101 itself doesn't use it.
+You don't install anything for DD101, and you won't need Docker, a container, any accounts or the
+command line; four browser tabs and a sheet of paper are enough. [IC101](https://uoftasic.com/ic101/)
+is still the prerequisite for the whole digital track, because [DD102](https://uoftasic.com/dd102/)
+needs the container workbench you set up there, even though DD101 itself doesn't use it.
 
-> **A phone is not enough for most of the labs.** CircuitVerse won't open in portrait orientation;
-> it replaces the canvas with the line *"Please switch to the landscape mode and refresh to access
-> the simulator"*. nandgame is fine on a phone, but Labs 02–04 need a laptop, or a tablet held
-> sideways, and Lab 01 asks for one too.
+> **You'll need more than a phone for most of the labs.** CircuitVerse won't open in portrait
+> orientation; instead of the canvas it shows the line *"Please switch to the landscape mode and
+> refresh to access the simulator"*. nandgame works fine on a phone, but Labs 02–04 need a laptop
+> or a tablet held sideways, and Lab 01 asks for one too.
 
-> **Your work lives in your browser, not in the cloud.** nandgame keeps your progress in this
-> browser's local storage and has no login to recover it from. CircuitVerse's Save Offline is
-> the same. A private window, a cleared cache, a different browser or a shared lab machine all lose
-> it. End every CircuitVerse session with **Project → Export as file**, which puts a `.cv` file in
-> your Downloads folder that you keep.
+> **Your work is saved only in your browser.** nandgame keeps your progress in this browser's
+> local storage, and there's no login to recover it from. CircuitVerse's Save Offline works the
+> same way. So a private window, a cleared cache, a different browser or a shared lab machine will
+> all lose your work. End every CircuitVerse session with **Project → Export as file**, which puts
+> a `.cv` file in your Downloads folder for you to keep.
 
 ## What you'll do
 
 1. Build a NAND gate out of two relays, then build NOT, AND, OR and XOR out of nothing but that
    NAND, and see that NAND is the only kind of gate you ever need
-2. Look inside a NAND gate and count the transistors. There are four.
+2. Look inside a NAND gate and count the four transistors it's made of
 3. Turn a truth table into a drawing, then watch a tool do the same translation in one click
 4. Build a half adder, name it, and drop it into a bigger circuit as a single block
-5. Build a full adder out of two half adders. Every later course in this track builds on it.
+5. Build a full adder out of two half adders, which is the circuit every later course in this
+   track builds on
 
 ## Course path
 
@@ -69,40 +71,42 @@ start to finish:
 
 ## Checking your own work
 
-There are no grades, no exams and nobody marking your work. Every lab still tells you whether you
-got it right:
+There are no grades or exams, and nobody marks your work, but every lab still tells you whether
+you got it right:
 
-- nandgame checks you. Every level runs its own test vectors against the circuit you drew and
-  won't unlock the next one until they pass. That's a testbench; DD104 gives it the name.
-- The truth table checks you. Every CircuitVerse lab starts with a table on paper and ends with
-  you toggling the inputs until the circuit agrees with it, row for row. Each of those labs also
-  links a checker page that compares your rows with the right answers. A disagreement is a bug, and finding it is the skill
-  you're learning.
+- nandgame checks your circuits for you. Every level runs its own test vectors against the
+  circuit you drew, and it won't unlock the next level until they pass. That's what a testbench
+  is, although you won't meet the name until DD104.
+- The truth table checks you too. Every CircuitVerse lab starts with a table on paper and ends
+  with you toggling the inputs until the circuit agrees with it, row for row. Each of those labs
+  also links a checker page that compares your rows with the right answers. Wherever the circuit
+  and the table disagree there's a bug, and finding it is the skill you're learning.
 
 ## What you take to DD102
 
-Nothing digital crosses from DD101 into DD102: no file, no export, no download. You hand forward:
+You don't carry any file, export or download from DD101 into DD102. What you hand forward is:
 
 1. your hand-drawn full-adder diagram, on paper, photographed, and
 2. your filled-in 8-row truth table, also on paper.
 
 DD102 opens by putting that drawing on the desk next to an empty `full_adder.sv` and asking you to
-type it out. Doing that transcription yourself is the lesson. Your eight rows then become the
+type it out, and doing that transcription yourself is the lesson. Your eight rows then become the
 expected values in the testbench that checks your SystemVerilog.
 
-So don't lose the paper. Photograph it at the end of Lab 04 and keep the picture somewhere you'll
+So don't lose the paper: photograph it at the end of Lab 04, and keep the picture somewhere you'll
 still have it in a month.
 
-> CircuitVerse has a **Tools → Export Verilog** button that looks like the bridge to DD102. Don't
-> use it. It is known to export subcircuit designs like your full adder wrongly, with no error
-> message, and typing the design out yourself is DD102's first lesson.
+> CircuitVerse has a **Tools → Export Verilog** button that looks like the bridge to DD102, but
+> don't use it. It's known to export subcircuit designs such as your full adder wrongly,
+> without any error message, and in any case typing the design out yourself is DD102's first
+> lesson.
 > [Getting started](guide/getting-started.md#circuitverses-export-verilog-button) has the details.
 
 ## Where this goes
 
 In Lab 01, nandgame has you build a full adder out of parts you built yourself, and its scoreboard
-counts the whole thing back down to NAND gates. Its reference solution comes to nine NAND gates. In Lab 04
-you draw the same function again, your way, on paper.
+counts the whole thing back down to NAND gates; its reference solution comes to nine of them. In
+Lab 04 you draw the same function again on paper, your own way.
 
 In DD103 you hand that logic to a synthesis tool aimed at a real 130 nm chip process, and it comes
 back as two cells:
@@ -115,11 +119,12 @@ back as two cells:
    Chip area for module '\fulladder': 33.782400
 ```
 
-Nine gates by hand; two cells on silicon; 33.7824 square micrometres. A human hair is roughly
-70 µm across, so the cross-section of one hair, about 3,800 µm², has room for something like
-110 of those adders. You won't run that tool in this course; you'll draw the full adder it was given.
+The adder that took nine gates by hand becomes two cells on silicon, and together they cover
+33.7824 square micrometres. A human hair is roughly 70 µm across, so the cross-section of one hair,
+about 3,800 µm², has room for something like 110 of those adders. You won't run that tool in this
+course, only draw the full adder it was given.
 
-Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
+If you get stuck, ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
 [Getting help](guide/getting-started.md#getting-help) says what to include in your question.
 
 ## Next courses
