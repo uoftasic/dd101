@@ -1,7 +1,7 @@
 # DD101 Lab 02: gate tables
 
-Fill these in from your CircuitVerse circuits, by toggling. Then type them into
-[`check.html`](check.html) for the verdict. The lab writeup is
+Fill these tables in by toggling the inputs of your CircuitVerse circuits, then type them into
+[`check.html`](check.html), which tells you whether each one is right. The lab writeup is
 [`docs/labs/lab-02-gates-from-one-gate-overview.md`](../../docs/labs/lab-02-gates-from-one-gate-overview.md).
 
 Name: ______________________  Date: ____________
@@ -70,14 +70,14 @@ Tables finished in check.html:   ____ of 5
 Gate counts matching Lab 01:     ____ of 4
 ```
 
-Counts, not scores.
+These are counts, not scores.
 
 ## Saved
 
 - ☐ **Project → Save Offline** (this browser's storage)
 - ☐ **Project → Export as file** → a `.cv` on my own disk
 
-The second one is the copy that survives clearing browser data.
+Only the exported file survives clearing your browser data.
 
 ## Four questions
 

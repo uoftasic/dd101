@@ -2,8 +2,8 @@
 
 Writeup: [`docs/labs/lab-02-gates-from-one-gate-overview.md`](../../docs/labs/lab-02-gates-from-one-gate-overview.md)
 
-This lab runs in the browser, in [CircuitVerse](https://circuitverse.org/simulator) (no account
-needed) and Falstad CircuitJS. Nothing here installs.
+This lab runs entirely in the browser, in [CircuitVerse](https://circuitverse.org/simulator) (no
+account needed) and Falstad CircuitJS, so there is nothing to install.
 
 ## How to run it
 
@@ -13,10 +13,10 @@ needed) and Falstad CircuitJS. Nothing here installs.
    <https://uoftasic.com/dd101/check/gates-from-one-gate.html>, or double-click
    [`check.html`](check.html) here.
 
-There are no make targets. `check.html` is the grader: one PASS or FAIL per table, a
-`Show me a FAIL` button, and a count of tables finished. It is a single self-contained file with no
-CDN, no network and no build step. It works from `file://`, stores nothing and uploads nothing;
-reload to start over.
+There are no make targets. `check.html` is the grader: it gives one PASS or FAIL per table, has a
+`Show me a FAIL` button, and counts the tables you've finished. It is a single self-contained file
+with no CDN, no network and no build step, so it works from `file://`. It stores nothing and
+uploads nothing, which means reloading the page starts you over.
 
 ## Files
 
@@ -35,5 +35,6 @@ run it from the repo root:
 python3 scripts/build-truth-table-checkers.py
 ```
 
-The script writes only `labs/*/check.html`. Copy the result to `docs/check/gates-from-one-gate.html`
-as well, because that is the copy the site serves.
+The script writes only `labs/*/check.html`, so you also have to copy the result to
+`docs/check/gates-from-one-gate.html`. That is the copy the site serves: `docs/_quarto.yml` lists it
+under `resources`, and Quarto copies it into the rendered site as it is.
