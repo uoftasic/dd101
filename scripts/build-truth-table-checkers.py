@@ -134,7 +134,8 @@ LABS = {
 
 
 # ---------------------------------------------------------------------------
-# The page. One <style>, one <script>, no external anything.
+# The page. One <style>, a short <script> that picks light or dark, the checker's
+# own <script>, and no external anything.
 # ---------------------------------------------------------------------------
 
 TEMPLATE = """<!doctype html>
@@ -143,16 +144,32 @@ TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__HEADING__</title>
+<script>
+  // Light or dark: follow the course site's toggle, which Quarto keeps in localStorage as
+  // "quarto-color-scheme" ("alternate" is the dark theme, "default" the light one), and the
+  // system setting when the toggle has never been used (or storage is blocked, as it can be
+  // for a file opened from disk). The body gets the same quarto-dark / quarto-light class the
+  // site's pages carry. Nothing is written.
+  (function () {
+    var stored = null;
+    try { stored = window.localStorage.getItem("quarto-color-scheme"); } catch (e) {}
+    var dark = stored === "alternate" ? true : stored === "default" ? false
+             : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.classList.add(dark ? "quarto-dark" : "quarto-light");
+    });
+  })();
+</script>
 <style>
-  :root { color-scheme: light dark;
+  :root { color-scheme: light;
           --bg:#fbfbfa; --fg:#1c1c1a; --line:#d6d4cd; --card:#fff;
           --ok:#1d6b3f; --okbg:#e3f3e9; --bad:#8a5200; --badbg:#fdf0d9;
           --muted:#5f5d57; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#16171a; --fg:#e9e8e4; --line:#35373c; --card:#1e2024;
-            --ok:#7fd1a0; --okbg:#17301f; --bad:#e8b46a; --badbg:#332611;
-            --muted:#a3a29c; }
-  }
+  :root.dark { color-scheme: dark;
+               --bg:#16171a; --fg:#e9e8e4; --line:#35373c; --card:#1e2024;
+               --ok:#7fd1a0; --okbg:#17301f; --bad:#e8b46a; --badbg:#332611;
+               --muted:#a3a29c; }
   * { box-sizing:border-box; }
   body { margin:0; padding:1.5rem 1rem 4rem; background:var(--bg); color:var(--fg);
          font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
