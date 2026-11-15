@@ -119,8 +119,12 @@ of slack on every wire.
 
 > Engineers don't usually quote the tipping point. They use a stricter measure, $V_{IL}$ and
 > $V_{IH}$, which are the input voltages where the transfer curve's slope reaches $-1$. On this
-> same sweep those land at 0.688 V and 0.872 V, giving noise margins of 0.641 V low and 0.884 V
-> high. The stricter margins are still large, and the analog track draws that curve properly.
+> same sweep those land at 0.688 V and 0.872 V, and the output there is at 1.756 V and 0.046 V.
+> The noise margins are measured from those two output voltages rather than from the rails,
+> because an input anywhere below 0.688 V gives an output of at least 1.756 V, so that's the
+> weakest 1 a working gate hands the next one (and 0.046 V is the weakest 0). That gives
+> $0.688 - 0.046 = 0.642$ V of margin low and $1.756 - 0.872 = 0.884$ V high. The stricter margins
+> are still large, and the analog track draws that curve properly.
 
 ## Checking your guess
 
