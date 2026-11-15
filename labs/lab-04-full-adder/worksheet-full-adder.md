@@ -7,9 +7,10 @@ Name: ______________________  Date: ____________
 
 ## My full adder
 
-Redraw your CircuitVerse circuit here by hand. Either three blocks or nine gates is
-fine, and so are plain boxes and lines. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals
-running between the two half adders.
+Redraw your CircuitVerse circuit here by hand. Either three blocks or five gates is
+fine, and so are plain boxes and lines. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the three
+inside the circuit: `s1`, which runs from the first half adder to the second, and the two carries
+`c1` and `c2`, which run into the Or Gate.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐

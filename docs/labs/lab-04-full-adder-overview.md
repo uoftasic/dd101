@@ -33,9 +33,10 @@ Name: ______________________  Date: ____________
 
 #### My full adder
 
-Redraw your CircuitVerse circuit here by hand. Three blocks or nine gates, either is fine; boxes
-and lines are fine too. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals
-running between the two half adders.
+Redraw your CircuitVerse circuit here by hand. Three blocks or five gates, either is fine; boxes
+and lines are fine too. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the three inside
+the circuit: `s1`, which runs from the first half adder to the second, and the two carries `c1`
+and `c2`, which run into the Or Gate.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
@@ -173,9 +174,9 @@ Can you build a full adder from two half adders and one Or Gate?
    - The second half adder's `sum` to your `sum` output.
    - Both half adders' `carry` outputs into the Or Gate, and the Or Gate into `cout`.
 
-   [Where the carry goes](../guide/where-the-carry-goes.md) calls the two inner signals `s1` and
-   `c1`, and the second carry `c2`. Those are wires inside your circuit that nothing outside has
-   to find by name, so they don't need labels.
+   [Where the carry goes](../guide/where-the-carry-goes.md) calls the first half adder's sum and
+   carry `s1` and `c1`, and the second half adder's carry `c2`. Those three are wires inside your
+   circuit that nothing outside has to find by name, so in CircuitVerse they don't need labels.
 
    If you get
    `Contention Error: One or more bus contentions in the circuit (check highlighted nodes)`, two
@@ -359,8 +360,9 @@ issue and the example).
 
 1. Take the handoff sheet you printed or copied in Before you start.
 2. Redraw your full adder in the box **by hand**. Boxes and lines are fine; it doesn't have to be
-   pretty. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals running between
-   the half adders.
+   pretty. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the three inside the circuit,
+   `s1`, `c1` and `c2`. CircuitVerse didn't need names for those three, but on paper every wire
+   needs one, because in DD102 you can't type out a wire you have no name for.
 3. Copy your eight rows into the table, taking them from your own circuit rather than from this
    page. Your eight rows have a second job in DD102: they become the expected values in a
    testbench the course supplies, so your own table is what proves your SystemVerilog correct.
