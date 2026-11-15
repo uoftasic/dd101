@@ -4,10 +4,11 @@ You'll have CircuitVerse build an XOR from its truth table, pack your own Xor in
 block, and build a half adder from it. Then you'll check the half adder's four rows twice: with the
 course checker, and with a test you attach inside CircuitVerse.
 
-The half adder needs no new parts. It is the Xor and the And you built in Lab 02, side by side,
-with their two outputs read together as a two-digit binary number. The new CircuitVerse skill is
-the **subcircuit**: a circuit packed into a single block that you can drop into another drawing.
-[Lab 04](../labs/lab-04-full-adder-overview.md) is built from two of them.
+The half adder needs no new parts: it's the Xor and the And you built in Lab 02, side by side,
+with their two outputs read together as a two-digit binary number. What's new is a CircuitVerse
+skill, the **subcircuit**, which is a circuit packed into a single block that you can drop into
+another drawing. [Lab 04](../labs/lab-04-full-adder-overview.md) is built from two half-adder
+subcircuits.
 
 Lab package (offline checker and worksheet):
 [`labs/lab-03-half-adder/`](https://github.com/uoftasic/dd101/tree/main/labs/lab-03-half-adder)
@@ -19,8 +20,8 @@ Lab package (offline checker and worksheet):
   `.cv` file with **Project → Import file**.
 - Read [Truth tables](../guide/the-table-is-the-design.md) and
   [Adding one bit](../guide/adding-one-bit.md).
-- Allow pop-ups for `circuitverse.org` in your browser. CircuitVerse's test creator in Part 6 opens
-  in a pop-up window.
+- Allow pop-ups for `circuitverse.org` in your browser, because CircuitVerse's test creator in
+  Part 6 opens in a pop-up window.
 - Print the worksheet below, or copy it into a notes file. It has your two tables, the gate-count
   prediction and the lab's four questions.
 
@@ -109,7 +110,7 @@ CircuitVerse Tests Passed:       ____ of 4
 
 </details>
 
-Time: about 1 hour. The optional build under Going further isn't included.
+Time: about 1 hour, not counting the optional build under Going further.
 
 ## Part 1: Generate an XOR from its table
 
@@ -124,9 +125,10 @@ What circuit does CircuitVerse draw from the XOR table, and is it still XOR?
 
    Click **Next**.
 
-2. You get a four-row table, and every cell in the `y` column shows `x`, not `0`. That's normal:
-   `x` means *don't care*, "I haven't said what this row should do." Click a cell to cycle it
-   `x` → `0` → `1` → `x`. Click your way to the XOR column: `0`, `1`, `1`, `0`, top to bottom.
+2. You get a four-row table in which every cell of the `y` column shows `x` rather than `0`.
+   That's normal: `x` means *don't care*, which is to say "I haven't said what this row should
+   do." Clicking a cell cycles it `x` → `0` → `1` → `x`, so click your way to the XOR column:
+   `0`, `1`, `1`, `0`, top to bottom.
 
 3. Before you go on, write down what you think CircuitVerse will draw. You built XOR from four
    Nand Gates; do you expect four Nand Gates?
@@ -147,8 +149,8 @@ What circuit does CircuitVerse draw from the XOR table, and is it still XOR?
 
    </details>
 
-7. When you're done looking, delete the generated circuit. It was a demonstration, not your
-   design.
+7. When you're done looking, delete the generated circuit, since it was only a demonstration and
+   isn't part of your design.
 
 You should see the generated circuit give the same four rows as yours, `0`, `1`, `1`, `0`, from
 different gates.
@@ -158,7 +160,7 @@ different gates.
 How do you give CircuitVerse an XOR as an expression, when its notation has no XOR symbol?
 
 The same dialog has a second way in: type an expression into **Enter Boolean Function** and
-CircuitVerse fills the table in for you. Its notation is its own:
+CircuitVerse fills the table in for you. It uses a notation of its own:
 
 | You want | You type |
 |---|---|
@@ -176,8 +178,8 @@ CircuitVerse fills the table in for you. Its notation is its own:
    One of the characters is not allowed.
    ```
 
-   There is no `^` and no `*`. The box accepts letters, `0`, `1`, `+`, `'`, brackets and spaces,
-   and nothing else.
+   The notation has no `^` and no `*`: the box accepts only letters, `0`, `1`, `+`, `'`,
+   brackets and spaces.
 
 2. Replace it with XOR spelled out the long way, `AB'+A'B`, and click **Next**. If the dialog
    gives you a different message,
@@ -192,9 +194,9 @@ How do you turn a circuit into a part you can reuse?
 
 A CircuitVerse project holds several **circuits** at once, listed under the **Circuit** menu, and
 any one of them can be inserted into another as a block. Once your Xor is a block, whoever uses it
-doesn't need to know there are four Nand Gates inside: it is a part with a name and an interface.
-In DD102 the same act is called *instantiating a module*. In DD103 the parts come from a factory's
-library and the interface is a datasheet.
+doesn't need to know there are four Nand Gates inside, because it's a part with a name and an
+interface. In DD102 the same step is called *instantiating a module*, and in DD103 the parts come
+from a factory's library, with a datasheet as the interface.
 
 1. Choose **Circuit → New Circuit +** (`Shift + N`). Name it `xor4`.
 2. Draw your four-Nand-Gate Xor in it. The **Input** and **Output** elements you place become the
@@ -209,9 +211,9 @@ library and the interface is a datasheet.
    Looks like there are no other circuits which doesn't have this circuit as a dependency. Create a new one!
    ```
 
-   That's CircuitVerse's own sentence, grammar and all. Usually it means you drew the Xor in the
-   same circuit you're trying to insert it into. Make a new circuit, move the Xor into it, and try
-   again.
+   That's CircuitVerse's own sentence, grammar and all, and it usually means you drew the Xor in
+   the same circuit you're trying to insert it into. Make a new circuit, move the Xor into it, and
+   try again.
 
 5. Toggle the block's inputs and confirm you still get the Xor table before you build anything on
    top of it. Fill in table 1 on your worksheet.
@@ -234,23 +236,23 @@ four gates inside it.
 
 What should a half adder built from your blocks cost, and why does Lab 01 say less?
 
-1. A half adder is `xor4` for the sum and an And for the carry. You priced both in Lab 02. Write
-   your predicted total in box 2 on your worksheet.
+1. A half adder is `xor4` for the sum and an And for the carry, and you priced both of them in
+   Lab 02. Write your predicted total in box 2 on your worksheet.
 
 2. Compare it with your Lab 01 budget sheet, which says a half adder costs **5**, and write the
    gap in box 2.
 
-3. Find the gate you're paying for twice. Look at the first thing your Xor computes, and at what
-   your And is made of. Write the answer in box 2 and as question 3 on your worksheet: why is a
-   half adder 5 Nand Gates and not 6?
+3. There's one gate you're paying for twice. To find it, look at the first thing your Xor
+   computes, and at what your And is made of. Write the answer in box 2 and as question 3 on
+   your worksheet: why is a half adder 5 Nand Gates and not 6?
 
    <details>
    <summary>Answer</summary>
 
    The very first thing your Xor computes is $\overline{a \cdot b}$, a Nand of the two inputs.
-   Your And is a Nand of the two inputs followed by an inverter. The Nand at the front of your And
-   is a gate you already have. Delete it, take the Xor's first internal node instead, and invert
-   that.
+   Your And is a Nand of the two inputs followed by an inverter, so the Nand at the front of your
+   And is a gate you already have. You can delete it, take the Xor's first internal node instead,
+   and invert that.
 
    $$\underbrace{4}_{\texttt{xor}} + \underbrace{2}_{\texttt{and}} - \underbrace{1}_{\text{the duplicate }\overline{a \cdot b}} = 5$$
 
@@ -259,8 +261,8 @@ What should a half adder built from your blocks cost, and why does Lab 01 say le
    of the first things a synthesizer does to your SystemVerilog. When two blocks sit next to each
    other, look at what each of them computes first.
 
-   You can't reach inside the `xor4` block from outside, so the 5-gate version means drawing the
-   half adder from loose Nand Gates. Going further has the steps; it's optional.
+   You can't reach inside the `xor4` block from outside, so building the 5-gate version means
+   drawing the half adder from loose Nand Gates. The optional Going further section has the steps.
 
    </details>
 
@@ -277,16 +279,18 @@ Does your half adder give the right two-bit answer for all four rows?
    the Output on the Xor `sum`, the Output on the And `carry`. Click each element; the
    **Properties** panel on the right has a **Label:** field.
 
-   Label first because CircuitVerse's testbench finds your inputs and outputs by their labels and
-   by nothing else. [CircuitVerse's own
+   Label them first because CircuitVerse's testbench finds your inputs and outputs only by their
+   labels. [CircuitVerse's own
    documentation](https://docs.circuitverse.org/chapter7/chapter7-testcircuits) says: *"The
    testbench uses the element labels to identify Input and Output elements. So make sure they are
-   labelled the same as that in the tests."* An unlabelled output is invisible to it, and if you
-   wire first, the error later points at a component you're sure you built.
+   labelled the same as that in the tests."* An unlabelled output is invisible to the testbench,
+   and if you wire first and miss a label, the error you get later points at a component you're
+   sure you built.
 3. Wire it.
 4. Walk all four input combinations in order, `00`, `01`, `10`, `11`, and write down both outputs
-   each time in table 3 on your worksheet. Read them off the screen. Don't fill this in from
-   memory: the circuit tells you, not the other way round.
+   each time in table 3 on your worksheet. Read them off the screen rather than filling the table
+   in from memory, because the table is supposed to record what the circuit does, not what you
+   expect it to do.
 5. Open the checker,
    [`check.html`](https://uoftasic.com/dd101/check/half-adder.html), fill in both tables (your
    `xor4` from Part 3 and the half adder), and press **Check this table** on each.
@@ -296,9 +300,10 @@ Does your half adder give the right two-bit answer for all four rows?
    <details>
    <summary>Answer</summary>
 
-   `sum` is the Xor and `carry` is the And. Cover the `carry` column and `sum` reads `0 1 1 0`,
-   1 when the inputs disagree: XOR. Cover `sum` and `carry` reads `0 0 0 1`, on only when both
-   inputs are on: AND. [Adding one bit](../guide/adding-one-bit.md) works through it.
+   `sum` is the Xor and `carry` is the And. If you cover the `carry` column, `sum` reads
+   `0 1 1 0`, which is 1 when the inputs disagree, so it's XOR. If you cover `sum`, `carry` reads
+   `0 0 0 1`, which is on only when both inputs are on, so it's AND.
+   [Adding one bit](../guide/adding-one-bit.md) works through it.
 
    </details>
 
@@ -310,8 +315,9 @@ Does your half adder give the right two-bit answer for all four rows?
 
    `1 + 1` is `2`, and `2` in binary is `10`, so the circuit puts a `1` on the carry line and a
    `0` on the sum line: the carry's `1` is worth two. Nothing in the circuit changed when you
-   decided to read those two wires as a number; the gates don't know. Meaning is something you
-   agree on from outside, and that agreement is what a *specification* is.
+   decided to read those two wires as a number, and the gates have no way of knowing you did. The
+   meaning is something you agree on from outside the circuit, and that agreement is what a
+   *specification* is.
 
    </details>
 
@@ -341,8 +347,9 @@ FAIL — 1 row disagrees, 0 still blank.
 
 Can CircuitVerse check your half adder by itself?
 
-The checker page is the course's test. CircuitVerse can run its own, inside the simulator, and
-that habit scales to circuits too big to toggle by hand.
+The checker page is the course's test of your circuit. CircuitVerse can also run a test of its
+own inside the simulator, and attaching one is a habit that scales to circuits too big to toggle
+by hand.
 
 1. With the `half_adder` circuit open, find the **Testbench** panel at the bottom of the
    simulator. Before you've made a test it says:
@@ -368,8 +375,9 @@ that habit scales to circuits too big to toggle by hand.
 
 5. Press **Run All** and read the **Tests Passed** count.
 
-You should see 4 out of 4 tests passed. A green Validate only means the test *can find* your
-inputs and outputs; it says nothing about whether they're correct. **Run All** answers that.
+You should see 4 out of 4 tests passed. A green Validate means only that the test *can find* your
+inputs and outputs, and says nothing about whether they're correct; **Run All** is what checks
+that.
 
 ## Part 7: Break the test on purpose
 
@@ -392,15 +400,16 @@ Reading a FAIL is easiest to practise when you know exactly what you broke.
    <details>
    <summary>Answer</summary>
 
-   No. Read it literally. Your gates are untouched and still correct; the test can't find the
-   thing it was told to look at. That's the difference between a wrong answer and a check that
-   never ran. A test that can't find your circuit will never fail, and a test that never fails
-   tells you nothing.
+   No. Read the message literally: your gates are untouched and still correct, and the test
+   can't find the thing it was told to look at. A wrong answer means the check ran and your
+   circuit disagreed with it, whereas here the check never ran at all. The difference matters,
+   because a test that can't find your circuit will never fail, and a test that never fails tells
+   you nothing.
 
    </details>
 
 4. The dialog also offers an **Auto Fix** button, which invents the missing element for you.
-   Don't use it here; you want to see the error.
+   Don't use it here, because the point of this part is to see the error.
 
 5. Put the label back, press **Validate**, then **Run All**.
 
@@ -411,8 +420,8 @@ You should see 4 of 4 tests passed again.
 Is your half adder saved somewhere that survives a cleared browser?
 
 Lab 04 is made entirely of subcircuits, which is the case where **Tools → Export Verilog** is
-known to go wrong ([details](../reference/circuitverse-survival-guide.md#export-verilog)). Draw in
-CircuitVerse; don't export code from it.
+known to go wrong ([details](../reference/circuitverse-survival-guide.md#export-verilog)), so keep
+drawing in CircuitVerse and don't export code from it.
 
 1. Choose **Project → Save Offline**.
 2. Choose **Project → Export as file** and save a `.cv` to your disk. You'll insert this exact
@@ -436,7 +445,7 @@ question 4 in Part 3 step 6.
 
 ### Submit
 
-Nothing to submit. Keep the `.cv` file: Lab 04 inserts your `half_adder` twice.
+Nothing to submit. Keep the `.cv` file, though, because Lab 04 inserts your `half_adder` twice.
 
 ## Going further (optional)
 
