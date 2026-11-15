@@ -3,7 +3,7 @@
 Writeup: [`docs/labs/lab-04-full-adder-overview.md`](../../docs/labs/lab-04-full-adder-overview.md)
 
 This lab runs in the browser, in [CircuitVerse](https://circuitverse.org/simulator), and ends on
-paper. Nothing here installs. The filled-in handoff sheet is what students bring to DD102.
+paper, so this package has nothing to install. Students bring the filled-in handoff sheet to DD102.
 
 ## How to run it
 
@@ -21,8 +21,8 @@ There are no make targets. When the table passes, the checker shows
 
 | File | What it is |
 |---|---|
-| [`check.html`](check.html) | The offline checker for the eight-row table. Same file as `docs/check/full-adder.html`. |
-| [`worksheet-full-adder.md`](worksheet-full-adder.md) | The handoff sheet to print: the drawing box, the blank eight-row table, the rival-circuit count and four questions. The writeup has the same sheet, collapsed under Before you start. |
+| [`check.html`](check.html) | The offline checker for the eight-row table. The site serves an identical copy, `docs/check/full-adder.html`. |
+| [`worksheet-full-adder.md`](worksheet-full-adder.md) | The handoff sheet to print: the drawing box, the blank eight-row table, the rival-circuit count and four questions. The writeup has the same sheet under Before you start, collapsed on the site. |
 
 ## Regenerating `check.html`
 
@@ -30,5 +30,5 @@ There are no make targets. When the table passes, the checker shows
 python3 scripts/build-truth-table-checkers.py
 ```
 
-Run it from the repo root, then copy the result to `docs/check/full-adder.html`, which is the copy
-the site serves.
+Run it from the repo root. It writes `check.html` into this package only, so afterwards copy the
+result to `docs/check/full-adder.html`, which is the copy the site serves.

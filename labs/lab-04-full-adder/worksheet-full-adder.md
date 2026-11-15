@@ -1,14 +1,14 @@
 # DD101 Lab 04: full adder handoff sheet
 
-Print this. It is the thing DD102 asks you to bring. The lab writeup is
-[`docs/labs/lab-04-full-adder-overview.md`](../../docs/labs/lab-04-full-adder-overview.md).
+Print this sheet and fill it in by hand, because it's what DD102 asks you to bring. The lab
+writeup is [`docs/labs/lab-04-full-adder-overview.md`](../../docs/labs/lab-04-full-adder-overview.md).
 
 Name: ______________________  Date: ____________
 
 ## My full adder
 
-Redraw your CircuitVerse circuit here by hand. Three blocks or nine gates, either is fine; boxes
-and lines are fine too. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals
+Redraw your CircuitVerse circuit here by hand. Either three blocks or nine gates is
+fine, and so are plain boxes and lines. Label every wire: `a`, `b`, `cin`, `cout`, `sum`, and the two signals
 running between the two half adders.
 
 ```
@@ -34,8 +34,8 @@ Parts I used:  ____ half adders,  ____ Or Gate(s)
 
 ## My truth table
 
-Read every row off your own circuit, by toggling. Eight rows, in this order. Don't fill this in
-from arithmetic; a table you worked out in your head can't test anything.
+Read all eight rows off your own circuit by toggling its inputs, in the order below. Don't fill
+the table in from arithmetic, because a table you worked out in your head can't test your circuit.
 
 | a | b | cin | cout | sum | `cout sum` as binary | = | a + b + cin |
 |---|---|-----|------|-----|----------------------|---|-------------|
@@ -97,4 +97,5 @@ Bring this sheet. DD102 starts with you putting it next to an empty file called 
 and typing your drawing into it, line by line. Your eight rows then become the expected values in
 a testbench, and your own table is what proves your own SystemVerilog correct.
 
-There is no export button in this course, on purpose: the transcription is the lesson.
+We gave this course no export button on purpose, because doing that transcription yourself is the
+lesson.
