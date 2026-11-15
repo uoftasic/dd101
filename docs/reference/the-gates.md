@@ -238,8 +238,8 @@ the circles and push them through.
 - **Four bodies and a circle.** Triangle passes through, D-shape is AND, shield is OR,
   shield-with-a-back-curve is XOR, and a circle means invert, so the seven symbols come down to four
   shapes.
-- **XOR means "they differ", and XNOR means "they match".** You'll use both as detectors long before you
-  use them for arithmetic.
+- **XOR means "they differ", and XNOR means "they match".** You use XOR to add two bits in Lab 03,
+  and either of them as a detector whenever you compare a result with what it should have been.
 - **NAND(a, a) is an inverter.** Every construction on this card is built from that move plus the
   gate itself.
 - **1, 1, 2, 3, 4, 4, 5**: the fewest NANDs for NOT, NAND, AND, OR, NOR, XOR, XNOR, found by an
