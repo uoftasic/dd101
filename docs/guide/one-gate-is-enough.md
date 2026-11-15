@@ -174,8 +174,9 @@ Everything so far has no memory: the output depends only on what the inputs are 
 build memory from NANDs too. Falstad's SR Flip-Flop example is two NAND gates, with each one's
 output wired back into the other's input, buttons labelled `set` and `reset`, and an output `Q`.
 If you press `set` and let go, `Q` stays high after your finger has left the button. That circuit
-remembers one bit using two NANDs and four wires, and it is one bit of every memory in every
-computer you've used. DD103 builds one properly and calls it a *latch*.
+remembers one bit using two NANDs and four wires, and the same idea, two gates holding each other's
+outputs in place, is how the registers inside a processor keep their bits. DD103 builds one
+properly and calls it a *latch*.
 
 ## NAND-only XOR and majority
 
