@@ -1,0 +1,47 @@
+# The whole course as one PDF:
+#   quarto render docs --profile pdf --to typst      # writes docs/_book/*.pdf
+# Chapter order follows the sidebar in _quarto.yml.
+
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "DD101 — Intro to Digital Logic"
+  subtitle: "Logic from first principles: yes/no, gates, and how they compose into anything."
+  author: "UofT ASIC Team"
+  output-file: dd101-course
+  chapters:
+    - index.md
+    - part: "1–2. Gates from switches"
+      chapters:
+        - guide/getting-started.md
+        - guide/why-two-values.md
+        - guide/a-gate-is-four-transistors.md
+        - labs/lab-01-nand-is-enough-overview.md
+    - part: "3–4. Every gate from NAND"
+      chapters:
+        - guide/one-gate-is-enough.md
+        - labs/lab-02-gates-from-one-gate-overview.md
+    - part: "5–6. The half adder"
+      chapters:
+        - guide/the-table-is-the-design.md
+        - guide/adding-one-bit.md
+        - labs/lab-03-half-adder-overview.md
+    - part: "7–8. The full adder"
+      chapters:
+        - guide/where-the-carry-goes.md
+        - labs/lab-04-full-adder-overview.md
+    - part: "9. Wrap-up"
+      chapters:
+        - guide/your-drawing-is-a-specification.md
+  appendices:
+    - reference/the-gates.md
+    - reference/binary-and-hex.md
+    - reference/circuitverse-survival-guide.md
+    - reference/where-to-go-deeper.md
+
+format:
+  typst:
+    toc: true
+    toc-depth: 1

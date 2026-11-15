@@ -1,0 +1,134 @@
+# Quarto build of the DD101 docs (replacing Docsify's index.html,
+# _sidebar.md and _navbar.md).
+#
+#   quarto preview docs          # live site at http://localhost:4200
+#   quarto render docs           # site in docs/_site, with a PDF of every page
+#   quarto render docs --profile pdf --to typst
+#                                # the whole course as one PDF in docs/_book
+#
+# The sidebar follows the Course path order on the home page.
+
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - assets/img/everything-from-nand.web.mp4
+    - assets/img/why-two-values.web.mp4
+    - check/full-adder.html
+    - check/gates-from-one-gate.html
+    - check/half-adder.html
+
+website:
+  title: "DD101 — Intro to Digital Logic"
+  description: "Logic from first principles: yes/no, gates, and how they compose into anything."
+  site-url: https://uoftasic.com/dd101/
+  repo-url: https://github.com/uoftasic/dd101
+  repo-subdir: docs
+  repo-actions: [issue]
+  search: true
+  page-navigation: true
+  navbar:
+    left:
+      - text: "Guide"
+        href: guide/getting-started.md
+      - text: "Labs"
+        href: labs/lab-01-nand-is-enough-overview.md
+    right:
+      - text: Course PDF
+        icon: file-pdf
+        href: dd101-course.pdf
+      - icon: discord
+        href: https://discord.gg/hrJnP5UsGz
+        aria-label: Discord
+      - icon: github
+        href: https://github.com/uoftasic/dd101
+        aria-label: GitHub
+  sidebar:
+    style: docked
+    contents:
+      - text: "Home"
+        href: index.md
+      - section: "1–2. Gates from switches"
+        contents:
+          - text: "Getting started"
+            href: guide/getting-started.md
+          - text: "Why only two values?"
+            href: guide/why-two-values.md
+          - text: "Inside a CMOS gate"
+            href: guide/a-gate-is-four-transistors.md
+          - text: "Lab 01: NAND gates in Falstad and nandgame"
+            href: labs/lab-01-nand-is-enough-overview.md
+      - section: "3–4. Every gate from NAND"
+        contents:
+          - text: "Building every gate from NAND"
+            href: guide/one-gate-is-enough.md
+          - text: "Lab 02: Every gate from NAND in CircuitVerse"
+            href: labs/lab-02-gates-from-one-gate-overview.md
+      - section: "5–6. The half adder"
+        contents:
+          - text: "Truth tables"
+            href: guide/the-table-is-the-design.md
+          - text: "Adding one bit"
+            href: guide/adding-one-bit.md
+          - text: "Lab 03: The half adder"
+            href: labs/lab-03-half-adder-overview.md
+      - section: "7–8. The full adder"
+        contents:
+          - text: "Where the carry goes"
+            href: guide/where-the-carry-goes.md
+          - text: "Lab 04: The full adder"
+            href: labs/lab-04-full-adder-overview.md
+      - section: "9. Wrap-up"
+        contents:
+          - text: "Your drawing as a specification"
+            href: guide/your-drawing-is-a-specification.md
+      - section: "Reference"
+        contents:
+          - text: "The gates on one card"
+            href: reference/the-gates.md
+          - text: "Binary and hex"
+            href: reference/binary-and-hex.md
+          - text: "CircuitVerse troubleshooting"
+            href: reference/circuitverse-survival-guide.md
+          - text: "Where to go deeper"
+            href: reference/where-to-go-deeper.md
+      - section: "Repo"
+        contents:
+          - text: "Lab packages"
+            href: https://github.com/uoftasic/dd101/tree/main/labs
+
+filters:
+  - _filters/course.lua
+
+# Collapsed answers move to the end of each page in PDFs; set this to
+# "inline" to print them where they sit instead.
+answers-in-pdf: end
+
+format:
+  html:
+    theme:
+      light: [cosmo, _light.scss]
+      dark: [darkly, _dark.scss]
+    css: _styles.css
+    # Keeps old Docsify links (.../dd101/#/labs/...) working.
+    include-in-header: _docsify-redirect.html
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    lightbox: auto
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js"
+    # Listing html first stops Quarto adding a second "Typst" link.
+    format-links:
+      - html
+      - format: typst
+        text: PDF
+        icon: file-pdf
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.9in
+      y: 0.9in
+    fontsize: 10.5pt
+    toc: false
