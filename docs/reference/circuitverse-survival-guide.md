@@ -208,8 +208,8 @@ own diagram into SystemVerilog, port by port, and a button that wrote the file f
 that lesson.
 
 You'll meet this kind of thing again: a tool that sits right there, looks official, is documented,
-and is wrong for your case, with no warning label. DD102 and DD103 each have one, and learning to
-notice them is part of the job.
+and is wrong for your case, with no warning label. DD102 has one and DD103 has two, and learning
+to notice them is part of the job.
 
 What crosses into DD102 instead is your hand-drawn diagram and your filled-in eight-row truth table,
 on paper. [Your drawing as a specification](../guide/your-drawing-is-a-specification.md) explains why.

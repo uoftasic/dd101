@@ -83,7 +83,7 @@ for two reasons, either of which would be enough on its own:
 2. Transcribing the diagram is what DD102 is for. That course is built around typing your own
    diagram out, port by port, so a button that does it for you skips the lesson.
 
-You'll meet the same situation again in DD103 and DD104, where a tool sits right there and looks
+You'll meet the same situation again in DD102 and DD103, where a tool sits right there and looks
 official but is wrong for your case, and there's no warning label on it.
 
 ## Checking your work
