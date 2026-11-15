@@ -76,15 +76,16 @@ you got it right:
 
 - nandgame checks your circuits for you. Every level runs its own test vectors against the
   circuit you drew, and it won't unlock the next level until they pass. That's what a testbench
-  is, although you won't meet the name until DD104.
-- The truth table checks you too. Every CircuitVerse lab starts with a table on paper and ends
-  with you toggling the inputs until the circuit agrees with it, row for row. Each of those labs
-  also links a checker page that compares your rows with the right answers. Wherever the circuit
-  and the table disagree there's a bug, and finding it is the skill you're learning.
+  is, and in Lab 03 you'll attach one of your own to a CircuitVerse circuit.
+- The truth table checks you too. In every CircuitVerse lab you toggle the inputs through every
+  row and write down what the circuit does, on paper, and each of those labs links a checker page
+  that compares your rows with the right answers. Wherever the two disagree there's a bug, and
+  finding it is the skill you're learning.
 
 ## What you take to DD102
 
-You don't carry any file, export or download from DD101 into DD102. What you hand forward is:
+You don't carry any CircuitVerse file, export or download from DD101 into DD102. What you hand
+forward is:
 
 1. your hand-drawn full-adder diagram, on paper, photographed, and
 2. your filled-in 8-row truth table, also on paper.

@@ -4,9 +4,9 @@ You'll have CircuitVerse build an XOR from its truth table, pack your own Xor in
 block, and build a half adder from it. Then you'll check the half adder's four rows twice: with the
 course checker, and with a test you attach inside CircuitVerse.
 
-The half adder needs no new parts: it's the Xor and the And you built in Lab 02, side by side,
-with their two outputs read together as a two-digit binary number. What's new is a CircuitVerse
-skill, the **subcircuit**, which is a circuit packed into a single block that you can drop into
+The half adder needs no new parts: it's an Xor and an And, both of which you built in Lab 02, side
+by side, with their two outputs read together as a two-digit binary number. What's new is a
+CircuitVerse skill, the **subcircuit**, which is a circuit packed into a single block that you can drop into
 another drawing. [Lab 04](../labs/lab-04-full-adder-overview.md) is built from two half-adder
 subcircuits.
 
@@ -402,9 +402,9 @@ Reading a FAIL is easiest to practise when you know exactly what you broke.
 
    No. Read the message literally: your gates are untouched and still correct, and the test
    can't find the thing it was told to look at. A wrong answer means the check ran and your
-   circuit disagreed with it, whereas here the check never ran at all. The difference matters,
-   because a test that can't find your circuit will never fail, and a test that never fails tells
-   you nothing.
+   circuit disagreed with it, whereas here the check never ran at all.
+   [Adding one bit](../guide/adding-one-bit.md) explains why that difference matters: a test that
+   can't find your circuit will never fail, so it tells you nothing.
 
    </details>
 
@@ -419,7 +419,7 @@ You should see 4 of 4 tests passed again.
 
 Is your half adder saved somewhere that survives a cleared browser?
 
-Lab 04 is made entirely of subcircuits, which is the case where **Tools → Export Verilog** is
+Lab 04 is built from subcircuits, which is the case where **Tools → Export Verilog** is
 known to go wrong ([details](../reference/circuitverse-survival-guide.md#export-verilog)), so keep
 drawing in CircuitVerse and don't export code from it.
 

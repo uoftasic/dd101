@@ -36,8 +36,9 @@ gives you the same sentence every time.
 
 **Fix.** Use a laptop, or turn the tablet sideways and reload. On a desktop, widen the window.
 
-nandgame has no such restriction and works on a phone, so you can do Lab 01 anywhere, but
-[Labs 02–04](../labs/lab-02-gates-from-one-gate-overview.md) need a bigger screen.
+nandgame has no such restriction and works on a phone, but
+[Labs 02–04](../labs/lab-02-gates-from-one-gate-overview.md) need a bigger screen, and Lab 01 asks
+for one too.
 
 ## Your work disappeared
 
@@ -194,14 +195,17 @@ assign xor_0_out = B ^ B;
 `B ^ B` is `0` for every input. There's no crash and no error message; you get a file that looks
 like Verilog and compiles like Verilog, but computes the wrong thing.
 
-The bug is triggered by **editing a subcircuit's layout after wiring it into a parent**, which is
-exactly what you do going from [Lab 03](../labs/lab-03-half-adder-overview.md) to
-[Lab 04](../labs/lab-04-full-adder-overview.md). In your first year you shouldn't be the first person
+The bug is triggered by **editing a subcircuit's layout after wiring it into a parent**, and
+that's the position you're in once your [Lab 03](../labs/lab-03-half-adder-overview.md) half adder
+is wired into [Lab 04](../labs/lab-04-full-adder-overview.md)'s full adder. Lab 04, Part 1 has you
+fix the half adder's pins before that point, because the same edit can also disconnect wires.
+In your first year you shouldn't be the first person
 to meet a netlist that is wrong without saying so, because the first thing you'll do is blame
 yourself.
 
-**2. Doing the transcription yourself is what DD102 teaches.** That course is built around typing
-your own diagram out, port by port, so a button that does it for you skips the lesson.
+**2. Doing the transcription yourself is what DD102 teaches.** DD102 opens by having you type your
+own diagram into SystemVerilog, port by port, and a button that wrote the file for you would skip
+that lesson.
 
 You'll meet this kind of thing again: a tool that sits right there, looks official, is documented,
 and is wrong for your case, with no warning label. DD102 and DD103 each have one, and learning to
@@ -225,9 +229,10 @@ on paper. [Your drawing as a specification](../guide/your-drawing-is-a-specifica
 
 ## Still stuck?
 
-Ask in the [team Discord](https://discord.gg/hrJnP5UsGz), and quote the **exact words on the
-screen**. `Please switch to the landscape mode and refresh to access the simulator` gets answered in
-one message; "the simulator won't load" takes ten.
+Ask in the [team Discord](https://discord.gg/hrJnP5UsGz), and paste the **exact words on the
+screen** rather than a summary of them.
+[Getting help](../guide/getting-started.md#getting-help) has the rest of what makes a question
+quick to answer.
 
 If a page says you'll see something and you see something else, that's a bug in the course rather
 than a mistake of yours, and we'd like you to tell us. Sites redesign their menus and rename their

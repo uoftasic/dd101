@@ -147,8 +147,8 @@ throws it away. The signal arriving at the far end has been redrawn at every gat
 through, rather than being a worn-down copy of the one that left.
 
 The other two measurements in the run show this. Across the whole 1.8 V sweep the inverter's
-output never goes higher than 1.80000 V or lower than 2.69966e-09 V, which is 2.7 nanovolts. The
-gate doesn't produce something that is roughly 0; it produces 0.
+output never goes higher than 1.80000 V or lower than 2.69966e-09 V, which is 2.7 nanovolts, so
+the 0 it drives out is as close to exactly 0 V as anyone could ask for.
 
 That's also the answer to "why two?" Two is the smallest number of values that still leaves a gap
 between them, and the gap is what you're paying for. Ten voltage levels on a 1.8 V supply would

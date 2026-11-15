@@ -45,14 +45,15 @@ refuses to run when the window is taller than it is wide, so you need a laptop, 
 sideways.
 
 **[Falstad CircuitJS](https://www.falstad.com/circuit/circuitjs.html)** is an analog circuit
-simulator. Its built-in examples include a NAND gate with the lid off: four transistors, with
-animated charge moving through the wires. You open it in Lab 01.
+simulator. Its built-in examples include a NAND gate with the lid off: four transistors, with the
+voltage on every wire shown in colour and any current shown as dots moving along the wires. You
+open it in Lab 01.
 
 **Paper** means a notebook, a pencil and your phone's camera. DD101's deliverable is on paper
 rather than in a file: a hand-drawn full-adder diagram and a filled-in eight-row truth table,
-which you carry into DD102 and type out by hand. Every drawing lab starts with you writing a table
-down before you touch the simulator, because a table you didn't write down first isn't a
-prediction; you just end up agreeing with whatever the simulator showed you, after the fact.
+which you carry into DD102 and type out by hand. The labs also ask you to write down what you
+expect before you click, because a prediction you didn't write down first isn't a prediction; you
+just end up agreeing with whatever the simulator showed you, after the fact.
 
 ## Where your work is stored
 
@@ -76,8 +77,9 @@ for two reasons, either of which would be enough on its own:
    [#5328](https://github.com/CircuitVerse/CircuitVerse/issues/5328), filed 2025-01-17 and still
    open, is a hierarchy bug: a sub-circuit can come out un-instantiated, with expressions like
    `B ^ B` where `A ^ B` belongs. The bug triggers when you edit a sub-circuit's layout after
-   wiring it into a parent, which is exactly what you do going from Lab 03 to Lab 04. You'd get a
-   wrong netlist with no warning, and you'd probably blame yourself for it.
+   wiring it into a parent, and that's the position you're in from Lab 04 on, once your Lab 03
+   half adder is wired into the full adder. You'd get a wrong netlist with no warning, and you'd
+   probably blame yourself for it.
 2. Transcribing the diagram is what DD102 is for. That course is built around typing your own
    diagram out, port by port, so a button that does it for you skips the lesson.
 
@@ -89,15 +91,12 @@ official but is wrong for your case, and there's no warning label on it.
 There are no exams, no grades and nobody marking anything. Instead, two things check your work:
 
 - nandgame's own verifier, which runs test vectors against the diagram you drew and won't unlock
-  the next level until every one passes. That is a testbench, although you won't hear it called
-  one until DD104.
-- Your truth table. In the CircuitVerse labs you write the table first, then toggle every
-  input combination and check the circuit against your own rows. When row 6 disagrees, the bug is
-  in one of two places, your circuit or your row, and working out which is the skill you're
-  learning.
-
-The CircuitVerse labs also give you a checker page that compares your rows with the right
-answers.
+  the next level until every one passes. That is a testbench, and in Lab 03 you'll attach one of
+  your own to a CircuitVerse circuit.
+- Your truth table. In the CircuitVerse labs you toggle every input combination, write down what
+  the circuit does in each row, and then type your rows into a checker page that compares them
+  with the right answers. When row 6 disagrees, the bug is in one of two places, your circuit or
+  your row, and working out which is the skill you're learning.
 
 ## Getting help
 
@@ -106,7 +105,7 @@ The course is self-paced, but you aren't on your own: ask in the
 server for every course in the track, so DD102, DD103 and DD104 questions go there too, and it's
 worth joining now even if today goes perfectly.
 
-Four things will get you an answer faster:
+Four things are worth knowing before you ask:
 
 - No question is too basic. You're days into a field that took the rest of us years, and most of
   what looks like your own mistake is really a tool being unhelpful. Nobody on that server got
@@ -119,8 +118,8 @@ Four things will get you an answer faster:
   or lab number. We can answer "nandgame says my adder is 12 nand gates but the page said 9", but
   we can't answer "It doesn't work".
 - When a tool prints several messages, read the first one, because everything below it is usually
-  fallout from it. Read from the top and quote from the top. In DD102 and DD103 one mistake can
-  produce a screen and a half of red, so the habit matters even more later on.
+  fallout from it, and quote from the top as well. In DD102 and DD103 one mistake can produce a
+  screen and a half of red, so the habit matters even more later on.
 
 Most important of all: **if a page here says you'll see something and you see something else,
 that is a bug in the course, not in you**, and we'd like you to report it. Every number and every

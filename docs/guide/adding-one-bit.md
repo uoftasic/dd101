@@ -16,8 +16,8 @@ leading zero, and you don't usually notice it.
 
 The circuit therefore needs two outputs. Call the right-hand bit **`sum`**, and the left-hand bit
 **`carry`**, because it's the digit you carry into the next column, the same way you do on paper.
-These are the names you'll put on the pins in Lab 03, the names Lab 03's checker looks for, and the
-names DD102's SystemVerilog uses.
+These are the names you'll put on the pins in Lab 03, the names Lab 03's CircuitVerse test looks
+for, and the names DD102's SystemVerilog uses.
 
 > Textbooks usually shorten them to `s` and `c`, and nandgame called them `h` and `l`, but they're
 > the same two wires every time. This course spells the names out so that the label you type into a
@@ -63,7 +63,8 @@ it's also what a synthesis tool does in DD103.
 ## Building and testing it
 
 In [Lab 03](../labs/lab-03-half-adder-overview.md) you build this half adder in CircuitVerse from the
-Xor and And you made in Lab 02, label its pins `a`, `b`, `carry` and `sum`, and check its four rows.
+Xor you made in Lab 02 and an And gate, label its pins `a`, `b`, `carry` and `sum`, and check its
+four rows.
 
 The labels matter more than you might expect. CircuitVerse's testbench finds your inputs and
 outputs by their labels and by nothing else, so it can't see an output that has no label. In
@@ -84,8 +85,8 @@ only ever handle the first column of a sum, and that's why it's called a *half* 
 ## Common mistakes
 
 *"Addition is one operation, so it has one answer."* Its answer has two bits, and the second bit
-is the reason the next page exists. If you see something that adds and has only one output, look
-harder, because the carry will be somewhere.
+is the reason [Where the carry goes](../guide/where-the-carry-goes.md) exists. If you see
+something that adds and has only one output, look harder, because the carry will be somewhere.
 
 *"I'll label things later."* Later means after you've wired everything, and by then the
 testbench can't see your circuit, and its error message points at a component you're sure you

@@ -32,7 +32,7 @@ needs three.
 
 ## The eight-row table
 
-The three inputs are `a`, `b`, and the carry arriving from the right, which everyone calls `cin`.
+The three inputs are `a`, `b`, and the carry arriving from the right, which is usually called `cin`.
 With three inputs the table has $2^3 = 8$ rows. There are two outputs, as before: the sum bit
 `sum`, and the carry going out to the left, `cout`.
 

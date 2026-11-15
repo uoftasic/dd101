@@ -136,8 +136,8 @@ the result isn't 16 but **0**, because $16 - 16 = 0$. Every counter in every chi
 usually it's the behaviour you want.
 
 > Before you trust any sum, **ask how many wires the answer has**. What matters is how wide the
-> *result* is, not how big the inputs are. In DD102 you build a 4-bit adder whose four-bit answer
-> needs a **fifth wire**, and that wire, the **carry out**, is the fix for this problem.
+> *result* is, not how big the inputs are. In DD102 you build a 4-bit adder whose answer can need
+> a **fifth wire**, and that wire, the **carry out**, is the fix for this problem.
 
 ## Hex
 

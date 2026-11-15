@@ -164,8 +164,9 @@ produce an inversion. That's why NAND is the building block, rather than somethi
 friendlier-looking.
 
 The function in the table above is 1 when at least two of its three inputs are 1, and it's called
-the **majority** function. It is also exactly the carry-out of a one-bit adder, so you'll meet it
-again in DD102, and then with a price tag in DD103.
+the **majority** function. It is also exactly the carry-out of a one-bit full adder, so you'll meet
+it again in [Where the carry goes](../guide/where-the-carry-goes.md) and in the full adder you
+build in Lab 04, and after that in DD102, and in DD103 when you synthesize it yourself.
 
 ### What about memory?
 
@@ -193,7 +194,7 @@ nothing except the runtime.
 
 **Yosys** is the open-source synthesizer this track runs on, and you'll use it yourself in DD103.
 It takes a description of what you want and produces a netlist of gates, and it has an option that
-says *you may use NAND, and nothing else*.
+says, in effect, *the only two-input gate you may use is NAND*.
 
 We ran this on the team workbench so that you don't have to, since DD101 needs no Docker and no
 install. Here is the design file:
@@ -252,7 +253,7 @@ same law you did.
 
 The same script on the other three designs:
 
-| you asked for | Yosys, NAND-only | NANDs once the inverters are counted | you built by hand |
+| you asked for | Yosys, NAND-only | NANDs once the inverters are counted | you built on this page |
 |---|---|---|---|
 | `a & b` | 1 `$_NAND_` + 1 `$_NOT_` | **2** | **2** |
 | `a \| b` | 1 `$_NAND_` + 2 `$_NOT_` | **3** | **3** |
@@ -267,8 +268,8 @@ so you and an industrial synthesis tool arrived at the same circuits independent
 Falstad's XOR uses four NAND gates, and Yosys used five. Before reading on, decide which one is
 wasting a gate, and why a tool would ever return the worse answer.
 
-The answer is in a price list. Yosys hands its mapper a small catalogue of what it may use, with a
-cost against each entry. Here is the one `abc -g NAND` generated for that run, verbatim:
+The answer comes from a price list: Yosys hands its mapper a small catalogue of what it may use,
+with a cost against each entry. Here is the one `abc -g NAND` generated for that run, verbatim:
 
 ```
 GATE ZERO    1 Y=CONST0;

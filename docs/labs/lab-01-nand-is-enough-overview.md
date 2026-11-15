@@ -24,8 +24,8 @@ This is the same sheet as
 [`worksheet-nand-budget.md`](https://github.com/uoftasic/dd101/blob/main/labs/lab-01-nand-is-enough/worksheet-nand-budget.md)
 in the lab package, so you can print it from here.
 
-Fill in a row as you finish each level, before you click `Next level`. The numbers are on screen
-for about two seconds and then they're gone.
+Fill in a row as you finish each level, before you click `Next level`, because nandgame shows the
+numbers for only about two seconds.
 
 Name: ______________________  Started: ____________  Finished: ____________
 
@@ -71,7 +71,7 @@ Levels finished:                    ____ of 14
 Levels with the best verdict:       ____ of 14
 ```
 
-Counts, not scores. There is no mark to reach.
+These are counts for your own record. They are not marked, and there is no score to reach.
 
 #### Full adder prediction
 
@@ -322,9 +322,10 @@ If you get stuck on a level:
    | `(But it is possible to solve using fewer components.)` | A design with fewer components exists. |
    | `This is the simplest possible solution!` | You used the fewest components, on a level where nandgame doesn't count NAND gates (Nand, Increment, Subtraction, Less than Zero). |
 
-   A verdict in brackets doesn't mean you failed: the level still gets its ✓ and the next one
-   still unlocks. It only tells you that a cheaper design exists, so don't move on from a
-   bracketed verdict unless you've decided, on purpose, that you don't care.
+   A level with a verdict in brackets still gets its ✓, and the next one still unlocks, as
+   [Getting started](../guide/getting-started.md) said. The brackets only tell you that a cheaper
+   design exists, so don't move on from one unless you've decided, on purpose, that you don't
+   care.
 
 4. Write both counts on your budget sheet before you click `Next level`. The numbers stay on
    screen for only about two seconds, and after that your sheet is the only record of them
@@ -336,9 +337,9 @@ If you get stuck on a level:
    <details>
    <summary>Answer</summary>
 
-   A NAND inverts, so if you tie its two inputs together, NAND(a, a) = NOT a:
-   "not both of them are 1" and "it is not 1" say the same thing when there is only one of them. Because an AND never
-   inverts, no arrangement of AND gates can ever produce an inversion.
+   A NAND inverts, so if you tie its two inputs together you get NAND(a, a) = NOT a: with one
+   signal on both inputs, "not both inputs are 1" just means "the input is not 1". An AND never
+   inverts, so no arrangement of AND gates can ever produce an inversion.
    [Building every gate from NAND](../guide/one-gate-is-enough.md) has both tables.
 
    </details>
@@ -371,8 +372,8 @@ What should a full adder built from your own blocks cost, and can you make it ch
 A full adder adds three bits: `a`, `b`, and a carry `c` coming in. The standard way to build one
 is two half adders and an Or. nandgame puts your own `add` (half adder) block in the Full Adder
 toolbox so that you can do exactly that, with three blocks. If you can't see how to wire them,
-[Where the carry goes](../guide/where-the-carry-goes.md#two-half-adders-and-an-or-gate) draws it;
-you'll read that page properly before Lab 04.
+[Where the carry goes](../guide/where-the-carry-goes.md#two-half-adders-and-an-or-gate) lists
+the connections; you'll read that page properly before Lab 04.
 
 1. Before you build it, fill in the "Full adder prediction" box on your sheet. You solved Half
    Adder at 5 NAND gates and Or at 3 (use your own counts if yours were higher), so write down the

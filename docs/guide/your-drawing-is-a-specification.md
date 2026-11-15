@@ -119,7 +119,7 @@ hands you, so your own eight rows are what prove your SystemVerilog correct. If 
 is right, your first simulation will tell you within seconds whether the SystemVerilog is right
 too.
 
-Nothing digital crosses from DD101 into DD102. The handoff is the two things you made in
+Nothing from CircuitVerse crosses from DD101 into DD102. The handoff is the two things you made in
 [Lab 04, Part 7](../labs/lab-04-full-adder-overview.md#part-7-put-it-on-paper):
 
 1. A photograph or scan of the hand-drawn diagram, with the pins `a`, `b`, `cin`, `sum` and

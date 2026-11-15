@@ -68,10 +68,11 @@ several videos, at the same pace and in the same visual style.
 **<https://www.falstad.com/circuit/circuitjs.html>**
 
 You opened several of its examples in Labs 01 and 02, starting with
-[the CMOS NAND](../guide/a-gate-is-four-transistors.md), which shows four transistors with animated
-charge. The **Circuits** menu has hundreds more, and its **Logic Families** and **CMOS** sections
-pick up where that page left off, with NOR, XOR, transmission gates and flip-flops, all at the
-transistor level and all clickable.
+[the CMOS NAND](../guide/a-gate-is-four-transistors.md), which shows four transistors with their
+voltages and currents animated. The **Circuits** menu has hundreds more, and its
+**Logic Families** and **CMOS** sections pick up where that page left off: besides the NAND and
+NOR you've seen, they have XOR, transmission gates and flip-flops, all at the transistor level and
+all clickable.
 
 CircuitJS is also a way into the **analog track** (AD101 onward), where the wire stops being a 0 or a 1 and
 goes back to being a voltage, which [Why only two values?](../guide/why-two-values.md) said it always

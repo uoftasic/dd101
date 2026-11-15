@@ -102,8 +102,8 @@ result against what it should have been, XOR answers "are these different?" on a
 
 ## Building each gate from NAND
 
-[Lab 02](../labs/lab-02-gates-from-one-gate-overview.md) has you wire all of these, and nandgame's
-first group of levels covers the same ground.
+[Lab 02](../labs/lab-02-gates-from-one-gate-overview.md) has you wire five of these (NAND, NOT,
+AND, OR and XOR), and nandgame's first group of levels covers the same five.
 
 Read the block below as a wiring list. Each line is one NAND gate; `NAND(x, y)` means a NAND whose
 two inputs are `x` and `y`. Wiring the same signal into both inputs is legal, and it's how you make an inverter.
@@ -255,8 +255,8 @@ We ran two independent checks before writing this page.
 
 First, we simulated each wiring list on all four input combinations and compared the result with the
 gate it claims to be. Second, we worked out the gate counts again from scratch by exhaustive search:
-there are only 16 possible functions of two bits, so a program tried every NAND circuit up to six
-gates deep to find the cheapest way to reach each one.
+there are only 16 possible functions of two bits, so a program tried every NAND circuit of up to
+six gates to find the cheapest way to reach each one.
 
 The checker ships with the course, at
 [`scripts/check-gate-card.py`](https://github.com/uoftasic/dd101/blob/main/scripts/check-gate-card.py).

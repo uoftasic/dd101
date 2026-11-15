@@ -60,8 +60,8 @@ Parts I used:  ____ half adders,  ____ Or Gate(s)
 
 #### My truth table
 
-Read every row off your own circuit, by toggling. Eight rows, in this order. Don't fill this in
-from arithmetic; a table you worked out in your head can't test anything.
+Read all eight rows off your own circuit by toggling its inputs, in the order below. Don't fill
+the table in from arithmetic, because a table you worked out in your head can't test your circuit.
 
 | a | b | cin | cout | sum | `cout sum` as binary | = | a + b + cin |
 |---|---|-----|------|-----|----------------------|---|-------------|
@@ -123,7 +123,8 @@ Bring this sheet. DD102 starts with you putting it next to an empty file called 
 and typing your drawing into it, line by line. Your eight rows then become the expected values in
 a testbench, and your own table is what proves your own SystemVerilog correct.
 
-There is no export button in this course, on purpose: the transcription is the lesson.
+We gave this course no export button on purpose, because doing that transcription yourself is the
+lesson.
 
 </details>
 
@@ -215,8 +216,9 @@ highlighting. It has three blocks, which is the same shape nandgame scored at 3 
 Does your circuit give the right two-bit answer on every input it can ever be given?
 
 Eight rows are the entire behaviour of this circuit, because every input it can ever be given is
-a row of your table. This is the last design you'll meet that is small enough for that to be
-true. From here on there are too many input combinations to try every one, so you can no
+a row of your table. This is the last design in the track small enough to check that way, by
+hand. DD102's 4-bit adder has 512 input combinations, which a simulator checks for you, and
+bigger designs soon have too many combinations to try every one, at which point you can no
 longer answer yes to "have I tested everything?".
 
 1. Toggle through `000`, `001`, `010`, `011`, `100`, `101`, `110`, `111` (that's `a b cin`) in

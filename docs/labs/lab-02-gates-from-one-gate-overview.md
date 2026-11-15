@@ -98,14 +98,14 @@ Tables finished in check.html:   ____ of 5
 Gate counts matching Lab 01:     ____ of 4
 ```
 
-Counts, not scores.
+These are counts, not scores.
 
 #### Saved
 
 - ☐ **Project → Save Offline** (this browser's storage)
 - ☐ **Project → Export as file** → a `.cv` on my own disk
 
-The second one is the copy that survives clearing browser data.
+Only the exported file survives clearing your browser data.
 
 #### Four questions
 
