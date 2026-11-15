@@ -185,8 +185,8 @@ of which would be enough on its own.
 **1. It is known to be wrong on the circuits this course builds.** CircuitVerse issue
 [#5328](https://github.com/CircuitVerse/CircuitVerse/issues/5328), *"Verilog Embed and Export
 Errors: Incorrect Logic and Contention Issues"*, was filed on **2025-01-17**, is **still open**, and
-is labelled *pending product review*. It mis-exports hierarchical subcircuits, and the reporter's own
-example is a half adder whose export contains:
+is labelled *pending product review*. The reporter's half adder was written in Verilog inside
+CircuitVerse, had its layout edited and was then used as a subcircuit, and its export contains:
 
 ```verilog
 assign xor_0_out = B ^ B;
@@ -195,7 +195,16 @@ assign xor_0_out = B ^ B;
 `B ^ B` is `0` for every input. There's no crash and no error message; you get a file that looks
 like Verilog and compiles like Verilog, but computes the wrong thing.
 
-The bug is triggered by **editing a subcircuit's layout after wiring it into a parent**, and
+Your half adder is drawn rather than written in Verilog, so we checked a drawn one too, on the live
+simulator in November 2026. A full adder made of two drawn half-adder subcircuits and an Or Gate
+exports correctly, and Icarus Verilog gets all eight rows right, as long as nobody touches the half
+adder's layout. Then we moved the half adder's `carry` pin in its layout editor after the full
+adder had been wired. The two carry wires came undone, which is the loss Lab 04, Part 1 warns
+about, and once we redrew them the full adder gave all eight rows correctly in CircuitVerse. The
+exported Verilog still compiled, but it had swapped the half adder's `sum` and `carry`, and four
+of its eight rows were wrong.
+
+So the bug is triggered by **editing a subcircuit's layout after wiring it into a parent**, and
 that's the position you're in once your [Lab 03](../labs/lab-03-half-adder-overview.md) half adder
 is wired into [Lab 04](../labs/lab-04-full-adder-overview.md)'s full adder. Lab 04, Part 1 has you
 fix the half adder's pins before that point, because the same edit can also disconnect wires.

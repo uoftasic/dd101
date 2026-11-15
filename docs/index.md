@@ -101,7 +101,8 @@ still have it in a month.
 > don't use it. It's known to export subcircuit designs such as your full adder wrongly,
 > without any error message, and in any case typing the design out yourself is DD102's first
 > lesson.
-> [Getting started](guide/getting-started.md#circuitverses-export-verilog-button) has the details.
+> [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#export-verilog) has the
+> details.
 
 ## Where this goes
 

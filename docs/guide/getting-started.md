@@ -71,20 +71,14 @@ every CircuitVerse session.
 
 CircuitVerse has Tools → Export Verilog. It looks like exactly what you want, since you could draw
 the circuit here, export the code and hand it to DD102. Don't use it, and don't plan around it,
-for two reasons, either of which would be enough on its own:
-
-1. It is known to be wrong on the circuits this course builds. CircuitVerse issue
-   [#5328](https://github.com/CircuitVerse/CircuitVerse/issues/5328), filed 2025-01-17 and still
-   open, is a hierarchy bug: a sub-circuit can come out un-instantiated, with expressions like
-   `B ^ B` where `A ^ B` belongs. The bug triggers when you edit a sub-circuit's layout after
-   wiring it into a parent, and that's the position you're in from Lab 04 on, once your Lab 03
-   half adder is wired into the full adder. You'd get a wrong netlist with no warning, and you'd
-   probably blame yourself for it.
-2. Transcribing the diagram is what DD102 is for. That course is built around typing your own
-   diagram out, port by port, so a button that does it for you skips the lesson.
-
-You'll meet the same situation again in DD102 and DD103, where a tool sits right there and looks
-official but is wrong for your case, and there's no warning label on it.
+for two reasons, either of which would be enough on its own. The first is that it's known to
+export a design built from subcircuits wrongly if a subcircuit's layout is edited after it has
+been wired in, and from Lab 04 on your design is built from subcircuits. It gives no warning when
+it does, so you'd probably blame yourself for the wrong netlist. The second is that transcribing
+the diagram is what DD102 is for: that course is built around typing your own diagram out, port
+by port, so a button that does it for you skips the lesson.
+[CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#export-verilog) has
+the bug report and what we saw when we reproduced it.
 
 ## Checking your work
 
