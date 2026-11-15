@@ -8,7 +8,8 @@ Utilities for **DD101 — Intro to Digital Logic** under the UofT ASIC org (`uof
 |--------|---------|
 | `hello.py` | Smoke-check that Python runs in this clone |
 | `init-template.py` | Fill `dd101` / title / description after using the template |
-| `build-truth-table-checkers.py` | Writes the offline `check.html` checker into each lab package (`labs/*/check.html`). Re-run it after editing and commit the output. It does not write `docs/check/`; copy each file there too, because that is the copy the site serves. |
+| `build-truth-table-checkers.py` | Writes the offline `check.html` checker into each lab package (`labs/*/check.html`). Re-run it after editing and commit the output. It does not write `docs/check/`, which holds the copies the site serves, so copy each file there too. The existing copies are listed under `project: resources` in `docs/_quarto.yml`; add a new one there as well. |
+| `check_site.py` | After `quarto render docs`, check that every local link, image and `#anchor` in `docs/_site` resolves: `python3 scripts/check_site.py docs/_site`. `.github/workflows/site.yml` runs it on every build. |
 | `check-gate-card.py` | Checks the wiring lists and gate counts on `docs/reference/the-gates.md`: simulates all seven NAND constructions on all four rows, and finds the minimum NAND count for each gate by exhaustive search. Standard library only. `--break` mis-wires the XOR on purpose so students can read a FAIL. |
 
 ## Usage

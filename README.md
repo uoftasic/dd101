@@ -2,7 +2,7 @@
 
 Logic from first principles: yes/no, gates, and how they compose into anything.
 
-The first course in the UofT ASIC Team digital track (`uoftasic`). Published docs live under `./docs`; lab packages, scripts, notebooks and data stay in the repo root. GitHub Pages needs no build step: Markdown, MathJax and images work as they are.
+DD101 is the first course in the UofT ASIC Team's digital track (`uoftasic`). The site students read is built from `docs/` with Quarto and published on GitHub Pages, and the lab packages, scripts, notebooks and data are in the repo root.
 
 Org: [github.com/uoftasic](https://github.com/uoftasic)
 
@@ -16,9 +16,10 @@ DD101 runs entirely in the browser, in nandgame, CircuitVerse and Falstad Circui
 this repo needs to be installed to take the course. `labs/` holds the printable worksheets and
 the offline truth-table checkers; the site serves copies of the checkers from `docs/check/`.
 
-The course home page, `docs/README.md`, has a numbered Course path that alternates guide pages
-(`docs/guide/`, reading only) with labs (`docs/labs/`, where all the hands-on steps are).
-`docs/_sidebar.md` lists the pages in the same order.
+The course home page, `docs/index.md`, has a numbered Course path that alternates guide pages
+(`docs/guide/`, reading only) with labs (`docs/labs/`, where all the hands-on steps are). The
+sidebar in `docs/_quarto.yml` and the course PDF's chapters in `docs/_quarto-pdf.yml` list the
+pages in the same order.
 
 ## Quick start
 
@@ -26,9 +27,9 @@ The course home page, `docs/README.md`, has a numbered Course path that alternat
 git clone https://github.com/uoftasic/dd101.git
 cd dd101
 
-# Docs (requires Node.js)
-npx docsify-cli serve docs
-# → http://localhost:3000
+# Docs (requires Quarto 1.11: https://quarto.org/docs/get-started/)
+quarto preview docs                            # → http://localhost:4200
+quarto render docs --profile pdf --to typst    # whole course as one PDF in docs/_book/
 
 # Regenerate the offline truth-table checkers shipped in labs/
 python3 scripts/build-truth-table-checkers.py
@@ -40,7 +41,7 @@ Tool-heavy courses that need IIC-OSIC-TOOLS / SKY130 should document the team wo
 
 | Path | On Pages? | Purpose |
 |------|-----------|---------|
-| `docs/` | **Yes** | Human-facing Docsify site |
+| `docs/` | **Yes** | Human-facing Quarto site (`docs/_quarto.yml`) |
 | `docs/guide/` | Yes | Guide pages: concepts and worked examples, no hands-on steps |
 | `docs/labs/` | Yes | Lab *writeups*: the numbered steps and checks |
 | `docs/check/` | Yes | Published copies of the lab checkers (`check.html`) |
@@ -53,11 +54,9 @@ Tool-heavy courses that need IIC-OSIC-TOOLS / SKY130 should document the team wo
 
 | Setting | Value |
 |---------|--------|
-| Source | Deploy from a branch |
-| Branch | `main` |
-| Folder | `/docs` |
+| Source | GitHub Actions |
 
-No Actions deploy step is required for the baseline Docsify site.
+On every push to `main` that changes `docs/`, `.github/workflows/site.yml` renders the site with Quarto, checks its links and anchors with `scripts/check_site.py`, and deploys `docs/_site`. The deployed site includes a PDF of every page and the whole course as one PDF (`dd101-course.pdf`, linked from the navbar). Pull requests get the same build and check, without the deploy.
 
 ## Contributing
 
