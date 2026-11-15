@@ -48,7 +48,7 @@ Lab IDs: `lab-NN-short-name` (e.g. `lab-02-counter-sv`).
 
 1. Add kebab-case Markdown under `docs/guide/` (e.g. `yosys-synth.md`). Keep it reading only: concepts, figures, worked examples. If it needs the student to run or build something, put that step in a lab and leave a one-line pointer in the guide. Pencil-and-paper check questions go in a short labelled block at the end.
 2. Add it to a Read row of the Course path table in `docs/index.md`, and add it to the sidebar in `docs/_quarto.yml` and the chapters in `docs/_quarto-pdf.yml` in the same position.
-3. Images under `docs/assets/img/` with paths relative to `docs/`.
+3. Images under `docs/assets/img/`, linked with paths relative to the page you are writing in (`../assets/img/x.png` from a guide or lab page).
 4. Link between pages with paths relative to the page you are writing in (`../guide/x.md` from a lab), because that is how Quarto resolves them; use GitHub URLs for `labs/` and `scripts/`.
 
 ## Pedagogy checklist (use when authoring)
