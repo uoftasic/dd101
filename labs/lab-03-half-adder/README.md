@@ -2,8 +2,8 @@
 
 Writeup: [`docs/labs/lab-03-half-adder-overview.md`](../../docs/labs/lab-03-half-adder-overview.md)
 
-This lab runs in the browser, in [CircuitVerse](https://circuitverse.org/simulator). Nothing here
-installs.
+This lab runs in the browser, in [CircuitVerse](https://circuitverse.org/simulator), so there is
+nothing to install.
 
 ## How to run it
 
@@ -13,7 +13,7 @@ installs.
    copy, <https://uoftasic.com/dd101/check/half-adder.html>, or double-click
    [`check.html`](check.html) here.
 
-There are no make targets. When both tables pass, the checker shows `Tables finished: 2 of 2.`
+When both tables pass, the checker shows `Tables finished: 2 of 2.` There are no make targets.
 
 ## Files
 
@@ -28,5 +28,6 @@ There are no make targets. When both tables pass, the checker shows `Tables fini
 python3 scripts/build-truth-table-checkers.py
 ```
 
-Run it from the repo root, then copy the result to `docs/check/half-adder.html`, which is the copy
-the site serves.
+Run it from the repo root. It writes only the `check.html` in each lab package, so copy this one to
+`docs/check/half-adder.html` as well: that is the copy the site serves, and `docs/_quarto.yml`
+lists it under `resources` so Quarto publishes it.

@@ -1,6 +1,6 @@
 # DD101 Lab 03: half adder worksheet
 
-Fill this in from your own circuit, by toggling. Then type the tables into
+Fill this in from your own circuit by toggling its inputs, then type the tables into
 [`check.html`](check.html). The lab writeup is
 [`docs/labs/lab-03-half-adder-overview.md`](../../docs/labs/lab-03-half-adder-overview.md).
 
