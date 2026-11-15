@@ -4,18 +4,19 @@ You'll rebuild Not, And, Or and Xor out of Nand Gates in CircuitVerse, check eac
 with the course checker, and save a copy of your work that survives a cleared browser. Then you'll
 open three NAND-only circuits in Falstad and compare them with yours.
 
-You already know the answers from [Lab 01](../labs/lab-01-nand-is-enough-overview.md). This lab is
-about the tool. nandgame has no export and no print button, and DD102 starts from a drawing of
-yours, so from here on you build in a tool where you place the parts, name the wires, and keep the
-result.
+You already know the answers from [Lab 01](../labs/lab-01-nand-is-enough-overview.md), so this lab
+is really about the tool. nandgame has no export and no print button, and DD102 starts from a
+drawing of yours, so from here on you build in a tool where you place the parts yourself, name the
+wires and keep the result.
 
 Lab package (offline checker and worksheet):
 [`labs/lab-02-gates-from-one-gate/`](https://github.com/uoftasic/dd101/tree/main/labs/lab-02-gates-from-one-gate)
 
 ## Before you start
 
-- Finish [Lab 01](../labs/lab-01-nand-is-enough-overview.md): all fourteen levels ✓ and a filled
-  budget sheet. Keep the sheet next to you.
+- Finish [Lab 01](../labs/lab-01-nand-is-enough-overview.md), with all fourteen levels ✓ and your
+  budget sheet filled in. Keep the sheet next to you, because you'll compare your gate counts with
+  it.
 - Read [Building every gate from NAND](../guide/one-gate-is-enough.md).
 - Use a laptop, or a tablet held sideways. You don't need an account: CircuitVerse has a
   *Sign In* button in the top right, and drawing, simulating, exporting an image and saving to
@@ -149,12 +150,13 @@ Does CircuitVerse open on your screen, and where does it put a file you save?
    Please switch to the landscape mode and refresh to access the simulator
    ```
 
-   CircuitVerse refuses to run in portrait. It hasn't crashed, and there is nothing to fix in the
-   browser. Turn the tablet sideways and reload, or use a laptop.
+   CircuitVerse won't run in portrait orientation. It hasn't crashed and there's nothing to fix in
+   the browser, so turn the tablet sideways and reload, or use a laptop.
 
 3. Choose **Project → Export as file**. A dialog asks for a **File Name** (it defaults to
-   `<name>.cv`); press **Save**. Look in your Downloads folder for the `.cv` file. It's empty for
-   now; the point is to see where it lands.
+   `<name>.cv`); press **Save**. Look in your Downloads folder for the `.cv` file. The circuit is
+   still empty, and so is the file; you're exporting it now only to find out where your browser
+   puts it.
 
 You should see the canvas with the four menus, and a `.cv` file in your Downloads folder.
 
@@ -168,19 +170,19 @@ you can trust it later.
 Two messages you may see from here on:
 
 - When you leave the page with unsaved work, the browser asks for confirmation with a message
-  beginning `You have unsaved changes on this page.` That's expected, and Part 7 is how you stop
-  losing work.
+  beginning `You have unsaved changes on this page.` That's expected, and Part 7 shows you how to
+  save so that you stop losing work.
 - `Contention Error: One or more bus contentions in the circuit (check highlighted nodes)`. In
   this lab it almost always means you dropped a second element on top of a wire, or wired two gate
-  outputs into one node. The nodes are highlighted; delete one of the two drivers. On your
-  worksheet, answer question 3: in terms of drivers and readers, what did you do wrong when you
-  see `Contention Error`?
+  outputs into one node. CircuitVerse highlights the nodes involved, so find them and delete one of
+  the two drivers. On your worksheet, answer question 3: in terms of drivers and readers, what did
+  you do wrong when you see `Contention Error`?
 
   <details>
   <summary>Answer</summary>
 
-  Two outputs are driving the same wire. A wire may be *read* by any number of inputs, but it may
-  be *driven* by exactly one output.
+  Two outputs are driving the same wire. Any number of inputs may *read* a wire, but only one
+  output may *drive* it.
 
   </details>
 
@@ -192,7 +194,7 @@ Two messages you may see from here on:
 3. Click the first Input, and in the **Properties** panel on the right set **Label:** to `a`.
    Label the second Input `b` and the Output `out`. (`Ctrl + L` jumps straight to the label box.)
 4. Toggle an Input by clicking on it. Its tooltip says *"Input ToolTip: Toggle the individual
-   bits by clicking on them."* There is no run button; the circuit is always live.
+   bits by clicking on them."* There is no run button, because the circuit is always live.
 5. Write the four rows on your worksheet.
 6. Open the checker,
    [`check.html`](https://uoftasic.com/dd101/check/gates-from-one-gate.html). It opens in a new
@@ -203,17 +205,18 @@ Two messages you may see from here on:
    PASS — all 4 rows match the reference. This table is finished.
    ```
 
-7. Press **Show me a FAIL** on the same table. It replaces your rows with the right table with one
-   output flipped on the last row, and checks it:
+7. Press **Show me a FAIL** on the same table. It replaces your rows with the correct table, flips
+   the output on the last row, and checks the result:
 
    ```
    FAIL — 1 row disagrees, 0 still blank.
      * row 4 (a=1 b=1): you wrote out=1; the reference says out=0.  Nand is 0 only when both inputs are 1.
    ```
 
-   The best time to practise reading a FAIL is when you caused it on purpose. The message tells
-   you which row, which output, what you wrote, what it should be, and why. Press **Clear**, enter
-   your four rows again and press **Check this table**.
+   The best time to practise reading a FAIL is when you caused it on purpose, because you already
+   know what's wrong. The message tells you which row and which output disagree, what you wrote,
+   what it should be, and why. Press **Clear**, enter your four rows again and press **Check this
+   table**.
 
 You should see the Output read `1` for three of the four input combinations and `0` only when `a`
 and `b` are both `1`, and a PASS for the first table.
@@ -225,9 +228,9 @@ How do you make a one-input gate out of a two-input one?
 1. Place one Input, one Nand Gate and one Output. Feed the same input into both of the Nand
    Gate's input pins.
 
-   The new skill is the branch. Drag a wire from the Input to the first pin, then start a second
-   drag from a point on that existing wire to the second pin. A wire in CircuitVerse can fan out
-   to as many inputs as you like.
+   The new skill here is branching a wire. Drag a wire from the Input to the first pin, then start
+   a second drag from a point on that existing wire to the second pin. A wire in CircuitVerse can
+   fan out to as many inputs as you like.
 
 2. Toggle the input, fill in the table, and check it.
 
@@ -236,9 +239,9 @@ How do you make a one-input gate out of a two-input one?
    <details>
    <summary>Answer</summary>
 
-   No, because the part was already there. An FPGA does the same with a lookup table, and a
-   standard-cell library does it with its inverter, which is why DD103 can give you the price of
-   an inverter in square micrometres.
+   No. The count is still one Nand Gate, and its second input pin came with it whether you used it
+   or not. An FPGA does the same with a lookup table, and a standard-cell library does it with its
+   inverter, which is why DD103 can give you the price of an inverter in square micrometres.
 
    </details>
 
@@ -273,15 +276,15 @@ Does Or cost the same as And?
 
    $$\underbrace{1}_{\texttt{nand}} + \underbrace{1}_{\overline{a}} + \underbrace{1}_{\overline{b}} = 3$$
 
-   Your Lab 01 sheet said And 2, Or 3, from a different tool. "AND and OR are mirror images" is
-   true in algebra and false in hardware: which one is cheap depends on which gate the technology
-   builds, and every real technology builds inverting gates, because they are smaller. When a
-   design needs an inversion, ask whether you can move it to an output instead of an input. In
-   DD103 you'll watch a synthesizer ask that question for you.
+   Your Lab 01 sheet gave the same counts, And 2 and Or 3, from a different tool.
+   "AND and OR are mirror images" is true in algebra but not in hardware, because which one is
+   cheap depends on which gate the technology builds, and every real technology builds inverting
+   gates because they're smaller. When a design needs an inversion, ask whether you can move it to
+   an output instead of an input. In DD103 you'll watch a synthesizer ask that question for you.
 
    </details>
 
-You should see the Or table from **3** Nand Gates, not 2.
+You should see the Or table from **3** Nand Gates, one more than And took.
 
 ## Part 6: Xor
 
@@ -300,15 +303,17 @@ You should see four Nand Gates and this table:
 | 1 | 0 | 1 |
 | 1 | 1 | 0 |
 
-If yours works but took 5 or 6 gates, it isn't wrong. It's the same situation as a nandgame
-verdict of *"(But it is possible to solve using fewer components.)"* Keep going; you'll reuse this
-Xor in [Lab 03](../labs/lab-03-half-adder-overview.md), and a tidy one is easier to reuse.
+If yours works but took 5 or 6 gates, it's still correct, in the same way that nandgame accepts a
+solution and adds *"(But it is possible to solve using fewer components.)"* Keep going, but it's
+worth tidying it up if you can, because you'll reuse this Xor in
+[Lab 03](../labs/lab-03-half-adder-overview.md) and a tidy one is easier to reuse.
 
 ## Part 7: Save your work
 
 Which way of saving survives a cleared browser?
 
-You need these circuits in the next lab. CircuitVerse has three ways to get work out of the page:
+You'll need these circuits in the next lab, so it matters which way you save them. CircuitVerse
+has three ways to get work out of the page:
 
 | Menu | What it does | Where it goes |
 |---|---|---|
@@ -326,24 +331,25 @@ You need these circuits in the next lab. CircuitVerse has three ways to get work
    <details>
    <summary>Answer</summary>
 
-   Save Offline lives in one browser's storage. Clearing site data deletes it, and there is no
-   cloud copy without an account. Export as file writes a real `.cv` file to your disk, and that
-   is the copy that survives.
+   Save Offline keeps the project in one browser's storage, so clearing site data deletes it, and
+   without an account there is no cloud copy to fall back on. Export as file writes a real `.cv`
+   file to your disk, and that's the copy that survives.
 
    </details>
 
-4. Don't use **Tools → Export Verilog**. It looks like a shortcut past DD102, and it is known to
-   produce wrong Verilog for the subcircuit designs you build in Labs 03 and 04, with no error
-   message. [CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#export-verilog)
+4. Don't use **Tools → Export Verilog**. It looks like a shortcut past DD102, but it's known to
+   produce wrong Verilog for the subcircuit designs you build in Labs 03 and 04, and it gives no
+   error message when it does. [CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#export-verilog)
    has the details. On your worksheet, answer question 4: why does this course tell you not to use
    a menu item that the tool ships?
 
    <details>
    <summary>Answer</summary>
 
-   Either of two reasons is enough. It is known to be wrong on the circuits this course builds,
-   silently, so you'd get a wrong netlist and probably blame yourself. And typing your own diagram
-   out is the lesson DD102 is built around, so a button that skips it skips the lesson.
+   There are two reasons, and either one is enough. The button is known to give wrong results on
+   the circuits this course builds, without any warning, so you'd get a wrong netlist and probably
+   blame yourself. And typing out your own diagram is the lesson DD102 is built around, so a button
+   that does it for you skips the lesson.
    [Getting started](../guide/getting-started.md#circuitverses-export-verilog-button) has both.
 
    </details>
@@ -355,37 +361,37 @@ You should see the toast message, and a named `.cv` file in your Downloads folde
 Do Falstad's NAND-only circuits use the same number of gates as yours?
 
 [Building every gate from NAND](../guide/one-gate-is-enough.md) refers to three circuits from
-Falstad's examples. They are built from Falstad's ideal gate symbols, not transistors. That's fine
-here, because this part is about logic, not voltages.
+Falstad's examples. They're built from Falstad's ideal gate symbols rather than from transistors,
+which is fine here because this part is about logic, not voltages.
 
 1. Open **Circuits ▸ Combinational Logic ▸ Exclusive OR** in
    [CircuitJS](https://www.falstad.com/circuit/circuitjs.html), or go straight there:
    <https://www.falstad.com/circuit/circuitjs.html?startCircuit=xor.txt>. Before you count the
-   gates, write down how many you expect. Then count them.
+   gates, write down how many you expect, then count them.
 
-   Both input boxes start at `H`, so the output starts at `L`: XOR of 1 and 1 is 0. That starting
-   state is correct, even though it can make you think you opened the wrong example. Toggle the
-   inputs through all four combinations and compare with your table from Part 6.
+   Both input boxes start at `H`, so the output starts at `L`, because XOR of 1 and 1 is 0. That's
+   the correct starting state, even though it can make you think you've opened the wrong example.
+   Toggle the inputs through all four combinations and compare with your table from Part 6.
 
 2. Open **Circuits ▸ Combinational Logic ▸ Majority Logic**
    (<https://www.falstad.com/circuit/circuitjs.html?startCircuit=majority.txt>). This is the
    majority function from the guide: 1 when at least two of its three inputs are 1. It opens with
    two of its three inputs already at `H`, so the output is `H` before you touch anything. Toggle
-   the inputs and check the output follows the majority rule.
+   the inputs and check that the output follows the majority rule.
 
 3. Open **Circuits ▸ Sequential Logic ▸ Flip-Flops ▸ SR Flip-Flop**
-   (<https://www.falstad.com/circuit/circuitjs.html?startCircuit=nandff.txt>). It is two NAND
-   gates, each one's output wired back into the other's input, labelled `set`, `reset` and `Q`.
-   The two buttons are momentary, so they spring back. Write down what you expect `Q` to do after
-   you let go of `set`, then press `set` and let go.
+   (<https://www.falstad.com/circuit/circuitjs.html?startCircuit=nandff.txt>). It's two NAND
+   gates, with each one's output wired back into the other's input, and its labels are `set`,
+   `reset` and `Q`. The two buttons are momentary, so they spring back when you let go. Write down
+   what you expect `Q` to do after you let go of `set`, then press `set` and let go.
 
 4. What does `Q` do after you let go, and what does that tell you about this circuit?
 
    <details>
    <summary>Answer</summary>
 
-   `Q` stays high after your finger has left `set`. The circuit remembers one bit, and it is two
-   NANDs and four wires. DD103 builds one properly and calls it a *latch*.
+   `Q` stays high after your finger has left `set`, so the circuit remembers one bit, and it does
+   that with two NANDs and four wires. DD103 builds one properly and calls it a *latch*.
 
    </details>
 
@@ -410,9 +416,9 @@ at the start of Part 2, and question 4 in Part 7 step 4.
 
 ### Submit
 
-Nothing to submit. Keep your `.cv` file: Lab 03 starts from it.
+Nothing to submit. Keep your `.cv` file, because Lab 03 starts from it.
 
-Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz). The
+If you're stuck, ask in the [team Discord](https://discord.gg/hrJnP5UsGz). The
 [CircuitVerse docs](https://docs.circuitverse.org/) cover the tool itself.
 
 Next on the [Course path](../index.md#course-path): read
