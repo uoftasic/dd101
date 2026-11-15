@@ -55,10 +55,13 @@ and both pictures satisfy the same four rows.
 
 CircuitVerse draws that shape because it reads your table one row at a time. Every row you marked
 `1` becomes one AND gate that fires on exactly that combination, and the OR gate at the end says
-"fire if any of them did". Then it simplifies the result. A row of AND gates feeding one OR
-gate is called a sum of products, and it's the standard way to turn any table into a circuit. It's
-the same procedure as the one in [Building every gate from NAND](../guide/one-gate-is-enough.md),
-and it's the reason any table can be built.
+"fire if any of them did". Then it simplifies the result: wherever two of those rows differ in
+only one input, it draws a single AND gate that ignores that input instead of two. The two XOR
+rows that give 1, `01` and `10`, differ in both inputs, so nothing merges, and you get one AND
+gate per row. A row of AND gates feeding one OR gate is called a sum of products, and it's the
+standard way to turn any table into a circuit. It's the same procedure as the one in
+[Building every gate from NAND](../guide/one-gate-is-enough.md), and it's the reason any table
+can be built.
 
 > A circuit is right when it matches the table on all $2^n$ rows, not when it looks like the one
 > you were shown.

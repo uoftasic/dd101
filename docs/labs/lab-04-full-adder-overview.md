@@ -299,11 +299,19 @@ What circuit does CircuitVerse build from your table, and does it agree with you
 4. Before you press **Generate Circuit**, write down two predictions: what the circuit will look
    like, and on how many of the eight rows it will disagree with yours.
 5. Press **Generate Circuit**, then toggle the generated circuit through all eight rows.
-   CircuitVerse draws a column of **Not** gates on the left, a bank of **And** gates in the middle
-   and one **Or** gate per output on the right, plus a stray constant element labelled `_C_`.
-   It has no half adders, no shared structure and no carry. Instead there is one And gate for each
-   input combination that produces a `1`, and those And gates are Or'd together. This is called
+   CircuitVerse draws your three inputs in a row along the top, plus a stray constant element
+   labelled `_C_`, with a **Not** gate under each of the four. Below them is a column of seven
+   **And** gates, and on the right one **Or** gate per output. It has no half adders, no shared
+   structure and no carry. Instead, each And gate fires on some of the input combinations that
+   produce a `1`, and the And gates for each output are Or'd together. This is called
    **sum of products**, and it's the most mechanical way to turn a table into gates.
+
+   The two outputs show the simplification that
+   [Truth tables](../guide/the-table-is-the-design.md#two-circuits-for-the-xor-table) describes.
+   No two of the four rows where `sum` is `1` differ in only one input, so `sum` gets four
+   three-input And gates, one per row. The four `cout` rows do pair up, so `cout` gets three
+   two-input And gates instead, for `a`·`b`, `a`·`cin` and `b`·`cin`: at least two of the three
+   inputs are 1, which is the majority function.
 6. In the rival circuit box on your worksheet, record how many rows disagreed and answer its
    one-sentence question: if two circuits that look nothing alike are both correct, what are they
    both correct about? Then answer question 3: your circuit and the generated one look nothing
