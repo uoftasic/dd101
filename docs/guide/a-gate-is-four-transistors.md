@@ -2,13 +2,13 @@
 
 What is inside the little D-shaped symbol for a NAND gate?
 
-[The last page](guide/why-two-values.md) said that something on the chip has to *enforce* the rule
+[The last page](../guide/why-two-values.md) said that something on the chip has to *enforce* the rule
 that anything under about 0.79 V is a 0. A symbol can't enforce anything; it only promises that a
 mechanism exists somewhere. This page is about the mechanism. By the end, "gate" should mean
 four switches wired in a particular pattern, not a shape.
 
 You'll open the circuit on this page yourself in
-[Lab 01, Part 1](labs/lab-01-nand-is-enough-overview.md#part-1-open-a-cmos-nand-gate), in Paul
+[Lab 01, Part 1](../labs/lab-01-nand-is-enough-overview.md#part-1-open-a-cmos-nand-gate), in Paul
 Falstad's CircuitJS, an analog circuit simulator that runs in a browser tab. Its CMOS NAND
 example has four transistor symbols, two across the top and two stacked below them, a 5 V rail
 across the top and ground at the bottom. (Falstad's logic examples run at 5 V, which is what logic
@@ -132,7 +132,7 @@ cell; it is the real cell, drawn in a different program.
 
 This also connects to the last page. The pull-down `nfet`s are `w=650000u` and the pull-up `pfet`s
 are `w=1e+06u`, a ratio of about 1.54. The pull-ups are the wider pair, and the pull-downs still
-win the tug-of-war, which is why the inverter on [the last page](guide/why-two-values.md) changed
+win the tug-of-war, which is why the inverter on [the last page](../guide/why-two-values.md) changed
 its mind at 0.790872 V instead of at half of 1.8 V. Someone chose those two widths, and the
 tipping point follows from them.
 
@@ -186,5 +186,5 @@ micrometres.
 - `inv_1` (2 transistors) and `nand2_1` (4 transistors) are both 3.7536 µm². Transistor count
   is not area.
 
-Next: [Lab 01](labs/lab-01-nand-is-enough-overview.md), where you open these circuits in Falstad
+Next: [Lab 01](../labs/lab-01-nand-is-enough-overview.md), where you open these circuits in Falstad
 and then build every gate out of NAND in nandgame.

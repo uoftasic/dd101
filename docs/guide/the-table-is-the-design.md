@@ -40,7 +40,7 @@ Here is the XOR table: the output is 1 when the inputs disagree.
 You built this out of four NAND gates in Lab 02. CircuitVerse can also build a circuit straight
 from a table: its Tools → Combinational Analysis dialog takes input and output names, gives you
 a blank table, and generates a circuit from whatever you fill in. You'll do this in
-[Lab 03, Part 1](labs/lab-03-half-adder-overview.md#part-1-generate-an-xor-from-its-table).
+[Lab 03, Part 1](../labs/lab-03-half-adder-overview.md#part-1-generate-an-xor-from-its-table).
 
 Given the XOR table, it doesn't draw four NANDs. It draws two AND gates feeding a single OR
 gate, plus inverters so that both `a` and *not* `a` are available to the AND gates. That's a
@@ -54,7 +54,7 @@ CircuitVerse draws that shape because it reads your table one row at a time. Eve
 `1` becomes one AND gate that fires on exactly that combination, and the OR gate at the end says
 "fire if any of them did". Then it simplifies. A row of ANDs into one OR is called sum of
 products, and it's the standard way to turn any table into a circuit. It's the same procedure as
-in [Building every gate from NAND](guide/one-gate-is-enough.md), and it's why any table can be
+in [Building every gate from NAND](../guide/one-gate-is-enough.md), and it's why any table can be
 built.
 
 > A circuit is right when it matches the table on all $2^n$ rows, not when it looks like the one
@@ -62,7 +62,7 @@ built.
 
 The same dialog also accepts a Boolean expression in CircuitVerse's own notation (no `^` for XOR;
 you spell it out as `AB'+A'B`). Lab 03, Part 2 covers the notation, and
-[CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#combinational-analysis-messages)
+[CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#combinational-analysis-messages)
 lists the dialog's error messages.
 
 ## Truth tables and timing
@@ -71,7 +71,7 @@ A truth table says what comes out. It says nothing about when. It doesn't tell y
 answer takes a moment to settle, that one output arrives later than another, or that a long circuit
 is slower than a short one. Every row is written as though the answer were instant.
 
-It isn't instant, and [Where the carry goes](guide/where-the-carry-goes.md) shows the circuit where
+It isn't instant, and [Where the carry goes](../guide/where-the-carry-goes.md) shows the circuit where
 that stops being a detail.
 
 ## Common mistakes
@@ -87,5 +87,5 @@ Fill in every row before you build.
 Checking three rows out of four is not checking. The row you skipped is where the fault will
 be. There are only four; check all four.
 
-Next: [Adding one bit](guide/adding-one-bit.md), where you write down a table for addition and find
+Next: [Adding one bit](../guide/adding-one-bit.md), where you write down a table for addition and find
 you've already built both of the gates it needs.

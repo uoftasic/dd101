@@ -65,7 +65,7 @@ blocks used to be, which is what `Area for cell type $scopeinfo is unknown!` mea
 error; they're bookkeeping, not hardware, and they occupy no area.
 
 So the result is two cells, not five: the majority gate and the three-input XOR, the two
-functions you read off your own table in [Where the carry goes](guide/where-the-carry-goes.md),
+functions you read off your own table in [Where the carry goes](../guide/where-the-carry-goes.md),
 sold as physical objects. The `cout` column said *at least two of these three*; a foundry
 manufactures that function as `maj3_1`, 10.0096 µm². The `sum` column said *an odd number of these
 three*; that's `xor3_1`, 23.7728 µm².
@@ -113,7 +113,7 @@ hands you, so your own eight rows are what prove your SystemVerilog correct. If 
 on paper, you'll know within seconds of your first simulation.
 
 Nothing digital crosses from DD101 into DD102. The handoff is the two things you made in
-[Lab 04, Part 7](labs/lab-04-full-adder-overview.md#part-7-put-it-on-paper):
+[Lab 04, Part 7](../labs/lab-04-full-adder-overview.md#part-7-put-it-on-paper):
 
 1. A photograph or scan of the hand-drawn diagram, with the pins `a`, `b`, `cin`, `sum` and
    `cout` labelled and the two half-adder blocks visible as blocks.
@@ -125,7 +125,7 @@ DD102 never asks for it, but it lets you reopen the circuit instead of redrawing
 CircuitVerse's Tools → Export Verilog produces something that looks like the file DD102 asks you
 to write. Don't use it. It is known to mis-export hierarchical subcircuit designs like yours, without
 an error message, and even if it worked it would skip the transcription.
-[CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#export-verilog) has the bug
+[CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#export-verilog) has the bug
 report and the example.
 
 ## Embedding your circuit in a page
@@ -133,7 +133,7 @@ report and the example.
 If you want your adder live in a lab report, a write-up or a club wiki, use the Embed Your
 Circuit dialog on your project's page on CircuitVerse. It gives you a URL with `/embed/` in it.
 The ordinary editing address won't display inside anyone else's page; you just get an empty box.
-[CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#the-embed-shows-nothing)
+[CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#the-embed-shows-nothing)
 explains why and shows the iframe. The same page covers lost work, the portrait-mode message and
 blocked pop-ups.
 

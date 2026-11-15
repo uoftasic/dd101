@@ -42,7 +42,7 @@ Don't read the table as a table. Look at one output column at a time and pretend
 isn't there.
 
 Cover the `carry` column with your thumb. What's left is `a`, `b`, and a column reading `0 1 1 0`.
-That's XOR, 1 when the inputs disagree: the table from [Truth tables](guide/the-table-is-the-design.md).
+That's XOR, 1 when the inputs disagree: the table from [Truth tables](../guide/the-table-is-the-design.md).
 
 Now cover `sum` instead. The `carry` column reads `0 0 0 1`, on only when *both* inputs are on.
 That's AND.
@@ -59,12 +59,12 @@ next page, and it's what a synthesis tool does in DD103.
 
 ## Building and testing it
 
-In [Lab 03](labs/lab-03-half-adder-overview.md) you build this half adder in CircuitVerse from the
+In [Lab 03](../labs/lab-03-half-adder-overview.md) you build this half adder in CircuitVerse from the
 Xor and And you made in Lab 02, label its pins `a`, `b`, `carry` and `sum`, and check its four rows.
 
 Labels matter more than they look. CircuitVerse's testbench finds your inputs and outputs by their
 labels and by nothing else, so an unlabelled output is invisible to it. In
-[Lab 03, Part 7](labs/lab-03-half-adder-overview.md#part-7-break-the-test-on-purpose) you remove a
+[Lab 03, Part 7](../labs/lab-03-half-adder-overview.md#part-7-break-the-test-on-purpose) you remove a
 label on purpose and watch the test fail to find the output. That's a different failure from a
 wrong answer: the check never ran. A test that can't find your circuit will never fail, and a test
 that never fails tells you nothing.
@@ -89,6 +89,6 @@ look harder: the carry is somewhere.
 *"I'll label things later."* Later is after you've wired everything, and by then the testbench
 can't see your circuit and the error message points at a component you're sure you built.
 
-Next: do [Lab 03](labs/lab-03-half-adder-overview.md), where you build this half adder and test it.
-Then read [Where the carry goes](guide/where-the-carry-goes.md): the three-input version, an
+Next: do [Lab 03](../labs/lab-03-half-adder-overview.md), where you build this half adder and test it.
+Then read [Where the carry goes](../guide/where-the-carry-goes.md): the three-input version, an
 eight-row table, and why adders are built in chains.

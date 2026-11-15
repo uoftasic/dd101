@@ -3,9 +3,9 @@
 Which gate is which, and when all you have is NAND, what do you wire to what?
 
 This is a reference card to print once and keep next to the keyboard for the rest of the track.
-The ideas are in [Building every gate from NAND](guide/one-gate-is-enough.md), and you build these
-gates in [Lab 02](labs/lab-02-gates-from-one-gate-overview.md). Every number and wiring list below
-was checked by running it; [How this card was checked](reference/the-gates.md#how-this-card-was-checked)
+The ideas are in [Building every gate from NAND](../guide/one-gate-is-enough.md), and you build these
+gates in [Lab 02](../labs/lab-02-gates-from-one-gate-overview.md). Every number and wiring list below
+was checked by running it; [How this card was checked](../reference/the-gates.md#how-this-card-was-checked)
 at the bottom says how, and how to check it yourself.
 
 ## The seven symbols
@@ -63,7 +63,7 @@ symbols are really four shapes.
 
 > **The circle can sit on an input too**, and you'll see that drawing in DD102 and DD103. An OR gate
 > with circles on both inputs is a NAND, redrawn. That's
-> [De Morgan's law](guide/one-gate-is-enough.md) in picture form: pushing a circle through a gate
+> [De Morgan's law](../guide/one-gate-is-enough.md) in picture form: pushing a circle through a gate
 > flips the body between D-shape and shield.
 
 ## Truth table for all seven
@@ -97,12 +97,12 @@ without one, so if you memorise AND, OR and XOR you can always reconstruct the o
 | **XNOR** | both are 0 or both are 1 | "they **match**" |
 
 **XOR is a difference detector and XNOR is an equality detector.** In
-[Lab 03](labs/lab-03-half-adder-overview.md) XOR is how you add two bits, and whenever you check a
+[Lab 03](../labs/lab-03-half-adder-overview.md) XOR is how you add two bits, and whenever you check a
 result against what it should have been, XOR asks "are these different?" in one wire.
 
 ## Building each gate from NAND
 
-[Lab 02](labs/lab-02-gates-from-one-gate-overview.md) has you wire all of these, and nandgame's
+[Lab 02](../labs/lab-02-gates-from-one-gate-overview.md) has you wire all of these, and nandgame's
 first group of levels covers the same ground.
 
 Read it as a wiring list. Each line is one NAND gate; `NAND(x, y)` means a NAND whose two inputs are
@@ -178,11 +178,11 @@ Two entries look like typos and aren't.
 **`lpflow_inputiso1p_1` for a plain OR.** That's a power-management isolation cell, whose usual job
 is holding a wire steady while part of a chip sleeps. Its logic function happens to be OR, it's the
 same 6.2560 µm² as the cell actually named `or2_1`, and the tool picked it because a tool matches on
-function and price, not on name. [Building every gate from NAND](guide/one-gate-is-enough.md) has
+function and price, not on name. [Building every gate from NAND](../guide/one-gate-is-enough.md) has
 the full story.
 
 **`clkinv_1` for a plain NOT**, for the same reason. The library also has `inv_1`, the plain
-two-transistor inverter from [Inside a CMOS gate](guide/a-gate-is-four-transistors.md). `clkinv_1` is
+two-transistor inverter from [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md). `clkinv_1` is
 the clock-tree version: it spends a third device on a doubled pull-up so it can drive a heavy load
 faster. It lands in the identical 3.7536 µm² rectangle, because these cells are drawn on a fixed
 grid and both are three steps wide. Same function, same price, so the tool had no reason to prefer
@@ -205,7 +205,7 @@ a NAND. In silicon it's tied for cheapest, level with NAND itself. The gap is ex
 - `sky130_fd_sc_hd__nor2_1`: $\mathbf{3.7536}$ µm²
 - Ratio: exactly $\mathbf{4.000}$
 
-The reason is on [Inside a CMOS gate](guide/a-gate-is-four-transistors.md): **NOR is four
+The reason is on [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md): **NOR is four
 transistors natively**, the same four as a NAND with the series and parallel networks swapped.
 Building a NOR from NANDs builds a natural four-transistor shape out of four copies of another one.
 
@@ -240,7 +240,7 @@ the circles and push them through.
 - **The rankings disagree.** NOR costs 4 NANDs on paper and **3.7536 µm²** in silicon, the same as
   one NAND, a factor of exactly 4.000 apart.
 - **Yosys is one gate over on XOR** (5, not 4) and optimal on the other six. The reason is its price
-  list, not a bug; see [Building every gate from NAND](guide/one-gate-is-enough.md).
+  list, not a bug; see [Building every gate from NAND](../guide/one-gate-is-enough.md).
 
 ## How this card was checked
 
@@ -293,11 +293,11 @@ expected to run any of it here.
 
 ## Related pages
 
-- [Building every gate from NAND](guide/one-gate-is-enough.md): why one gate is enough for
+- [Building every gate from NAND](../guide/one-gate-is-enough.md): why one gate is enough for
   everything, and where the price lists come from
-- [Inside a CMOS gate](guide/a-gate-is-four-transistors.md): why NAND and NOR are both four
+- [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md): why NAND and NOR are both four
   transistors and AND is six
-- [Truth tables](guide/the-table-is-the-design.md): turning any truth table into gates
-- [Binary and hex](reference/binary-and-hex.md): the other card, for when the wires carry numbers
-- [Lab 02: Every gate from NAND in CircuitVerse](labs/lab-02-gates-from-one-gate-overview.md):
+- [Truth tables](../guide/the-table-is-the-design.md): turning any truth table into gates
+- [Binary and hex](../reference/binary-and-hex.md): the other card, for when the wires carry numbers
+- [Lab 02: Every gate from NAND in CircuitVerse](../labs/lab-02-gates-from-one-gate-overview.md):
   build all of these yourself, with a checker

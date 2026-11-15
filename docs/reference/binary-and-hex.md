@@ -210,7 +210,7 @@ Three things follow from that table, and they're the three you need:
 
 Two's complement won because a simple machine needs no separate subtracter. To compute $12 - 5$,
 you find the pattern that means −5 and add it, with the same adder, made of the same gates, that
-you build in [Lab 04](labs/lab-04-full-adder-overview.md).
+you build in [Lab 04](../labs/lab-04-full-adder-overview.md).
 
 In eight bits, −5 is `11111011`, which read as an unsigned number is 251. So line 5 of the run:
 
@@ -299,10 +299,10 @@ forget it.
 
 ## Related pages
 
-- [The gates on one card](reference/the-gates.md): the other card, for when the wires carry logic
+- [The gates on one card](../reference/the-gates.md): the other card, for when the wires carry logic
   rather than numbers
-- [Adding one bit](guide/adding-one-bit.md): where the columns of a binary addition become a circuit
-- [Where the carry goes](guide/where-the-carry-goes.md): the extra wire, and why it has to travel
-- [Lab 04: The full adder](labs/lab-04-full-adder-overview.md): you build the adder this page keeps
+- [Adding one bit](../guide/adding-one-bit.md): where the columns of a binary addition become a circuit
+- [Where the carry goes](../guide/where-the-carry-goes.md): the extra wire, and why it has to travel
+- [Lab 04: The full adder](../labs/lab-04-full-adder-overview.md): you build the adder this page keeps
   pointing at
 - [DD102](https://uoftasic.com/dd102/): where `[3:0]` and `4'b1010` become wires you type

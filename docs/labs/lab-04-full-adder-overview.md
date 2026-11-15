@@ -12,9 +12,9 @@ Lab package (offline checker and the handoff sheet):
 
 ## Before you start
 
-- Finish [Lab 03](labs/lab-03-half-adder-overview.md): a working `half_adder` subcircuit with pins
+- Finish [Lab 03](../labs/lab-03-half-adder-overview.md): a working `half_adder` subcircuit with pins
   labelled `a`, `b`, `carry`, `sum`, exported to a `.cv` file.
-- Read [Where the carry goes](guide/where-the-carry-goes.md).
+- Read [Where the carry goes](../guide/where-the-carry-goes.md).
 - Have a printer, or a sheet of paper and a pen, and your phone's camera. You need these in
   Part 7.
 - Keep pop-ups allowed for `circuitverse.org`; Part 4 attaches a test.
@@ -170,7 +170,7 @@ Can you build a full adder from two half adders and one Or Gate?
    - The second half adder's `sum` to your `sum` output.
    - Both half adders' `carry` outputs into the Or Gate, and the Or Gate into `cout`.
 
-   [Where the carry goes](guide/where-the-carry-goes.md) calls the two inner signals `s1` and
+   [Where the carry goes](../guide/where-the-carry-goes.md) calls the two inner signals `s1` and
    `c1`, and the second carry `c2`. Those are wires inside your circuit that nothing outside has
    to find by name, so they don't need labels.
 
@@ -197,14 +197,14 @@ Can you build a full adder from two half adders and one Or Gate?
 
    `c1` is 1 only when `a` and `b` are both 1, and if both are 1, then `s1` is 0, so
    `c2 = s1 AND cin` is 0 too. `c1` and `c2` are never both 1, so an Or gives the exact answer.
-   [Where the carry goes](guide/where-the-carry-goes.md#why-an-or-is-enough) checks it against all
+   [Where the carry goes](../guide/where-the-carry-goes.md#why-an-or-is-enough) checks it against all
    eight cases.
 
    </details>
 
 You should see a drawing that fits on one screen, eight elements and eight wires, with no red
 highlighting. It is three blocks, the same shape nandgame scored at 3 components in
-[Lab 01](labs/lab-01-nand-is-enough-overview.md).
+[Lab 01](../labs/lab-01-nand-is-enough-overview.md).
 
 ## Part 3: Walk all eight rows
 
@@ -267,7 +267,7 @@ FAIL — 1 row disagrees, 0 still blank.
 Does CircuitVerse's own test agree with your eight rows?
 
 1. With the `full_adder` circuit open, click **Attach Test** in the **Testbench** panel, the same
-   way you did in [Lab 03, Part 6](labs/lab-03-half-adder-overview.md#part-6-attach-a-circuitverse-test).
+   way you did in [Lab 03, Part 6](../labs/lab-03-half-adder-overview.md#part-6-attach-a-circuitverse-test).
 2. Choose **Combinational Test**. Add three inputs labelled `a`, `b`, `cin` and two outputs
    labelled `cout` and `sum`, all with **Bitwidth** 1. Type in your eight rows and attach the
    test.
@@ -284,7 +284,7 @@ What circuit does CircuitVerse build from your table, and does it agree with you
 2. Fill in `Enter Input names separated by commas:` with `a, b, cin` and
    `Enter Output names separated by commas:` with `cout, sum`. Leave the boolean-function box
    empty. Tick `I need a decimal column.` if you want row numbers. Press **Next**. If you get an
-   alert instead, [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#combinational-analysis-messages)
+   alert instead, [CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#combinational-analysis-messages)
    says what it means.
 3. A table appears with eight rows and both output columns full of `x`. Clicking an output cell
    cycles it `x` → `0` → `1` → `x`. Enter your eight rows.
@@ -345,7 +345,7 @@ one-line brief is "create your diagram and transcribe it to RTL". The transcript
 and a tool that did it for you would skip the only part that teaches you anything. There is no
 export path in this course: nandgame has none, and CircuitVerse's **Tools → Export Verilog** is
 known to be wrong on exactly this kind of subcircuit design
-([CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#export-verilog) has the
+([CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#export-verilog) has the
 issue and the example).
 
 1. Take the handoff sheet you printed or copied in Before you start.
@@ -382,6 +382,6 @@ Nothing to submit in DD101. Bring the sheet and its photo to DD102.
 Stuck, or want someone to look at your drawing? Ask in the
 [team Discord](https://discord.gg/hrJnP5UsGz).
 
-Next on the [Course path](README.md#course-path): read
-[Your drawing as a specification](guide/your-drawing-is-a-specification.md), then go on to
+Next on the [Course path](../index.md#course-path): read
+[Your drawing as a specification](../guide/your-drawing-is-a-specification.md), then go on to
 [DD102: Digital Logic & FPGAs](https://uoftasic.com/dd102/).

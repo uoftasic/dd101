@@ -4,7 +4,7 @@ You'll rebuild Not, And, Or and Xor out of Nand Gates in CircuitVerse, check eac
 with the course checker, and save a copy of your work that survives a cleared browser. Then you'll
 open three NAND-only circuits in Falstad and compare them with yours.
 
-You already know the answers from [Lab 01](labs/lab-01-nand-is-enough-overview.md). This lab is
+You already know the answers from [Lab 01](../labs/lab-01-nand-is-enough-overview.md). This lab is
 about the tool. nandgame has no export and no print button, and DD102 starts from a drawing of
 yours, so from here on you build in a tool where you place the parts, name the wires, and keep the
 result.
@@ -14,9 +14,9 @@ Lab package (offline checker and worksheet):
 
 ## Before you start
 
-- Finish [Lab 01](labs/lab-01-nand-is-enough-overview.md): all fourteen levels ✓ and a filled
+- Finish [Lab 01](../labs/lab-01-nand-is-enough-overview.md): all fourteen levels ✓ and a filled
   budget sheet. Keep the sheet next to you.
-- Read [Building every gate from NAND](guide/one-gate-is-enough.md).
+- Read [Building every gate from NAND](../guide/one-gate-is-enough.md).
 - Use a laptop, or a tablet held sideways. You don't need an account: CircuitVerse has a
   *Sign In* button in the top right, and drawing, simulating, exporting an image and saving to
   your own machine all work signed out.
@@ -302,7 +302,7 @@ You should see four Nand Gates and this table:
 
 If yours works but took 5 or 6 gates, it isn't wrong. It's the same situation as a nandgame
 verdict of *"(But it is possible to solve using fewer components.)"* Keep going; you'll reuse this
-Xor in [Lab 03](labs/lab-03-half-adder-overview.md), and a tidy one is easier to reuse.
+Xor in [Lab 03](../labs/lab-03-half-adder-overview.md), and a tidy one is easier to reuse.
 
 ## Part 7: Save your work
 
@@ -334,7 +334,7 @@ You need these circuits in the next lab. CircuitVerse has three ways to get work
 
 4. Don't use **Tools → Export Verilog**. It looks like a shortcut past DD102, and it is known to
    produce wrong Verilog for the subcircuit designs you build in Labs 03 and 04, with no error
-   message. [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#export-verilog)
+   message. [CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#export-verilog)
    has the details. On your worksheet, answer question 4: why does this course tell you not to use
    a menu item that the tool ships?
 
@@ -344,7 +344,7 @@ You need these circuits in the next lab. CircuitVerse has three ways to get work
    Either of two reasons is enough. It is known to be wrong on the circuits this course builds,
    silently, so you'd get a wrong netlist and probably blame yourself. And typing your own diagram
    out is the lesson DD102 is built around, so a button that skips it skips the lesson.
-   [Getting started](guide/getting-started.md#circuitverses-export-verilog-button) has both.
+   [Getting started](../guide/getting-started.md#circuitverses-export-verilog-button) has both.
 
    </details>
 
@@ -354,7 +354,7 @@ You should see the toast message, and a named `.cv` file in your Downloads folde
 
 Do Falstad's NAND-only circuits use the same number of gates as yours?
 
-[Building every gate from NAND](guide/one-gate-is-enough.md) refers to three circuits from
+[Building every gate from NAND](../guide/one-gate-is-enough.md) refers to three circuits from
 Falstad's examples. They are built from Falstad's ideal gate symbols, not transistors. That's fine
 here, because this part is about logic, not voltages.
 
@@ -415,6 +415,6 @@ Nothing to submit. Keep your `.cv` file: Lab 03 starts from it.
 Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz). The
 [CircuitVerse docs](https://docs.circuitverse.org/) cover the tool itself.
 
-Next on the [Course path](README.md#course-path): read
-[Truth tables](guide/the-table-is-the-design.md) and [Adding one bit](guide/adding-one-bit.md),
-then do [Lab 03: The half adder](labs/lab-03-half-adder-overview.md).
+Next on the [Course path](../index.md#course-path): read
+[Truth tables](../guide/the-table-is-the-design.md) and [Adding one bit](../guide/adding-one-bit.md),
+then do [Lab 03: The half adder](../labs/lab-03-half-adder-overview.md).

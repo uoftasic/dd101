@@ -16,7 +16,7 @@ here was loaded on 2026-08-25 and worked.
 
 ### The rest of nandgame
 
-[Lab 01](labs/lab-01-nand-is-enough-overview.md#part-3-open-nandgame-and-build-the-nand) told you to
+[Lab 01](../labs/lab-01-nand-is-enough-overview.md#part-3-open-nandgame-and-build-the-nand) told you to
 stop after group 3, and that was about pacing DD101, not about the game. Group 4 is the Arithmetic
 Logic Unit, and past it the game builds memory, a processor, an assembler and a compiler: a whole
 working computer, from the NAND you made out of two relays. It's excellent, free, and already open
@@ -53,7 +53,7 @@ If you only do one thing on this page, do this one. It's the closest thing to a 
 
 You watched
 [*Exploring How Computers Work*](https://www.youtube.com/watch?v=QZwneRb-zqA) in
-[Getting started](guide/getting-started.md). The rest of that channel builds the same machine over
+[Getting started](../guide/getting-started.md). The rest of that channel builds the same machine over
 several videos, at the same pace and in the same visual style.
 
 ## Further inside a gate
@@ -63,12 +63,12 @@ several videos, at the same pace and in the same visual style.
 **<https://www.falstad.com/circuit/circuitjs.html>**
 
 You opened several of its examples in Labs 01 and 02, starting with
-[the CMOS NAND](guide/a-gate-is-four-transistors.md): four transistors with animated charge. The
+[the CMOS NAND](../guide/a-gate-is-four-transistors.md): four transistors with animated charge. The
 **Circuits** menu has hundreds more, and the **Logic Families** and **CMOS** sections continue from
 that page: NOR, XOR, transmission gates, flip-flops, all at the transistor level, all clickable.
 
 It's also a way into the **analog track** (AD101 onward), where the wire stops being a 0 or a 1 and
-goes back to being a voltage, which [Why only two values?](guide/why-two-values.md) said it always
+goes back to being a voltage, which [Why only two values?](../guide/why-two-values.md) said it always
 was.
 
 ## Writing hardware early
@@ -122,18 +122,18 @@ transcription**, which is the lesson of DD102. It's the best tool for a job we s
 | **DD104** | Pre-silicon verification: finding bugs in somebody else's design |
 | **DD202** | Computer architecture, where nandgame's groups 4 and up belong |
 
-If the *voltage* half of [Why only two values?](guide/why-two-values.md) caught your interest more
+If the *voltage* half of [Why only two values?](../guide/why-two-values.md) caught your interest more
 than the logic, the analog track starts at **AD101**.
 
 ---
 
 Whatever you do this week, bring the paper: the hand-drawn full adder and the eight rows in your
 handwriting are what [DD102](https://uoftasic.com/dd102/) opens with. See
-[Your drawing as a specification](guide/your-drawing-is-a-specification.md).
+[Your drawing as a specification](../guide/your-drawing-is-a-specification.md).
 
 Questions about any of this, or a recommendation of your own? Post in the
 [team Discord](https://discord.gg/hrJnP5UsGz).
 
-Related: [The gates on one card](reference/the-gates.md) ·
-[Binary and hex](reference/binary-and-hex.md) ·
-[CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md)
+Related: [The gates on one card](../reference/the-gates.md) ·
+[Binary and hex](../reference/binary-and-hex.md) ·
+[CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md)

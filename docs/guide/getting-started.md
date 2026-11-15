@@ -26,7 +26,7 @@ You use three websites and a sheet of paper.
 out of the ones you built before, starting from two **relays** (electrically operated switches).
 It checks every solution by running its own test vectors against your diagram, and won't unlock
 the next level until they pass. You play it in
-[Lab 01](labs/lab-01-nand-is-enough-overview.md). It works on a phone.
+[Lab 01](../labs/lab-01-nand-is-enough-overview.md). It works on a phone.
 
 When you solve a level, nandgame scores you under the diagram: it counts your components and, on
 the logic levels, totals your whole circuit back down to NAND gates. Sometimes a working circuit
@@ -121,9 +121,9 @@ bug in the course, not in you.** Report it. Every number and every quoted messag
 came from someone running it, so a mismatch means something drifted (a site redesigned a menu, a
 tool renamed a button) and we want to know. Saying so in the Discord helps everyone after you.
 
-[The gates on one card](reference/the-gates.md) and [Binary and hex](reference/binary-and-hex.md)
+[The gates on one card](../reference/the-gates.md) and [Binary and hex](../reference/binary-and-hex.md)
 answer a lot of common questions.
 
-Next: [Why only two values?](guide/why-two-values.md), which asks how a machine that can only tell
+Next: [Why only two values?](../guide/why-two-values.md), which asks how a machine that can only tell
 two things apart manages to do anything at all, and answers it in volts from a real SKY130
 inverter.

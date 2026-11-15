@@ -12,14 +12,14 @@ Find the row that matches your screen:
 
 | What you are seeing | Section |
 |---|---|
-| A sentence about landscape mode instead of a canvas | [It refuses to open in portrait](reference/circuitverse-survival-guide.md#it-refuses-to-open-in-portrait) |
-| My circuit is gone | [Your work disappeared](reference/circuitverse-survival-guide.md#your-work-disappeared) |
-| **Attach Test** does nothing at all | [Nothing happens when I click](reference/circuitverse-survival-guide.md#nothing-happens-when-i-click) |
-| Outputs are red, or say `x` | [Red wires and x](reference/circuitverse-survival-guide.md#red-wires-and-x) |
-| My subcircuit did not update | [The subcircuit is stale](reference/circuitverse-survival-guide.md#the-subcircuit-is-stale) |
-| **Tools → Combinational Analysis** shows an alert | [Combinational Analysis messages](reference/circuitverse-survival-guide.md#combinational-analysis-messages) |
-| An empty box where my circuit should be embedded | [The embed shows nothing](reference/circuitverse-survival-guide.md#the-embed-shows-nothing) |
-| I want to export Verilog for DD102 | [Export Verilog](reference/circuitverse-survival-guide.md#export-verilog) |
+| A sentence about landscape mode instead of a canvas | [It refuses to open in portrait](../reference/circuitverse-survival-guide.md#it-refuses-to-open-in-portrait) |
+| My circuit is gone | [Your work disappeared](../reference/circuitverse-survival-guide.md#your-work-disappeared) |
+| **Attach Test** does nothing at all | [Nothing happens when I click](../reference/circuitverse-survival-guide.md#nothing-happens-when-i-click) |
+| Outputs are red, or say `x` | [Red wires and x](../reference/circuitverse-survival-guide.md#red-wires-and-x) |
+| My subcircuit did not update | [The subcircuit is stale](../reference/circuitverse-survival-guide.md#the-subcircuit-is-stale) |
+| **Tools → Combinational Analysis** shows an alert | [Combinational Analysis messages](../reference/circuitverse-survival-guide.md#combinational-analysis-messages) |
+| An empty box where my circuit should be embedded | [The embed shows nothing](../reference/circuitverse-survival-guide.md#the-embed-shows-nothing) |
+| I want to export Verilog for DD102 | [Export Verilog](../reference/circuitverse-survival-guide.md#export-verilog) |
 
 ---
 
@@ -38,7 +38,7 @@ sentence every time.
 **Fix.** Use a laptop, or turn the tablet sideways and reload. On a desktop, widen the window.
 
 nandgame has no such restriction and works on a phone, so Lab 01 works anywhere;
-[Labs 02–04](labs/lab-02-gates-from-one-gate-overview.md) need a bigger screen.
+[Labs 02–04](../labs/lab-02-gates-from-one-gate-overview.md) need a bigger screen.
 
 ## Your work disappeared
 
@@ -111,13 +111,13 @@ layout alone. Change what's inside as much as you like; don't move the pins. If 
 already wrong, it's faster to delete the box and place a fresh one than to untangle it.
 
 > This is the same operation that triggers the export bug in
-> [Export Verilog](reference/circuitverse-survival-guide.md#export-verilog). Layout edits after wiring
+> [Export Verilog](../reference/circuitverse-survival-guide.md#export-verilog). Layout edits after wiring
 > are where CircuitVerse is weakest.
 
 ## Combinational Analysis messages
 
 The **Tools → Combinational Analysis** dialog (`Shift + A`) takes either input and output names or
-a Boolean expression, never both. [Lab 03, Part 2](labs/lab-03-half-adder-overview.md#part-2-type-a-boolean-expression)
+a Boolean expression, never both. [Lab 03, Part 2](../labs/lab-03-half-adder-overview.md#part-2-type-a-boolean-expression)
 covers its notation.
 
 | What you see | What you did |
@@ -191,7 +191,7 @@ assign xor_0_out = B ^ B;
 Verilog, compiles like Verilog, and computes the wrong thing.
 
 The bug is triggered by **editing a subcircuit's layout after wiring it into a parent**, which is
-exactly the [Lab 03](labs/lab-03-half-adder-overview.md) → [Lab 04](labs/lab-04-full-adder-overview.md)
+exactly the [Lab 03](../labs/lab-03-half-adder-overview.md) → [Lab 04](../labs/lab-04-full-adder-overview.md)
 workflow. A first-year student shouldn't be the first person to meet a silently wrong netlist,
 because the first thing you'll do is blame yourself.
 
@@ -203,16 +203,16 @@ and is wrong for your case, with no warning label. DD102 and DD103 each have one
 part of the job.
 
 What crosses into DD102 instead is your hand-drawn diagram and your filled-in eight-row truth table,
-on paper. [Your drawing as a specification](guide/your-drawing-is-a-specification.md) explains why.
+on paper. [Your drawing as a specification](../guide/your-drawing-is-a-specification.md) explains why.
 
 ## What CircuitVerse is good at
 
 - **Drawing.** Place, wire, name, and see the result immediately.
 - **Subcircuits.** Build a half adder, name it, and drop it into a bigger circuit as one box. That's
-  the most important idea in [Lab 04](labs/lab-04-full-adder-overview.md), and DD102 calls the same
+  the most important idea in [Lab 04](../labs/lab-04-full-adder-overview.md), and DD102 calls the same
   idea *instantiation*.
 - **Combinational Analysis.** Type a truth table, get a circuit, and compare it with the one you drew
-  ([Truth tables](guide/the-table-is-the-design.md) explains why they differ).
+  ([Truth tables](../guide/the-table-is-the-design.md) explains why they differ).
 - **Tools → Download Image** (`Ctrl + D`): PNG, JPEG, SVG, BMP, GIF or TIFF, *Full Circuit View* or
   *Current View*, at 1×, 2× or 4×. Useful for a picture of your circuit to keep alongside the paper.
 
@@ -225,6 +225,6 @@ one message; "the simulator won't load" takes ten.
 If a page says you'll see something and you see something else, that is a bug in the course, not in
 you. Sites redesign menus and rename buttons. Tell us.
 
-Related: [The gates on one card](reference/the-gates.md) ·
-[Getting started](guide/getting-started.md) ·
-[Where to go deeper](reference/where-to-go-deeper.md)
+Related: [The gates on one card](../reference/the-gates.md) ·
+[Getting started](../guide/getting-started.md) ·
+[Where to go deeper](../reference/where-to-go-deeper.md)

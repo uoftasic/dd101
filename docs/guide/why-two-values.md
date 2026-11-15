@@ -13,9 +13,9 @@ This video is 64.8 seconds long, silent and captioned. The captions are the narr
 rather than listen.
 
 <video controls loop muted playsinline preload="none"
-       poster="assets/img/why-two-values.poster.png"
+       poster="../assets/img/why-two-values.poster.png"
        style="width:100%;max-width:820px;border-radius:8px">
-  <source src="assets/img/why-two-values.web.mp4" type="video/mp4">
+  <source src="../assets/img/why-two-values.web.mp4" type="video/mp4">
 </video>
 
 Near the end, the animation asks *"so is digital just free?"* Decide what you think, in one
@@ -126,7 +126,7 @@ If you guessed 0.9 V, half of 1.8, you were close. The tipping point is a little
 That tells you the transistor pulling the output down beats the transistor pulling it up, so it
 takes slightly less input voltage than you'd expect to flip the gate. That isn't a defect. It
 follows from how wide someone chose to draw those two transistors, and you'll read their widths
-off the netlist on [the next page](guide/a-gate-is-four-transistors.md).
+off the netlist on [the next page](../guide/a-gate-is-four-transistors.md).
 
 If you guessed a few millivolts, you were imagining that the wire has to be right. It only has to
 be right enough to be rounded correctly.
@@ -200,5 +200,5 @@ about 44 % of the supply, all the time.
 - The price: digital fails all at once, perfect until it starts inventing bits. Ask what ate
   the margin.
 
-Next: [Inside a CMOS gate](guide/a-gate-is-four-transistors.md), which looks at the four
+Next: [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md), which looks at the four
 transistors that enforce all of this.

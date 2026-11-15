@@ -7,18 +7,18 @@ course checker, and with a test you attach inside CircuitVerse.
 The half adder needs no new parts. It is the Xor and the And you built in Lab 02, side by side,
 with their two outputs read together as a two-digit binary number. The new CircuitVerse skill is
 the **subcircuit**: a circuit packed into a single block that you can drop into another drawing.
-[Lab 04](labs/lab-04-full-adder-overview.md) is built from two of them.
+[Lab 04](../labs/lab-04-full-adder-overview.md) is built from two of them.
 
 Lab package (offline checker and worksheet):
 [`labs/lab-03-half-adder/`](https://github.com/uoftasic/dd101/tree/main/labs/lab-03-half-adder)
 
 ## Before you start
 
-- Finish [Lab 02](labs/lab-02-gates-from-one-gate-overview.md): five green tables, and a saved Xor
+- Finish [Lab 02](../labs/lab-02-gates-from-one-gate-overview.md): five green tables, and a saved Xor
   built from four Nand Gates. Work in the same browser you saved it in, or open your exported
   `.cv` file with **Project → Import file**.
-- Read [Truth tables](guide/the-table-is-the-design.md) and
-  [Adding one bit](guide/adding-one-bit.md).
+- Read [Truth tables](../guide/the-table-is-the-design.md) and
+  [Adding one bit](../guide/adding-one-bit.md).
 - Allow pop-ups for `circuitverse.org` in your browser. CircuitVerse's test creator in Part 6 opens
   in a pop-up window.
 - Print the worksheet below, or copy it into a notes file. It has your two tables, the gate-count
@@ -143,7 +143,7 @@ What circuit does CircuitVerse draw from the XOR table, and is it still XOR?
    <summary>Answer</summary>
 
    Yes. Both give the same four rows, and matching the table is what makes a circuit XOR.
-   [Truth tables](guide/the-table-is-the-design.md) explains why CircuitVerse drew this shape.
+   [Truth tables](../guide/the-table-is-the-design.md) explains why CircuitVerse drew this shape.
 
    </details>
 
@@ -181,7 +181,7 @@ CircuitVerse fills the table in for you. Its notation is its own:
 
 2. Replace it with XOR spelled out the long way, `AB'+A'B`, and click **Next**. If the dialog
    gives you a different message,
-   [CircuitVerse troubleshooting](reference/circuitverse-survival-guide.md#combinational-analysis-messages)
+   [CircuitVerse troubleshooting](../reference/circuitverse-survival-guide.md#combinational-analysis-messages)
    says what each one means.
 
 You should see the same four rows you clicked in by hand in Part 1.
@@ -298,7 +298,7 @@ Does your half adder give the right two-bit answer for all four rows?
 
    `sum` is the Xor and `carry` is the And. Cover the `carry` column and `sum` reads `0 1 1 0`,
    1 when the inputs disagree: XOR. Cover `sum` and `carry` reads `0 0 0 1`, on only when both
-   inputs are on: AND. [Adding one bit](guide/adding-one-bit.md) works through it.
+   inputs are on: AND. [Adding one bit](../guide/adding-one-bit.md) works through it.
 
    </details>
 
@@ -411,7 +411,7 @@ You should see 4 of 4 tests passed again.
 Is your half adder saved somewhere that survives a cleared browser?
 
 Lab 04 is made entirely of subcircuits, which is the case where **Tools → Export Verilog** is
-known to go wrong ([details](reference/circuitverse-survival-guide.md#export-verilog)). Draw in
+known to go wrong ([details](../reference/circuitverse-survival-guide.md#export-verilog)). Draw in
 CircuitVerse; don't export code from it.
 
 1. Choose **Project → Save Offline**.
@@ -455,7 +455,7 @@ adder is a clean subcircuit, which is why it uses the `half_adder` from Part 5.
 
 Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
 
-Next on the [Course path](README.md#course-path): read
-[Where the carry goes](guide/where-the-carry-goes.md), then do
-[Lab 04: The full adder](labs/lab-04-full-adder-overview.md), whose drawing and table you take to
+Next on the [Course path](../index.md#course-path): read
+[Where the carry goes](../guide/where-the-carry-goes.md), then do
+[Lab 04: The full adder](../labs/lab-04-full-adder-overview.md), whose drawing and table you take to
 DD102.

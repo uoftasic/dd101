@@ -1,6 +1,6 @@
 # Building every gate from NAND
 
-In [Lab 01](labs/lab-01-nand-is-enough-overview.md) nandgame gave you a NAND gate and nothing else,
+In [Lab 01](../labs/lab-01-nand-is-enough-overview.md) nandgame gave you a NAND gate and nothing else,
 and you built every other gate and an adder from it. This page explains why that always works, and
 then checks the same constructions against a real synthesis tool.
 
@@ -19,9 +19,9 @@ This video is 2 min 52 s long, silent and captioned. The captions are the narrat
 than listen.
 
 <video controls loop muted playsinline preload="none"
-       poster="assets/img/everything-from-nand.poster.png"
+       poster="../assets/img/everything-from-nand.poster.png"
        style="width:100%;max-width:820px;border-radius:8px">
-  <source src="assets/img/everything-from-nand.web.mp4" type="video/mp4">
+  <source src="../assets/img/everything-from-nand.web.mp4" type="video/mp4">
 </video>
 
 Count along. Every gate the animation builds carries a running price in NANDs: NOT is one, AND is
@@ -179,10 +179,10 @@ Falstad's Exclusive OR example computes XOR ("one or the other, but not both") w
 gates, every one a NAND. XOR isn't one of the three operations above, and the circuit still uses
 nothing but NANDs. Its Majority Logic example is the function from the table above, also from
 four NANDs: three two-input ones feeding one three-input one. You'll open all three of these
-circuits in [Lab 02, Part 8](labs/lab-02-gates-from-one-gate-overview.md#part-8-compare-with-falstads-nand-only-circuits).
+circuits in [Lab 02, Part 8](../labs/lab-02-gates-from-one-gate-overview.md#part-8-compare-with-falstads-nand-only-circuits).
 
 These examples are built from Falstad's ideal gate symbols, the ones
-[Inside a CMOS gate](guide/a-gate-is-four-transistors.md) warned you about. That's fine here: this
+[Inside a CMOS gate](../guide/a-gate-is-four-transistors.md) warned you about. That's fine here: this
 page is about logic, not volts, and real transistors would change nothing except the runtime.
 
 ## Yosys with a NAND-only kit
@@ -282,7 +282,7 @@ an inverter is worth half a NAND. Score the two designs in that currency:
 
 It's a tie. The tool found one of two equally priced answers in the only currency it was given.
 
-Now score them in silicon. On [Inside a CMOS gate](guide/a-gate-is-four-transistors.md) you saw
+Now score them in silicon. On [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md) you saw
 that `inv_1` and `nand2_1` are both 3.7536 µm². In real silicon an inverter costs exactly what a
 NAND costs, not half.
 
@@ -364,7 +364,7 @@ The gaps are exact too:
 - NOT is the one case where building from NAND costs nothing extra. A NAND with its inputs tied
   is 3.7536 µm², and the library's own `inv_1` is also 3.7536 µm². Different circuits, four
   transistors against two, in identical rectangles, for the reason on
-  [Inside a CMOS gate](guide/a-gate-is-four-transistors.md).
+  [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md).
 - AND: $7.5072 - 6.2560 = 1.2512$ µm², exactly one of the 0.460 × 2.720 steps these cells are
   drawn on. `and2_0` has the same six transistors you'd have built, a NAND followed by an inverter,
   but fits them in one box instead of two, which saves one step of width.
@@ -393,5 +393,5 @@ floor exists. It doesn't tell you to build everything on it.
 - A cell's name records what someone meant it for. The tool matches on function and area,
   which is how a plain `a | b` came back as `lpflow_inputiso1p_1`.
 
-Next: [Lab 02](labs/lab-02-gates-from-one-gate-overview.md), where you build these gates again in
+Next: [Lab 02](../labs/lab-02-gates-from-one-gate-overview.md), where you build these gates again in
 CircuitVerse and keep the drawing.

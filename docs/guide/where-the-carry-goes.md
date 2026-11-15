@@ -84,7 +84,7 @@ two bits, so use two of them.
 3. `cout` is `c1 OR c2`.
 
 That's five gates in total: XOR, AND, XOR, AND, OR. In
-[Lab 04](labs/lab-04-full-adder-overview.md) you draw it in CircuitVerse by inserting your
+[Lab 04](../labs/lab-04-full-adder-overview.md) you draw it in CircuitVerse by inserting your
 `half_adder` block from Lab 03 twice and adding an Or Gate.
 
 ### Why an OR is enough
@@ -106,7 +106,7 @@ $$\text{sum} = a \oplus b \oplus c_{in} \qquad\qquad c_{out} = (a \wedge b) \vee
 
 It's a different picture with a different gate count. Run both through a simulator over all eight
 input combinations and they produce the same eight rows: the table above, with no row differing.
-Same table, both correct, as [Truth tables](guide/the-table-is-the-design.md) said.
+Same table, both correct, as [Truth tables](../guide/the-table-is-the-design.md) said.
 
 ## Chaining four of them
 
@@ -170,5 +170,5 @@ parts stay the same size; the queue gets longer.
 *"Two carries might collide."* They can't. You proved it in *Why an OR is enough*, from all eight
 cases.
 
-Next: [Lab 04](labs/lab-04-full-adder-overview.md), where you build this full adder, check all eight
+Next: [Lab 04](../labs/lab-04-full-adder-overview.md), where you build this full adder, check all eight
 rows and put it on paper.

@@ -10,8 +10,8 @@ Lab package (the printable budget sheet):
 ## Before you start
 
 - Finish [IC101](https://uoftasic.com/ic101/).
-- Read [Getting started](guide/getting-started.md), [Why only two values?](guide/why-two-values.md)
-  and [Inside a CMOS gate](guide/a-gate-is-four-transistors.md).
+- Read [Getting started](../guide/getting-started.md), [Why only two values?](../guide/why-two-values.md)
+  and [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md).
 - You need a browser and nothing else: no install, no account, no download. Use a laptop, or a
   tablet held sideways.
 - Print the NAND budget sheet below, or copy it into a notes file. You fill in one row per
@@ -164,7 +164,7 @@ Does a CMOS NAND give the NAND truth table, and does current flow while it holds
 
 You should see the NAND table (output `H`, `H`, `H`, `L` for inputs `LL`, `LH`, `HL`, `HH`) and
 almost no moving dots in any of the four states.
-[Inside a CMOS gate](guide/a-gate-is-four-transistors.md) explains both.
+[Inside a CMOS gate](../guide/a-gate-is-four-transistors.md) explains both.
 
 ## Part 2: Compare a NOR and an NMOS NAND
 
@@ -172,9 +172,9 @@ How does a NOR differ from a NAND, and what does the older NMOS NAND cost to run
 
 Stay in **Circuits ▸ Logic Families** for this part. The gate under **Draw ▸ Logic Gates, Input
 and Output ▸ Add NAND Gate**, and everything under **Circuits ▸ Combinational Logic**, are
-[ideal symbols](guide/a-gate-is-four-transistors.md#ideal-gate-symbols) with no transistors
+[ideal symbols](../guide/a-gate-is-four-transistors.md#ideal-gate-symbols) with no transistors
 inside, so they can't show you any of this. You'll use the Combinational Logic examples in
-[Lab 02, Part 8](labs/lab-02-gates-from-one-gate-overview.md#part-8-compare-with-falstads-nand-only-circuits).
+[Lab 02, Part 8](../labs/lab-02-gates-from-one-gate-overview.md#part-8-compare-with-falstads-nand-only-circuits).
 
 1. Open **Circuits ▸ Logic Families ▸ CMOS ▸ CMOS NOR**, or
    <https://www.falstad.com/circuit/circuitjs.html?startCircuit=cmosnor.txt>.
@@ -203,7 +203,7 @@ inside, so they can't show you any of this. You'll use the Combinational Logic e
    In each of the CMOS NAND's four input combinations one of its two networks is open, so there's
    never a path from the rail to ground. Multiply that by a billion gates: NMOS logic is cheaper
    per gate and doesn't scale; CMOS costs an extra transistor per input and does.
-   [Inside a CMOS gate](guide/a-gate-is-four-transistors.md#cmos-versus-nmos) has the argument.
+   [Inside a CMOS gate](../guide/a-gate-is-four-transistors.md#cmos-versus-nmos) has the argument.
 
    </details>
 
@@ -336,7 +336,7 @@ If you get stuck on a level:
    A NAND inverts. Tie its two inputs together and NAND(a, a) = NOT a: "not both of them are 1"
    and "it is not 1" say the same thing when there is only one of them. An AND never inverts,
    and no arrangement of AND gates can ever produce an inversion.
-   [Building every gate from NAND](guide/one-gate-is-enough.md) has both tables.
+   [Building every gate from NAND](../guide/one-gate-is-enough.md) has both tables.
 
    </details>
 
@@ -368,7 +368,7 @@ What should a full adder built from your own blocks cost, and can you make it ch
 A full adder adds three bits: `a`, `b`, and a carry `c` coming in. The standard way to build one
 is two half adders and an Or. nandgame puts your own `add` (half adder) block in the Full Adder
 toolbox so that you can do exactly that, with three blocks. If you can't see how to wire them,
-[Where the carry goes](guide/where-the-carry-goes.md#two-half-adders-and-an-or-gate) draws it;
+[Where the carry goes](../guide/where-the-carry-goes.md#two-half-adders-and-an-or-gate) draws it;
 you'll read that page properly before Lab 04.
 
 1. Before you build it, fill in the "Full adder prediction" box on your sheet. You solved Half
@@ -429,7 +429,7 @@ Can you finish groups 2 and 3, and what does each of the remaining levels cost?
 
 2. **Less than Zero** (level 12) hands you a 16-bit signed number and asks whether it is
    negative. Before you build anything, write down what would have to be computed.
-   [Binary and hex](reference/binary-and-hex.md) explains which bit is the sign.
+   [Binary and hex](../reference/binary-and-hex.md) explains which bit is the sign.
 
    <details>
    <summary>Answer</summary>
@@ -467,20 +467,20 @@ Nothing to submit; nobody marks this lab. Both tally numbers count things you fi
 neither is a grade. Keep the sheet: Lab 02 compares your CircuitVerse gate counts against it.
 
 DD102 starts by having you type your drawing into SystemVerilog by hand. nandgame has no export
-to skip that with ([Where to go deeper](reference/where-to-go-deeper.md#the-rest-of-nandgame)
+to skip that with ([Where to go deeper](../reference/where-to-go-deeper.md#the-rest-of-nandgame)
 covers the third-party converters), so what you take forward is the paper drawing you make in
-[Lab 04](labs/lab-04-full-adder-overview.md).
+[Lab 04](../labs/lab-04-full-adder-overview.md).
 
 ## Going further (optional)
 
 - The rest of nandgame, from group 4 on, is worth coming back to after DD103.
-  [Where to go deeper](reference/where-to-go-deeper.md) says more about it.
+  [Where to go deeper](../reference/where-to-go-deeper.md) says more about it.
 - Two short side groups outside the main track, **Transistor level** (3 levels) and **Functional
   completeness** (2 levels), are DD101 material if you want extra practice.
 
 Stuck? Ask in the [team Discord](https://discord.gg/hrJnP5UsGz).
 
-Next on the [Course path](README.md#course-path): read
-[Building every gate from NAND](guide/one-gate-is-enough.md), then do
-[Lab 02: Every gate from NAND in CircuitVerse](labs/lab-02-gates-from-one-gate-overview.md), where
+Next on the [Course path](../index.md#course-path): read
+[Building every gate from NAND](../guide/one-gate-is-enough.md), then do
+[Lab 02: Every gate from NAND in CircuitVerse](../labs/lab-02-gates-from-one-gate-overview.md), where
 you build the same gates again in a tool that lets you keep the drawing.
