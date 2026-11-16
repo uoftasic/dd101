@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replace course placeholders after creating a repo from the UofT ASIC template.
 
-Fills dd101, DD101 — Intro to Digital Logic, and Logic from first principles: yes/no, gates, and how they compose into anything. only.
+Fills dd101, DD101 — Intro to Digital Logic, and Build logic circuits in browser simulators, from a single NAND gate up to a full adder. only.
 Does not scaffold or remove docs pages — keep the published site barebones.
 """
 

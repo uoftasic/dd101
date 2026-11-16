@@ -1,6 +1,6 @@
 # DD101 — Intro to Digital Logic
 
-Logic from first principles: yes/no, gates, and how they compose into anything.
+Build logic circuits in browser simulators, from a single NAND gate up to a full adder.
 
 DD101 is the first course in the UofT ASIC Team's digital track (`uoftasic`). The site students read is built from `docs/` with Quarto and published on GitHub Pages, and the lab packages, scripts, notebooks and data are in the repo root.
 

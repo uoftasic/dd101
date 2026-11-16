@@ -13,7 +13,7 @@ Create a course or lab-notes repo from this template under **`uoftasic`**, fill 
 |-------|---------|---------|
 | `dd101` | Repo slug / course id | `dd103`, `ic101`, `serdes-lab` |
 | `DD101 — Intro to Digital Logic` | Display name | `DD103 — RTL on FPGAs & ASICs` |
-| `Logic from first principles: yes/no, gates, and how they compose into anything.` | One-line blurb | `RTL synthesis intro with Yosys` |
+| `Build logic circuits in browser simulators, from a single NAND gate up to a full adder.` | One-line blurb | `RTL synthesis intro with Yosys` |
 
 ## Init script
 

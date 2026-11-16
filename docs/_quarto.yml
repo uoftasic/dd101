@@ -24,7 +24,7 @@ project:
 
 website:
   title: "DD101 — Intro to Digital Logic"
-  description: "Logic from first principles: yes/no, gates, and how they compose into anything."
+  description: "Build logic circuits in browser simulators, from a single NAND gate up to a full adder."
   site-url: https://uoftasic.com/dd101/
   repo-url: https://github.com/uoftasic/dd101
   repo-subdir: docs

@@ -8,7 +8,7 @@ project:
 
 book:
   title: "DD101 — Intro to Digital Logic"
-  subtitle: "Logic from first principles: yes/no, gates, and how they compose into anything."
+  subtitle: "Build logic circuits in browser simulators, from a single NAND gate up to a full adder."
   author: "UofT ASIC Team"
   output-file: dd101-course
   chapters:

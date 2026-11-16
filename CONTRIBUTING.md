@@ -18,7 +18,7 @@ These three tokens are the only placeholders, and `scripts/init-template.py` fil
 |-------|---------|
 | `dd101` | `dd103` |
 | `DD101 — Intro to Digital Logic` | `DD103 — RTL on FPGAs & ASICs` |
-| `Logic from first principles: yes/no, gates, and how they compose into anything.` | `RTL synthesis intro with Yosys` |
+| `Build logic circuits in browser simulators, from a single NAND gate up to a full adder.` | `RTL synthesis intro with Yosys` |
 
 ## Conventions
 
