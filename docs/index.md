@@ -1,8 +1,8 @@
 # DD101 — Intro to Digital Logic
 
-Everything a computer does is built from one kind of switch, wired to itself in a pattern you can
-draw on paper. In this course you draw that pattern yourself, starting from a single gate and
-working up to a full adder.
+In this course you build logic circuits in browser simulators, starting with a NAND gate made from
+two relays and ending with a full adder. In Lab 04 you also draw the full adder and its truth table
+on paper, and DD102 starts from that sheet.
 
 Part of the UofT ASIC Team education materials, published at <https://uoftasic.com/dd101/>.
 
@@ -11,16 +11,15 @@ Part of the UofT ASIC Team education materials, published at <https://uoftasic.c
 | | |
 |---|---|
 | **Who it's for** | Students starting the digital track; DD101 is its first course |
-| **Prerequisites** | [IC101](https://uoftasic.com/ic101/). You won't use Docker, and you don't need any programming or prior electronics. |
-| **Math** | High-school level: truth tables and counting in twos, with no algebra |
+| **Prerequisites** | [IC101](https://uoftasic.com/ic101/). You don't need any programming or prior electronics. |
+| **Math** | High-school level: truth tables and counting in binary |
 | **Tools** | [nandgame](https://nandgame.com/) · [CircuitVerse](https://circuitverse.org/simulator) · [Falstad CircuitJS](https://www.falstad.com/circuit/circuitjs.html) · one 18-minute video ([Sebastian Lague, *Exploring How Computers Work*](https://www.youtube.com/watch?v=QZwneRb-zqA)). All of them are free and run in the browser. |
 | **Time** | About 7 h 40 min, self-paced |
 | **Machine** | Any laptop with a browser and a mouse or trackpad |
 
-You don't install anything for DD101, and you won't need Docker, a container, any accounts or the
-command line; four browser tabs and a sheet of paper are enough. [IC101](https://uoftasic.com/ic101/)
-is still the prerequisite for the whole digital track, because [DD102](https://uoftasic.com/dd102/)
-needs the container workbench you set up there, even though DD101 itself doesn't use it.
+You don't install anything for DD101 or start the workbench, and you don't need an account or the
+command line. [IC101](https://uoftasic.com/ic101/) is the prerequisite for the whole digital track
+because [DD102](https://uoftasic.com/dd102/) needs the container workbench you set up there.
 
 > **You'll need more than a phone for most of the labs.** CircuitVerse won't open in portrait
 > orientation; instead of the canvas it shows the line *"Please switch to the landscape mode and
