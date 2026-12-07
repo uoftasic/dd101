@@ -45,7 +45,7 @@ them, it reports `36.284800`.
 
 ## Yosys's result
 
-Now hand your full adder to a synthesis tool (the DD103 workbench runs Yosys 0.68 against the
+Now hand your full adder to a synthesis tool (the DD103 workbench runs Yosys 0.71 against the
 sky130 library) and ask it for the same measurement. This is the answer, as the tool prints it:
 
 ```
